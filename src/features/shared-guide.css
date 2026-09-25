@@ -1,0 +1,389 @@
+/* The friend's view of a shared guide. Two pens: blue for the author, orange for the friend.
+   Every orange mark also carries a "You:" label, so color never carries the meaning alone. */
+
+.reading-page {
+  --pen-author: #0b5cad;
+  --pen-author-pale: #e8f1fb;
+  --pen-you: #b35900;
+  --pen-you-fill: #f0a830;
+  --pen-you-pale: #fff3e0;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.reading-page > * {
+  min-width: 0;
+}
+
+.reading-page .page-heading {
+  margin-bottom: 0;
+}
+
+/* Reading comes first. Making a copy waits at the end instead of covering the ballot. */
+.reading-page .fork-panel {
+  position: static;
+  margin-top: 0;
+}
+
+.reading-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reading-facts li,
+.reading-tag {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--paper);
+  color: #36453e;
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.reading-tag {
+  font-size: 0.75rem;
+}
+
+.muted-note {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.glance-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.glance-head h2 {
+  margin: 0;
+}
+
+.glance-head span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.glance-list {
+  display: grid;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.glance-list li {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) minmax(0, 1.3fr);
+  gap: 0.35rem 1rem;
+  align-items: baseline;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.glance-title {
+  font-weight: 750;
+}
+
+.glance-mark,
+.glance-yours,
+.your-mark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  overflow-wrap: anywhere;
+}
+
+.glance-mark {
+  font-weight: 750;
+}
+
+.glance-yours,
+.your-mark {
+  color: var(--pen-you);
+  font-weight: 750;
+}
+
+.glance-yours,
+.glance-tags {
+  grid-column: 2;
+}
+
+.glance-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.glance-tags:empty {
+  display: none;
+}
+
+.glance-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.glance-foot span {
+  flex: 1 1 16rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.pen-dot {
+  flex: 0 0 auto;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px solid var(--muted);
+  border-radius: 50%;
+  transform: translateY(0.05rem);
+}
+
+.pen-dot-author {
+  border-color: var(--pen-author);
+  background: var(--pen-author);
+}
+
+.pen-dot-you {
+  border-color: var(--pen-you);
+  background: var(--pen-you-fill);
+}
+
+.reading-card .review-heading {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.reading-card .review-heading h2 {
+  margin: 0;
+}
+
+.reading-card .official-draft {
+  border-left-color: var(--pen-author);
+  background: var(--pen-author-pale);
+}
+
+.reading-card .official-draft > span {
+  color: var(--pen-author);
+}
+
+.your-mark {
+  margin: -0.4rem 0 1rem;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--pen-you);
+  background: var(--pen-you-pale);
+}
+
+.your-mark span:last-child {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.reading-card:focus {
+  outline: 3px solid #c17b09;
+}
+
+.reading-change h3 {
+  margin: 1rem 0 0.35rem;
+  font-size: 0.95rem;
+}
+
+.reading-change ul {
+  margin: 0 0 1rem;
+  padding-left: 1.2rem;
+}
+
+.reading-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.reading-grid {
+  display: grid;
+  grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.reading-ratings {
+  position: sticky;
+  top: 1rem;
+  display: grid;
+  gap: 0.75rem;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  scroll-margin-top: 1rem;
+}
+
+.reading-ratings h2,
+.reading-ratings p {
+  margin: 0;
+}
+
+.pen-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.85rem;
+}
+
+.pen-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.agree {
+  padding: 0.75rem;
+  border-radius: 0.55rem;
+  background: var(--pen-you-pale);
+  font-size: 0.9rem;
+}
+
+.agree strong {
+  color: var(--pen-you);
+  font-size: 1.1rem;
+}
+
+.reading-priority {
+  display: grid;
+  gap: 0.4rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.reading-priority-head {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.9rem;
+}
+
+.reading-priority-head span {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.pen-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.pen-oval {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid #9ba59f;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 750;
+}
+
+.pen-oval.pen-sample {
+  width: 1.1rem;
+  height: 1.1rem;
+  cursor: default;
+}
+
+.pen-oval-author {
+  border: 3px solid var(--pen-author);
+  color: var(--pen-author);
+}
+
+.pen-oval-author[aria-pressed="true"]:not(.pen-oval-you) {
+  background: var(--pen-author-pale);
+}
+
+.pen-oval-you {
+  border-color: var(--pen-you);
+  background: var(--pen-you-fill);
+  color: #1f1300;
+}
+
+.link-button {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #075ca8;
+  cursor: pointer;
+  font-size: 0.85rem;
+  text-decoration: underline;
+}
+
+.reading-reply,
+.reading-honesty {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.reading-reply h2,
+.reading-reply p,
+.reading-honesty h2 {
+  margin: 0;
+}
+
+.reading-reply textarea {
+  width: 100%;
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.reading-honesty ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 720px) {
+  .glance-list li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .glance-yours,
+  .glance-tags {
+    grid-column: 1;
+  }
+
+  .reading-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .reading-ratings {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+@media print {
+  .reading-page .button,
+  .reading-ratings,
+  .reading-reply,
+  .glance-foot button,
+  .reading-card-foot button {
+    display: none;
+  }
+}

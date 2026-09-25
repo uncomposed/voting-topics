@@ -25,7 +25,7 @@ test('activated friend shares; peer inspects, forks, changes, diffs, reshares, a
   expect(await page.evaluate(() => document.documentElement.dataset.printed)).toBe('yes');
 
   await page.goto(parentUrl);
-  await expect(page.getByText('Immutable peer snapshot · read only')).toBeVisible();
+  await expect(page.getByText(/^Sample ballot · marked up by/u)).toBeVisible();
   await expect(page.getByText('Avery Stone × More residents can afford stable housing near jobs and services')).toBeHidden();
   await page.getByRole('button', { name: 'Make my copy' }).click();
   await expect(page.getByRole('heading', { name: 'What outcomes matter to you?' })).toBeVisible();

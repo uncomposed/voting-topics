@@ -27,6 +27,6 @@ test('home, profile, election, mapping, and review pass serious/critical Axe che
   await page.getByRole('button', { name: 'Create share snapshot' }).click();
   const shareUrl = await page.getByLabel('Self-contained review link').inputValue();
   await page.goto(shareUrl);
-  await expect(page.getByText('Immutable peer snapshot · read only')).toBeVisible();
+  await expect(page.getByText(/^Sample ballot · marked up by/u)).toBeVisible();
   await expectNoSeriousViolations(page);
 });
