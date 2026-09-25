@@ -35,6 +35,11 @@ export const ResearchPackSchema = z.object({
 });
 export type ResearchPack = z.infer<typeof ResearchPackSchema>;
 
+// Terms shown on the submit screen. The browser sends the id with each submission, and the relay records it in the PR.
+// Changing the license means changing this id, so submissions made under older terms are refused rather than relabelled.
+export const CONTRIBUTION_LICENSE = { id: 'CC0-1.0', name: 'CC0 1.0', url: 'https://creativecommons.org/publicdomain/zero/1.0/' } as const;
+export const CONTRIBUTION_LICENSE_HEADER = 'VT-Contribution-License';
+
 // Construct publication data explicitly. Never serialize a profile or workspace here.
 export function createResearchPack(election: ElectionTemplate, profile?: TopicProfile, workspace?: ElectionWorkspace, contestIds = election.contests.map((item) => item.id)): ResearchPack {
   const selected = new Set(contestIds);

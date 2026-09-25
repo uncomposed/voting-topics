@@ -70,6 +70,8 @@ VT_CLIENT_HOURLY_LIMIT=10
 VT_GLOBAL_DAILY_LIMIT=100
 ```
 
+The submit screen releases research under CC0 1.0 and sends a `VT-Contribution-License: CC0-1.0` header. The relay refuses submissions without the current license id (HTTP 409) and records the terms in the draft PR. The license is defined once, as `CONTRIBUTION_LICENSE` in `src/domain/research.ts`.
+
 The service rejects other origins and content types, bodies over 1 MB, malformed research and unexpected fields. Limits apply before body parsing, persist across restarts, and count invalid attempts. IPv6 clients share a /64 bucket. Both per-client hourly and service-wide daily quotas apply, plus a single active submission and bounded connections/timeouts. HTTP 429 returns `Retry-After`. Origin checks are a browser boundary, not an authentication system: a script can forge Origin, so rate limits and moderation remain essential. The global quota bounds publication volume even across many client addresses.
 
 The ledger retains HMAC-derived client buckets (not raw IP addresses), expiration times, and bounded digest-to-publication results (PR, repository and commit). Entries written before commit pinning hold only a PR address; the next identical submission looks the commit up on GitHub and upgrades the entry. Expired buckets are pruned on the next request. Do not rotate the secret casually or remove the ledger: that resets per-client history. The relay logs neither request bodies nor client addresses. Review reverse-proxy access logging separately. GitHub and the hosting network receive normal connection metadata.

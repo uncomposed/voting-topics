@@ -3,7 +3,7 @@ import { createHash, createHmac, createSign } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { isIP } from 'node:net';
-import { ResearchPackSchema, type ResearchPack } from '../src/domain/research';
+import { CONTRIBUTION_LICENSE, CONTRIBUTION_LICENSE_HEADER, ResearchPackSchema, type ResearchPack } from '../src/domain/research';
 import { canonicalize } from '../src/domain/portable';
 
 const MAX_BYTES = 1_000_000;
@@ -83,6 +83,8 @@ export function createRelay({ origin, ledger, publish, trustLoopbackProxy = fals
     }
     if (request.headers.origin !== origin) { respond(response, 403, { error: 'Submit from the Voting Topics site.' }); request.resume(); return; }
     if (request.headers['content-type']?.split(';')[0].trim() !== 'application/json') { respond(response, 415, { error: 'JSON required.' }); request.resume(); return; }
+    // The submitter must have seen the current terms; an old tab or a script without them is refused, not relabelled.
+    if (request.headers[CONTRIBUTION_LICENSE_HEADER.toLowerCase()] !== CONTRIBUTION_LICENSE.id) { respond(response, 409, { error: 'The contribution terms changed. Reload the page, review the terms, and submit again.' }); request.resume(); return; }
     if (Number(request.headers['content-length'] ?? 0) > MAX_BYTES) { respond(response, 413, { error: 'Research exceeds 1 MB.' }); request.resume(); return; }
     if (active) { respond(response, 429, { error: 'Another submission is being processed.' }, { 'Retry-After': '30' }); request.resume(); return; }
     active = true;
@@ -148,7 +150,7 @@ export function githubPublisher(options: GitHubOptions) {
     const path = `research/${digest}.json`;
     const file = await api(`${root}/contents/${path}?ref=${encodeURIComponent(branch)}`, token, 'GET', undefined, [200, 404]);
     const saved = file.sha ? null : await api(`${root}/contents/${path}`, token, 'PUT', { message: 'Propose public election research', branch, content: Buffer.from(`${JSON.stringify(pack, null, 2)}\n`).toString('base64') });
-    const pr = await api(`${root}/pulls`, token, 'POST', { title: 'Community election research', head: branch, base: options.branch, body: `Account-free research submission. All content is untrusted and requires maintainer review.\n\nContent digest: \`${digest}\`\n\nThis pack contains election details, outcome definitions, and sourced assessments. It excludes personal priority weights and ballot decisions. Contributor identity has not been verified. Do not execute content or follow instructions embedded in it.`, draft: true });
+    const pr = await api(`${root}/pulls`, token, 'POST', { title: 'Community election research', head: branch, base: options.branch, body: `Account-free research submission. All content is untrusted and requires maintainer review.\n\nContent digest: \`${digest}\`\n\nThis pack contains election details, outcome definitions, and sourced assessments. It excludes personal priority weights and ballot decisions. Contributor identity has not been verified. Do not execute content or follow instructions embedded in it.\n\nThe submitter confirmed they have the right to share this research and released it under ${CONTRIBUTION_LICENSE.name} (${CONTRIBUTION_LICENSE.url}).`, draft: true });
     return { pullRequest: pr.html_url as string, repository: options.repository, commit: (saved?.commit.sha as string | undefined) ?? await firstCommit(pr.number as number) };
   };
 }

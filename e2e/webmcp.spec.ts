@@ -49,19 +49,22 @@ test('public contribution sends exactly the preview and no private state; rate l
   profile.topics[0].notes = 'PRIVATE_PROFILE_NOTE_CANARY';
   await mutate(page, 'edit_priorities', { topics: profile.topics });
   await mutate(page, 'edit_decision', { contestId: 'mayor', personalNote: 'PRIVATE_BALLOT_CANARY', override: null });
-  const outgoing: string[] = [];
+  const outgoing: string[] = []; const licenses: string[] = [];
   await page.route('**/api/research-contributions', async (route) => {
     outgoing.push(route.request().postData() ?? '');
+    licenses.push(route.request().headers()['vt-contribution-license']);
     await route.fulfill({ status: 429, headers: { 'Retry-After': '120' }, contentType: 'application/json', body: '{"error":"Rate limited"}' });
   });
   await invoke(page, 'prepare_contribution', { contestIds: ['mayor'] });
   expect(outgoing).toHaveLength(0);
   const preview = await page.getByLabel('Exact public research payload').inputValue();
   expect(preview).not.toContain('PRIVATE_');
-  await page.getByLabel('I reviewed this payload and want to submit it publicly.').check();
+  await expect(page.getByRole('link', { name: 'CC0 1.0' })).toHaveAttribute('href', 'https://creativecommons.org/publicdomain/zero/1.0/');
+  await page.getByLabel('I reviewed this payload, I have the right to share it, and I release it under CC0 1.0.').check();
   await page.getByRole('button', { name: 'Submit research for public review' }).click();
   await expect(page.getByRole('alert')).toContainText('120 seconds');
   expect(outgoing).toEqual([preview]);
+  expect(licenses).toEqual(['CC0-1.0']);
 });
 
 test('existing handoff cannot accept a preview after direct inputs change', async ({ page }) => {

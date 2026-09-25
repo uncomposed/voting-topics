@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createRelay, SubmissionLedger, RateLimitError, type Publication } from './relay';
-import { createResearchPack } from '../src/domain/research';
+import { CONTRIBUTION_LICENSE, createResearchPack } from '../src/domain/research';
 import { canonicalize } from '../src/domain/portable';
 import { DEMO_ELECTION, DEMO_PROFILE, createDemoWorkspace } from '../src/domain/demo';
 
@@ -35,9 +35,11 @@ test('relay accepts only explicit research, deduplicates, and rejects origin/sch
   const address = server.address(); assert.ok(address && typeof address === 'object');
   const url = `http://127.0.0.1:${address.port}/api/research-contributions`;
   const pack = createResearchPack(DEMO_ELECTION, DEMO_PROFILE, createDemoWorkspace());
-  const post = (value: unknown, origin = 'https://voting.example') => fetch(url, { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json' }, body: JSON.stringify(value) });
+  const post = (value: unknown, origin = 'https://voting.example', license: string | null = CONTRIBUTION_LICENSE.id) => fetch(url, { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json', ...(license ? { 'VT-Contribution-License': license } : {}) }, body: JSON.stringify(value) });
   try {
     assert.equal((await post(pack, 'https://attacker.example')).status, 403);
+    assert.equal((await post(pack, undefined, null)).status, 409);
+    assert.equal((await post(pack, undefined, 'CC-BY-4.0')).status, 409);
     assert.equal((await post({ ...pack, profile: DEMO_PROFILE })).status, 422);
     assert.equal((await post({ ...pack, election: { ...pack.election, ownerLabel: 'SECRET' } })).status, 422);
     assert.equal((await post({ text: 'x'.repeat(1_000_001) })).status, 413);
@@ -61,7 +63,7 @@ test('relay refuses a publisher reply without a pinnable commit and upgrades URL
   const server = createRelay({ origin: 'https://voting.example', ledger: new SubmissionLedger(file, secret, 30, 100), publish: async () => reply });
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
   const address = server.address(); assert.ok(address && typeof address === 'object');
-  const post = () => fetch(`http://127.0.0.1:${address.port}/api/research-contributions`, { method: 'POST', headers: { Origin: 'https://voting.example', 'Content-Type': 'application/json' }, body: JSON.stringify(pack) });
+  const post = () => fetch(`http://127.0.0.1:${address.port}/api/research-contributions`, { method: 'POST', headers: { Origin: 'https://voting.example', 'Content-Type': 'application/json', 'VT-Contribution-License': CONTRIBUTION_LICENSE.id }, body: JSON.stringify(pack) });
   try {
     assert.equal((await post()).status, 502);
     reply = { ...publication, pullRequest: 'https://github.com/other/research/pull/1' };
@@ -120,6 +122,7 @@ test('GitHub publisher uses a scoped installation token, returns the file commit
     assert.deepEqual(JSON.parse(Buffer.from(put.body.content, 'base64').toString()), JSON.parse(JSON.stringify(pack)));
     const pr = requests.find((request) => request.body?.head);
     assert.equal(pr?.body.draft, true);
+    assert.match(pr?.body.body, /released it under CC0 1\.0/u);
     let before = requests.length;
     assert.deepEqual(await publish(pack, digest), expected);
     assert.equal(requests.length - before, 3); // Token, existing PR lookup, and its first commit only.
