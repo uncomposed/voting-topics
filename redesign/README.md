@@ -23,6 +23,7 @@ The proposal also covers what goes in the link: measured sizes, four options, an
 | `session.js` | The author's guided session: five chapters ending in “Make one for a friend,” with a live link-size meter |
 | `agents.js` | Three agent lanes (WebMCP, computer use, paste) that all end in one review tray |
 | `proposal.js` | The live sample in the proposal's hero |
+| `link-format.md` | Draft of the two-layer link: the personal layer in the link, research on GitHub pinned by commit. Revises the per-friend research idea. |
 
 ## Open it locally
 
