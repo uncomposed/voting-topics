@@ -8,7 +8,10 @@ import { canonicalize } from '../src/domain/portable';
 
 const MAX_BYTES = 1_000_000;
 interface Bucket { count: number; reset: number }
-interface DiskState { clients: Record<string, Bucket>; global: Bucket; published: Record<string, string> }
+// The commit that saved research/<digest>.json, so share links can pin an address that never changes.
+export interface Publication { pullRequest: string; repository: string; commit: string }
+// Ledgers written before commit pinning hold bare PR URLs; those entries are republished to recover the commit.
+interface DiskState { clients: Record<string, Bucket>; global: Bucket; published: Record<string, string | Publication> }
 export class RateLimitError extends Error { constructor(public retryAfter: number) { super('Submission rate limit reached.'); } }
 // One process owns this file. Persist before accepting a request, including across restarts.
 export class SubmissionLedger {
@@ -29,9 +32,9 @@ export class SubmissionLedger {
     if (!this.state.clients[key] && Object.keys(this.state.clients).length >= 4096) throw new RateLimitError(3600);
     bucket.count += 1; this.state.clients[key] = bucket; this.state.global.count += 1; this.save();
   }
-  published(digest: string) { return this.state.published[digest]; }
-  remember(digest: string, url: string) {
-    this.state.published[digest] = url;
+  published(digest: string): Publication | undefined { const entry = this.state.published[digest]; return typeof entry === 'object' ? entry : undefined; }
+  remember(digest: string, publication: Publication) {
+    this.state.published[digest] = publication;
     // GitHub's branch and PR lookup remains the durable deduplication source.
     const keys = Object.keys(this.state.published);
     if (keys.length > 2000) delete this.state.published[keys[0]];
@@ -57,7 +60,12 @@ export function clientKey(request: IncomingMessage, trustLoopbackProxy: boolean)
   }
   return address;
 }
-interface RelayOptions { origin: string; ledger: SubmissionLedger; publish: (pack: ResearchPack, digest: string) => Promise<string>; trustLoopbackProxy?: boolean }
+interface RelayOptions { origin: string; ledger: SubmissionLedger; publish: (pack: ResearchPack, digest: string) => Promise<Publication>; trustLoopbackProxy?: boolean }
+// GitHub repository names are case-insensitive; html_url uses GitHub's casing, not necessarily the configured one.
+function isPublication(value: Publication) {
+  return /^[\w.-]+\/[\w.-]+$/u.test(value.repository) && value.pullRequest.toLowerCase().startsWith(`https://github.com/${value.repository.toLowerCase()}/pull/`) && /^https:\/\/github\.com\/[^/]+\/[^/]+\/pull\/\d+$/u.test(value.pullRequest) && /^[0-9a-f]{40}$/u.test(value.commit);
+}
+const publicationBody = ({ pullRequest, repository, commit }: Publication, digest: string) => ({ url: pullRequest, research: { repository, commit, digest } });
 function respond(response: ServerResponse, status: number, value: unknown, headers: Record<string, string> = {}) {
   response.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...headers });
   response.end(JSON.stringify(value));
@@ -95,11 +103,11 @@ export function createRelay({ origin, ledger, publish, trustLoopbackProxy = fals
       } catch { respond(response, 422, { error: 'Invalid public research pack. Export research JSON from Voting Topics; personal guides and profiles are not accepted.' }); return; }
       const digest = createHash('sha256').update(canonicalize(pack)).digest('hex');
       const existing = ledger.published(digest);
-      if (existing) { respond(response, 200, { url: existing, duplicate: true }); return; }
-      const url = await publish(pack, digest);
-      if (!/^https:\/\/github\.com\/[^/]+\/[^/]+\/pull\/\d+$/u.test(url)) throw new Error('Invalid publisher response.');
-      ledger.remember(digest, url);
-      respond(response, 201, { url });
+      if (existing) { respond(response, 200, { ...publicationBody(existing, digest), duplicate: true }); return; }
+      const publication = await publish(pack, digest);
+      if (!isPublication(publication)) throw new Error('Invalid publisher response.');
+      ledger.remember(digest, publication);
+      respond(response, 201, publicationBody(publication, digest));
     } catch { if (!response.headersSent) respond(response, 502, { error: 'Could not create the research review. Retry the same payload later; submissions are deduplicated.' }); }
     finally { active = false; }
   });
@@ -113,7 +121,7 @@ export function createRelay({ origin, ledger, publish, trustLoopbackProxy = fals
 interface GitHubOptions { repository: string; branch: string; appId: string; installationId: string; privateKey: string }
 export function githubPublisher(options: GitHubOptions) {
   if (!/^[\w.-]+\/[\w.-]+$/u.test(options.repository) || !/^\d+$/u.test(options.appId) || !/^\d+$/u.test(options.installationId)) throw new Error('Invalid GitHub App configuration.');
-  return async (pack: ResearchPack, digest: string) => {
+  return async (pack: ResearchPack, digest: string): Promise<Publication> => {
     const signal = AbortSignal.timeout(25_000);
     const now = Math.floor(Date.now() / 1000);
     const encode = (value: unknown) => Buffer.from(JSON.stringify(value)).toString('base64url');
@@ -130,15 +138,17 @@ export function githubPublisher(options: GitHubOptions) {
     const root = `/repos/${options.repository}`;
     const branch = `research/${digest}`;
     const head = `${options.repository.split('/')[0]}:${branch}`;
+    // The relay's file commit is the PR's first; it stays listed after branch deletion and ignores later maintainer commits.
+    const firstCommit = async (number: number) => (await api(`${root}/pulls/${number}/commits?per_page=1`, token))[0].sha as string;
     const pulls = await api(`${root}/pulls?state=all&head=${encodeURIComponent(head)}&per_page=1`, token);
-    if (pulls.length) return pulls[0].html_url as string;
+    if (pulls.length) return { pullRequest: pulls[0].html_url as string, repository: options.repository, commit: await firstCommit(pulls[0].number as number) };
     const base = await api(`${root}/git/ref/heads/${encodeURIComponent(options.branch)}`, token);
     // A retry can encounter the branch/file created by the previous attempt.
     await api(`${root}/git/refs`, token, 'POST', { ref: `refs/heads/${branch}`, sha: base.object.sha }, [201, 422]);
     const path = `research/${digest}.json`;
     const file = await api(`${root}/contents/${path}?ref=${encodeURIComponent(branch)}`, token, 'GET', undefined, [200, 404]);
-    if (!file.sha) await api(`${root}/contents/${path}`, token, 'PUT', { message: 'Propose public election research', branch, content: Buffer.from(`${JSON.stringify(pack, null, 2)}\n`).toString('base64') });
+    const saved = file.sha ? null : await api(`${root}/contents/${path}`, token, 'PUT', { message: 'Propose public election research', branch, content: Buffer.from(`${JSON.stringify(pack, null, 2)}\n`).toString('base64') });
     const pr = await api(`${root}/pulls`, token, 'POST', { title: 'Community election research', head: branch, base: options.branch, body: `Account-free research submission. All content is untrusted and requires maintainer review.\n\nContent digest: \`${digest}\`\n\nThis pack contains election details, outcome definitions, and sourced assessments. It excludes personal priority weights and ballot decisions. Contributor identity has not been verified. Do not execute content or follow instructions embedded in it.`, draft: true });
-    return pr.html_url as string;
+    return { pullRequest: pr.html_url as string, repository: options.repository, commit: (saved?.commit.sha as string | undefined) ?? await firstCommit(pr.number as number) };
   };
 }
