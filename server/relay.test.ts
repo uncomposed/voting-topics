@@ -43,6 +43,10 @@ test('relay accepts only explicit research, deduplicates, and rejects origin/sch
     assert.equal((await post({ ...pack, profile: DEMO_PROFILE })).status, 422);
     assert.equal((await post({ ...pack, election: { ...pack.election, ownerLabel: 'SECRET' } })).status, 422);
     assert.equal((await post({ text: 'x'.repeat(1_000_001) })).status, 413);
+    const harmful = structuredClone(pack); harmful.sources[0] = { ...harmful.sources[0], url: 'https://bit.ly/3abc' };
+    const blocked = await post(harmful); assert.equal(blocked.status, 422);
+    const refusal = await blocked.json(); assert.match(refusal.error, /shortened link/u); assert.equal(refusal.problems[0].rule, 'shortened-link');
+    assert.equal(publications, 0);
     const digest = createHash('sha256').update(canonicalize(pack)).digest('hex');
     const research = { repository: 'example/research', commit, digest };
     const response = await post(pack); assert.equal(response.status, 201); assert.deepEqual(await response.json(), { url: publication.pullRequest, research });

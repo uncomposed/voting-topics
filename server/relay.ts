@@ -5,6 +5,7 @@ import { dirname } from 'node:path';
 import { isIP } from 'node:net';
 import { CONTRIBUTION_LICENSE, CONTRIBUTION_LICENSE_HEADER, ResearchPackSchema, type ResearchPack } from '../src/domain/research';
 import { canonicalize } from '../src/domain/portable';
+import { screenResearch } from '../src/domain/research-screening';
 
 const MAX_BYTES = 1_000_000;
 interface Bucket { count: number; reset: number }
@@ -103,6 +104,9 @@ export function createRelay({ origin, ledger, publish, trustLoopbackProxy = fals
         if (canonicalize(raw) !== canonicalize(pack)) throw new Error('Unexpected or incomplete fields. Export a fresh research pack.');
         if (canonicalize(pack.election.authorship) !== '{"kind":"import"}' || Object.keys(pack.election.lineage).length || pack.election.contests.some((contest) => canonicalize(contest.verification) !== '{"status":"draft"}')) throw new Error('Export a public research pack without private provenance or verification claims.');
       } catch { respond(response, 422, { error: 'Invalid public research pack. Export research JSON from Voting Topics; personal guides and profiles are not accepted.' }); return; }
+      // Clearly harmful content is refused before it can become a public pull request.
+      const problems = screenResearch(pack);
+      if (problems.length) { respond(response, 422, { error: `This research can’t be submitted. ${problems.slice(0, 3).map((problem) => problem.message).join(' ')}${problems.length > 3 ? ` ${problems.length - 3} more problems were found.` : ''}`, problems }); return; }
       const digest = createHash('sha256').update(canonicalize(pack)).digest('hex');
       const existing = ledger.published(digest);
       if (existing) { respond(response, 200, { ...publicationBody(existing, digest), duplicate: true }); return; }
