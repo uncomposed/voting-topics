@@ -15,7 +15,10 @@ import {
   TopicProfileSchema,
 } from '../src/domain/schema';
 
+import { ResearchPackSchema } from '../src/domain/research';
+
 const schemas = {
+  'research-pack.v1': ResearchPackSchema,
   'priority-menu.v1': PriorityMenuSchema,
   'topic-profile.v3': TopicProfileSchema,
   'election-template.v3': ElectionTemplateSchema,

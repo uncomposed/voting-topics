@@ -1,0 +1,17 @@
+# Merge these handlers into the site's existing HTTPS block.
+# Keep all existing static hosting and security headers.
+handle /api/research-contributions {
+    request_body {
+        max_size 1MB
+    }
+    reverse_proxy 127.0.0.1:8787 {
+        # Overwrite, never append or trust a client-supplied address header.
+        header_up X-Real-IP {remote_host}
+    }
+}
+# Existing static-site handler follows, for example:
+# handle {
+#     root * /var/www/voting-topics/current
+#     try_files {path} /index.html
+#     file_server
+# }

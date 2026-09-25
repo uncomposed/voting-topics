@@ -1,9 +1,11 @@
+import { ResearchPackSchema, type ResearchPack } from './research';
 import { parsePeerGuide } from './share';
 import { PriorityMenuSchema, upgradeElection, upgradeTopicProfile, type ElectionTemplate, type PeerGuide, type PriorityMenu, type TopicProfile } from './schema';
 
 export const MAX_ARTIFACT_BYTES = 1_000_000;
 
 export type PortableArtifact =
+  | { kind: 'research'; value: ResearchPack }
   | { kind: 'profile'; value: TopicProfile }
   | { kind: 'election'; value: ElectionTemplate }
   | { kind: 'menu'; value: PriorityMenu }
@@ -42,6 +44,7 @@ export async function fetchArtifactText(input: string): Promise<{ raw: string; r
 export async function parsePortableArtifact(raw: string): Promise<PortableArtifact> {
   if (new TextEncoder().encode(raw).length > MAX_ARTIFACT_BYTES) throw new Error('That artifact exceeds the 1 MB import limit.');
   const value = JSON.parse(raw) as { version?: unknown };
+  if (value.version === 'vt.research-pack.v1') return { kind: 'research', value: ResearchPackSchema.parse(value) };
   if (value.version === 'vt.topic-profile.v1' || value.version === 'vt.topic-profile.v2' || value.version === 'vt.topic-profile.v3') return { kind: 'profile', value: upgradeTopicProfile(value) };
   if (value.version === 'vt.election-template.v2' || value.version === 'vt.election-template.v3') return { kind: 'election', value: upgradeElection(value) };
   if (value.version === 'vt.priority-menu.v1') return { kind: 'menu', value: PriorityMenuSchema.parse(value) };

@@ -1,0 +1,23 @@
+[Unit]
+Description=Voting Topics public research contribution relay
+After=network.target
+
+[Service]
+Type=simple
+User=voting-topics-relay
+Group=voting-topics-relay
+WorkingDirectory=/opt/voting-topics-relay
+EnvironmentFile=/etc/voting-topics-relay.env
+ExecStart=/usr/bin/node --import tsx server/start.ts
+Restart=on-failure
+RestartSec=10
+StateDirectory=voting-topics-relay
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/voting-topics-relay
+
+[Install]
+WantedBy=multi-user.target

@@ -55,6 +55,7 @@ function App() {
     openWorkspace(store.resumeOrCreateWorkspace(profile.id, election.id));
   };
   const importArtifact = (artifact: PortableArtifact, importedFrom?: string) => {
+    if (artifact.kind === 'research') { store.importResearch(artifact.value); navigate('research'); return; }
     if (artifact.kind === 'profile') { store.importProfile(artifact.value); navigate('priorities'); return; }
     if (artifact.kind === 'election') { store.importElection(artifact.value, importedFrom); navigate('election'); return; }
     if (artifact.kind === 'guide') { store.importGuide(artifact.value); setShared(artifact.value); return; }

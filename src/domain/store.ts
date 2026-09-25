@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { ResearchPackSchema, type ResearchPack } from './research';
 import { z } from 'zod';
 import { DEMO_ELECTION, DEMO_PROFILE, createDemoWorkspace } from './demo';
 import type { PrototypeMigrationPreview } from './migration';
@@ -144,6 +145,8 @@ interface AppState {
   importPrototypeLibrary: (preview: PrototypeMigrationPreview) => void;
   setActiveProfile: (id: string) => void;
   updateProfile: (patch: Partial<Pick<TopicProfile, 'title' | 'ownerLabel'>>) => void;
+  replaceProfileTopics: (topics: Topic[], title?: string) => void;
+  importResearch: (pack: ResearchPack) => string;
   addTopic: () => void;
   addMenuTopics: (itemIds: string[]) => void;
   applyPriorityProposal: (proposal: PriorityProposal, selectedKeys: Set<string>, toolLabel?: string) => void;
@@ -282,6 +285,39 @@ export const useAppStore = create<AppState>((set, get) => {
       const now = new Date().toISOString();
       commit({ profiles: state.profiles.map((item) => item.id === profile.id ? TopicProfileSchema.parse({ ...item, ...patch, updatedAt: now }) : item) });
     },
+    replaceProfileTopics: (topics, title) => {
+      const { state, profile } = context();
+      if (!profile) throw new Error('Choose a profile.');
+      const now = new Date().toISOString();
+      const nextTopics = topics.map((topic) => {
+        const previous = profile.topics.find((item) => item.id === topic.id);
+        const changed = previous && (previous.title !== topic.title || previous.description !== topic.description);
+        return { ...topic, origin: changed && topic.origin ? { ...topic.origin, customized: true } : topic.origin };
+      });
+      const nextProfile = TopicProfileSchema.parse({ ...profile, title: title ?? profile.title, topics: nextTopics, updatedAt: now });
+      const unchanged = new Set(topics.filter((topic) => profile.topics.some((old) => old.id === topic.id && old.title === topic.title && old.description === topic.description)).map((topic) => topic.id));
+      const valid = new Set(topics.map((topic) => topic.id));
+      const workspaces = state.workspaces.map((workspace) => {
+        if (workspace.profileId !== profile.id) return workspace;
+        const election = state.elections.find((item) => item.id === workspace.electionId);
+        if (!election) return workspace;
+        const mapping = { ...workspace.mapping, updatedAt: now, contests: workspace.mapping.contests.map((contest) => ({ ...contest, relevantTopicIds: contest.relevantTopicIds.filter((id) => valid.has(id)), assessments: contest.assessments.filter((cell) => unchanged.has(cell.topicId)) })).filter((contest) => contest.relevantTopicIds.length) };
+        return regenerateWorkspace(nextProfile, election, { ...workspace, mapping, decisions: workspace.decisions.map((decision) => ({ ...decision, confirmed: false })) }, now);
+      });
+      commit({ profiles: state.profiles.map((item) => item.id === profile.id ? nextProfile : item), workspaces });
+    },
+    importResearch: (input) => {
+      const pack = ResearchPackSchema.parse(input);
+      const now = new Date().toISOString();
+      const profile = TopicProfileSchema.parse({ ...blankProfile(`${pack.election.title} priorities`.slice(0, 200)), topics: pack.outcomes.map((outcome) => ({ ...outcome, stars: null, sources: [] })), authorship: { kind: 'import' } });
+      const election = ElectionTemplateSchema.parse({ ...pack.election, id: newId('election'), authorship: { kind: 'import' }, lineage: { parentElectionId: pack.election.id }, contests: pack.election.contests.map((contest) => ({ ...contest, verification: { status: 'draft' } })) });
+      const blank = blankWorkspace(profile, election, now);
+      const mapping = ElectionMapSchema.parse({ ...blank.mapping, sources: pack.sources, contests: pack.contests.map((contest) => ({ ...contest, authorship: { kind: 'import' }, verification: { status: 'draft' }, assessments: contest.assessments.map((cell) => ({ ...cell, authorship: { kind: 'import' }, verification: { status: 'draft' } })) })) });
+      const workspace = regenerateWorkspace(profile, election, { ...blank, mapping }, now);
+      const state = get();
+      commit({ profiles: [...state.profiles, profile], elections: [...state.elections, election], workspaces: [...state.workspaces, workspace], activeProfileId: profile.id, activeElectionId: election.id, activeWorkspaceId: workspace.id });
+      return workspace.id;
+    },
     addTopic: () => {
       const { state, profile } = context();
       if (!profile) return;
@@ -315,38 +351,16 @@ export const useAppStore = create<AppState>((set, get) => {
     },
     updateTopic: (topicId, patch) => {
       const { state, profile } = context();
-      if (!profile) return 0;
-      const before = profile.topics.find((topic) => topic.id === topicId);
-      if (!before) return 0;
+      const before = profile?.topics.find((topic) => topic.id === topicId);
+      if (!profile || !before) return 0;
       const wordingChanged = (patch.title !== undefined && patch.title !== before.title) || (patch.description !== undefined && patch.description !== before.description);
-      const now = new Date().toISOString();
-      const nextProfile = TopicProfileSchema.parse({ ...profile, topics: profile.topics.map((topic) => topic.id === topicId ? { ...topic, ...patch, origin: wordingChanged && topic.origin ? { ...topic.origin, customized: true } : topic.origin } : topic), updatedAt: now });
-      let invalidated = 0;
-      const elections = new Map(state.elections.map((item) => [item.id, item]));
-      const workspaces = state.workspaces.map((workspace) => {
-        if (workspace.profileId !== profile.id) return workspace;
-        const election = elections.get(workspace.electionId);
-        if (!election) return workspace;
-        const mapping = wordingChanged ? { ...workspace.mapping, updatedAt: now, contests: workspace.mapping.contests.map((contest) => ({ ...contest, assessments: contest.assessments.filter((assessment) => { const keep = assessment.topicId !== topicId; if (!keep) invalidated += 1; return keep; }) })) } : workspace.mapping;
-        return regenerateWorkspace(nextProfile, election, { ...workspace, mapping }, now);
-      });
-      commit({ profiles: state.profiles.map((item) => item.id === profile.id ? nextProfile : item), workspaces });
+      const invalidated = wordingChanged ? state.workspaces.filter((item) => item.profileId === profile.id).reduce((total, workspace) => total + workspace.mapping.contests.reduce((count, contest) => count + contest.assessments.filter((cell) => cell.topicId === topicId).length, 0), 0) : 0;
+      get().replaceProfileTopics(profile.topics.map((topic) => topic.id === topicId ? { ...topic, ...patch } : topic));
       return invalidated;
     },
     removeTopic: (topicId) => {
-      const { state, profile } = context();
-      if (!profile) return;
-      const now = new Date().toISOString();
-      const nextProfile = TopicProfileSchema.parse({ ...profile, topics: profile.topics.filter((topic) => topic.id !== topicId), updatedAt: now });
-      const elections = new Map(state.elections.map((item) => [item.id, item]));
-      const workspaces = state.workspaces.map((workspace) => {
-        if (workspace.profileId !== profile.id) return workspace;
-        const election = elections.get(workspace.electionId);
-        if (!election) return workspace;
-        const mapping = { ...workspace.mapping, updatedAt: now, contests: workspace.mapping.contests.map((contest) => ({ ...contest, relevantTopicIds: contest.relevantTopicIds.filter((id) => id !== topicId), assessments: contest.assessments.filter((assessment) => assessment.topicId !== topicId) })) };
-        return regenerateWorkspace(nextProfile, election, { ...workspace, mapping }, now);
-      });
-      commit({ profiles: state.profiles.map((item) => item.id === profile.id ? nextProfile : item), workspaces });
+      const { profile } = context();
+      if (profile) get().replaceProfileTopics(profile.topics.filter((topic) => topic.id !== topicId));
     },
     createElection: () => {
       const election = blankElection();
@@ -369,7 +383,8 @@ export const useAppStore = create<AppState>((set, get) => {
     },
     applyElectionProposal: (proposal, toolLabel) => {
       const election = ElectionTemplateSchema.parse({ ...proposal.election, authorship: { kind: 'chatbot', toolLabel, taskId: proposal.taskId, inputDigest: proposal.inputDigest }, contests: proposal.election.contests.map((contest) => ({ ...contest, verification: { status: 'draft' } })) });
-      commit({ elections: [...get().elections.filter((item) => item.id !== election.id), election], activeElectionId: election.id });
+      replaceElectionEverywhere(election, new Set(election.contests.map((contest) => contest.id)));
+      set({ activeElectionId: election.id });
       return election.id;
     },
     setActiveElection: (id) => commit({ activeElectionId: id }),
@@ -444,7 +459,7 @@ export const useAppStore = create<AppState>((set, get) => {
       const remaining = workspace.mapping.contests.filter((contest) => contest.contestId !== contestId);
       const contestMap = { contestId, relevantTopicIds: topicIds, assessments: (existing?.assessments ?? []).filter((assessment) => topicIds.includes(assessment.topicId)), authorship: { kind: 'human' as const }, verification: verifiedNow() };
       const mapping = ElectionMapSchema.parse({ ...workspace.mapping, contests: topicIds.length ? [...remaining, contestMap] : remaining, updatedAt: now });
-      const next = regenerateWorkspace(profile, election, { ...workspace, mapping }, now);
+      const next = regenerateWorkspace(profile, election, { ...workspace, mapping, decisions: workspace.decisions.map((decision) => decision.contestId === contestId ? { ...decision, confirmed: false } : decision) }, now);
       commit({ workspaces: state.workspaces.map((item) => item.id === workspace.id ? next : item) });
     },
     applyRelevanceProposal: (proposal, contestIds, toolLabel) => {
@@ -459,7 +474,7 @@ export const useAppStore = create<AppState>((set, get) => {
         return [{ contestId: contest.id, relevantTopicIds: topicIds, assessments: (existing?.assessments ?? []).filter((assessment) => topicIds.includes(assessment.topicId)), authorship: { kind: 'chatbot' as const, toolLabel, taskId: proposal.taskId, inputDigest: proposal.inputDigest }, verification: verifiedNow(now) }];
       });
       const mapping = ElectionMapSchema.parse({ ...workspace.mapping, contests, updatedAt: now });
-      const next = regenerateWorkspace(profile, election, { ...workspace, mapping }, now);
+      const next = regenerateWorkspace(profile, election, { ...workspace, mapping, decisions: workspace.decisions.map((decision) => proposed.has(decision.contestId) ? { ...decision, confirmed: false } : decision) }, now);
       commit({ workspaces: state.workspaces.map((item) => item.id === workspace.id ? next : item) });
     },
     upsertSource: (source) => {
@@ -485,10 +500,12 @@ export const useAppStore = create<AppState>((set, get) => {
       const accepted = batch.assessments.filter((assessment) => acceptedKeys.has(`${assessment.optionId}\u0000${assessment.topicId}`)).map((assessment) => ({ ...assessment, authorship: { kind: 'chatbot' as const, toolLabel, taskId: batch.taskId, inputDigest: batch.inputDigest }, verification: verifiedNow() }));
       const contestMap = workspace.mapping.contests.find((contest) => contest.contestId === batch.contestId);
       if (!contestMap) return;
+      const citedIds = new Set(accepted.flatMap((cell) => cell.status === 'assessed' ? cell.sourceIds : []));
+      const acceptedSources = batch.sources.filter((source) => citedIds.has(source.id));
       const acceptedKeysInternal = new Set(accepted.map((assessment) => `${assessment.optionId}\u0000${assessment.topicId}`));
       const contests = workspace.mapping.contests.map((contest) => contest.contestId !== batch.contestId ? contest : { ...contest, assessments: [...contest.assessments.filter((assessment) => !acceptedKeysInternal.has(`${assessment.optionId}\u0000${assessment.topicId}`)), ...accepted] });
       const now = new Date().toISOString();
-      const mapping = ElectionMapSchema.parse({ ...workspace.mapping, sources: [...workspace.mapping.sources.filter((source) => !batch.sources.some((incoming) => incoming.id === source.id)), ...batch.sources], contests, updatedAt: now });
+      const mapping = ElectionMapSchema.parse({ ...workspace.mapping, sources: [...workspace.mapping.sources.filter((source) => !acceptedSources.some((incoming) => incoming.id === source.id)), ...acceptedSources], contests, updatedAt: now });
       const next = regenerateWorkspace(profile, election, { ...workspace, mapping, decisions: workspace.decisions.map((decision) => decision.contestId === batch.contestId ? { ...decision, confirmed: false } : decision) }, now);
       commit({ workspaces: state.workspaces.map((item) => item.id === workspace.id ? next : item) });
     },

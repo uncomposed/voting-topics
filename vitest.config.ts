@@ -7,6 +7,6 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/test-setup.ts'],
     globals: true,
-    exclude: ['e2e/**', 'tests/**', 'node_modules/**'],
+    exclude: ['research-repository/**', 'server/**', 'e2e/**', 'tests/**', 'node_modules/**'],
   }
 });
