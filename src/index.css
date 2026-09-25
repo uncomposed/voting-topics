@@ -145,6 +145,17 @@ h3 {
   color: var(--error);
 }
 
+.notice-review {
+  border-color: var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 450;
+}
+
+.notice-review-pending {
+  border-left: 0.4rem solid var(--gold);
+}
+
 .notice-success {
   border-color: #9bbba9;
   background: var(--green-pale);

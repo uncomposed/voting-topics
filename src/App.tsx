@@ -13,6 +13,8 @@ import { SharePage } from './features/SharePage';
 import { AgentPanel } from './components/AgentPanel';
 import { ViewSchema, useAgentState } from './agent/workflow';
 import { SharedGuide } from './features/SharedGuide';
+import { ResearchReviewNotice } from './components/ResearchReviewNotice';
+import type { ReviewStatus } from './domain/peer-link';
 
 type View = 'home' | 'priorities' | 'election' | 'research' | 'review' | 'share';
 
@@ -24,6 +26,7 @@ function App() {
   const store = useAppStore();
   const [view, setView] = useState<View>('home');
   const [shared, setShared] = useState<PeerGuide | null>(null);
+  const [sharedReview, setSharedReview] = useState<ReviewStatus | undefined>();
   useEffect(() => { useAgentState.setState({ viewedGuide: shared }); }, [shared]);
   const [linkError, setLinkError] = useState('');
   const [migration, setMigration] = useState<MigrationPreview | null>(null);
@@ -45,7 +48,7 @@ function App() {
 
   useEffect(() => {
     const inspectHash = () => { void readPeerGuideUrl(window.location.href).then((result) => {
-      if (result.kind === 'valid') { setShared(result.guide); setLinkError(''); }
+      if (result.kind === 'valid') { setShared(result.guide); setSharedReview(result.review); setLinkError(''); }
       if (result.kind === 'invalid') setLinkError(result.error);
     }); };
     inspectHash(); window.addEventListener('hashchange', inspectHash); return () => window.removeEventListener('hashchange', inspectHash);
@@ -67,7 +70,7 @@ function App() {
     if (artifact.kind === 'research') { store.importResearch(artifact.value); navigate('research'); return; }
     if (artifact.kind === 'profile') { store.importProfile(artifact.value); navigate('priorities'); return; }
     if (artifact.kind === 'election') { store.importElection(artifact.value, importedFrom); navigate('election'); return; }
-    if (artifact.kind === 'guide') { store.importGuide(artifact.value); setShared(artifact.value); return; }
+    if (artifact.kind === 'guide') { store.importGuide(artifact.value); setShared(artifact.value); setSharedReview(undefined); return; }
     const now = new Date().toISOString();
     const profileFromMenu = TopicProfileSchema.parse({ version: 'vt.topic-profile.v3', id: newId('profile'), title: artifact.value.title, topics: artifact.value.items.map((item) => ({ id: newId('topic'), title: item.statement, category: item.category, stars: null, sources: [], origin: { menuId: artifact.value.id, menuItemId: item.id, menuRevision: item.revision, menuDigest: artifact.value.digest, customized: false } })), authorship: { kind: 'import' }, createdAt: now, updatedAt: now });
     store.importProfile(profileFromMenu); navigate('priorities');
@@ -82,6 +85,7 @@ function App() {
     <header className="app-header"><button className="brand-button" onClick={() => navigate('home')} type="button">Voting Topics</button>{!shared && <nav className="main-nav" aria-label="Builder steps" tabIndex={0}><button aria-current={view === 'priorities' ? 'page' : undefined} disabled={!profile} onClick={() => navigate('priorities')} type="button">1 Priorities</button><button aria-current={view === 'election' ? 'page' : undefined} disabled={!election} onClick={() => navigate('election')} type="button">2 Election</button><button aria-current={view === 'research' ? 'page' : undefined} disabled={!canPair && !canResearch} onClick={canResearch ? () => navigate('research') : openPair} type="button">3 Pair & research</button><button aria-current={view === 'review' ? 'page' : undefined} disabled={!canResearch} onClick={() => navigate('review')} type="button">4 Draft & review</button><button aria-current={view === 'share' ? 'page' : undefined} disabled={!canResearch} onClick={() => navigate('share')} type="button">5 Share</button></nav>}<span className="header-context">{shared ? 'Peer inspection' : navContext}</span></header>
     <AgentPanel />
     {linkError && <div className="notice-wrap"><p className="notice notice-error" role="alert">{linkError}</p></div>}
+    {shared && sharedReview && <div className="notice-wrap"><ResearchReviewNotice author={shared.authorLabel} review={sharedReview} /></div>}
     {shared ? <SharedGuide guide={shared} onFork={(author) => { store.forkGuide(shared, author); window.history.replaceState({}, '', `${window.location.pathname}${window.location.search}`); setShared(null); setView('priorities'); }} onImportElection={() => { const now = new Date().toISOString(); store.importElection({ ...shared.election, id: newId('election'), title: `${shared.election.title} copy`, authorship: { kind: 'fork' }, lineage: { parentElectionId: shared.election.id, parentDigest: shared.snapshotDigest }, createdAt: now, updatedAt: now }); window.history.replaceState({}, '', `${window.location.pathname}${window.location.search}`); setShared(null); setView('election'); }} /> : view === 'home' ? <LibraryHome
       archived={{ profiles: store.preferences.archivedProfileIds, elections: store.preferences.archivedElectionIds, workspaces: store.preferences.archivedWorkspaceIds, guides: store.preferences.archivedGuideIds }}
       elections={store.elections}

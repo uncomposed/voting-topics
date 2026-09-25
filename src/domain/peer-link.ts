@@ -177,14 +177,36 @@ export async function createPeerLink(guideInput: PeerGuide, research: ResearchRe
 
 export type FetchResearch = (url: string) => Promise<string>;
 
+export class ResearchNotFoundError extends Error {}
+
 export const fetchResearchText: FetchResearch = async (url) => {
   const response = await fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer', headers: { Accept: 'application/json,text/plain' }, signal: AbortSignal.timeout(10_000) });
+  if (response.status === 404) throw new ResearchNotFoundError('GitHub returned 404.');
   if (!response.ok) throw new Error(`GitHub returned ${response.status}.`);
   if (Number(response.headers.get('content-length') ?? 0) > MAX_RESEARCH_BYTES) throw new Error('Research exceeds 1 MB.');
   const raw = await response.text();
   if (new TextEncoder().encode(raw).length > MAX_RESEARCH_BYTES) throw new Error('Research exceeds 1 MB.');
   return raw;
 };
+
+// Review status is mutable, so it is read from the library's default branch rather than the pinned commit.
+// A maintainer merges reviews/<digest>.json when publication review is complete (see research-repository/README.md).
+export type ReviewStatus = { state: 'reviewed'; asOfDate: string } | { state: 'unreviewed' } | { state: 'unknown' };
+const ReviewRecordSchema = z.object({ version: z.literal('us-election-research.review.v1'), researchDigest: z.string(), asOfDate: z.string().date() }).passthrough();
+
+export function reviewUrl(reference: ResearchReference): string {
+  const { repository, digest } = ResearchReferenceSchema.parse(reference);
+  return `https://raw.githubusercontent.com/${repository}/HEAD/reviews/${digest}.json`;
+}
+
+export async function checkReview(reference: ResearchReference, fetchResearch: FetchResearch = fetchResearchText): Promise<ReviewStatus> {
+  try {
+    const record = ReviewRecordSchema.parse(JSON.parse(await fetchResearch(reviewUrl(reference))));
+    return record.researchDigest === reference.digest ? { state: 'reviewed', asOfDate: record.asOfDate } : { state: 'unknown' };
+  } catch (error) {
+    return error instanceof ResearchNotFoundError ? { state: 'unreviewed' } : { state: 'unknown' };
+  }
+}
 
 export class ResearchUnavailableError extends PeerLinkError {}
 export class ResearchMismatchError extends PeerLinkError {}

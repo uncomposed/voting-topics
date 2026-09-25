@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DEMO_ELECTION, DEMO_PROFILE, createDemoWorkspace } from '../domain/demo';
-import { assemblePeerGuide, createPeerLink, researchUrl, type PeerLink } from '../domain/peer-link';
+import { ResearchNotFoundError, assemblePeerGuide, checkReview, createPeerLink, researchUrl, reviewUrl, type PeerLink } from '../domain/peer-link';
 import { createResearchPack, researchDigest, type ResearchPack } from '../domain/research';
 import { buildPeerGuideUrl, buildPeerLinkUrl, createPeerGuide, readPeerGuideUrl } from '../domain/share';
 import type { ElectionWorkspace } from '../domain/schema';
@@ -21,10 +21,14 @@ async function publish(workspace = reviewedWorkspace()) {
   return { guide, pack, research };
 }
 
-function host(pack: ResearchPack) {
+function host(pack: ResearchPack, review?: unknown) {
   const requested: string[] = [];
   // The relay stores packs pretty-printed; the reader must digest the parsed pack, not the bytes.
-  const fetchResearch = async (url: string) => { requested.push(url); return `${JSON.stringify(pack, null, 2)}\n`; };
+  const fetchResearch = async (url: string) => {
+    requested.push(url);
+    if (url.includes('/reviews/')) { if (review === undefined) throw new ResearchNotFoundError('404'); return JSON.stringify(review); }
+    return `${JSON.stringify(pack, null, 2)}\n`;
+  };
   return { requested, fetchResearch };
 }
 
@@ -37,7 +41,11 @@ describe('two-layer p4 share link', () => {
     const opened = await readPeerGuideUrl(url, fetchResearch);
     expect(opened.kind).toBe('valid');
     if (opened.kind !== 'valid') return;
-    expect(requested).toEqual([`https://raw.githubusercontent.com/example/research/${commit}/research/${research.digest}.json`]);
+    expect(requested.slice().sort()).toEqual([
+      `https://raw.githubusercontent.com/example/research/${commit}/research/${research.digest}.json`,
+      `https://raw.githubusercontent.com/example/research/HEAD/reviews/${research.digest}.json`,
+    ].sort());
+    expect(opened.review).toEqual({ state: 'unreviewed' });
     expect(opened.guide.draft.contests).toEqual(guide.draft.contests);
     expect(opened.guide.decisions).toEqual(guide.decisions);
     expect(opened.guide.profile.topics.map((topic) => [topic.id, topic.stars])).toEqual(guide.profile.topics.map((topic) => [topic.id, topic.stars]));
@@ -50,6 +58,17 @@ describe('two-layer p4 share link', () => {
     // Key order matters to the page: STAR scores render in record order.
     const decoded = await readPeerGuideUrl(selfContained);
     expect(decoded.kind === 'valid' && JSON.stringify(decoded.guide.draft.contests)).toBe(JSON.stringify(opened.guide.draft.contests));
+  });
+
+  it('reports review status from the library’s default branch without blocking the guide', async () => {
+    const { research } = await publish();
+    const record = { version: 'us-election-research.review.v1', researchDigest: research.digest, country: 'US', state: 'ME', coverage: 'partial-research', asOfDate: '2026-09-22', summary: 'Mayor only.', supersedes: [] };
+    const serve = (value: unknown) => async (url: string) => { expect(url).toBe(reviewUrl(research)); if (value instanceof Error) throw value; return typeof value === 'string' ? value : JSON.stringify(value); };
+    expect(await checkReview(research, serve(record))).toEqual({ state: 'reviewed', asOfDate: '2026-09-22' });
+    expect(await checkReview(research, serve(new ResearchNotFoundError('404')))).toEqual({ state: 'unreviewed' });
+    expect(await checkReview(research, serve(new Error('offline')))).toEqual({ state: 'unknown' });
+    expect(await checkReview(research, serve({ ...record, researchDigest: 'f'.repeat(64) }))).toEqual({ state: 'unknown' });
+    expect(await checkReview(research, serve('<html>blocked</html>'))).toEqual({ state: 'unknown' });
   });
 
   it('keeps overrides, notes, and chatbot provenance that the research pack omits', async () => {

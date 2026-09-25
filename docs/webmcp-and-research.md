@@ -38,7 +38,7 @@ App requests are limited to:
 1. Static app assets and schemas (the development server also has its normal development connection).
 2. An explicit public-artifact fetch initiated by the user, without credentials.
 3. An explicit contribution POST to `/api/research-contributions`, containing exactly the displayed research JSON, with credentials omitted and no referrer.
-4. Opening a two-layer `p4` guide link fetches its research pack from `raw.githubusercontent.com` by commit, with credentials omitted and no referrer. GitHub sees the friend's IP address and the pack requested, not the personal layer after the `#`.
+4. Opening a two-layer `p4` guide link fetches its research pack from `raw.githubusercontent.com` by commit, and its review record from the library's default branch, with credentials omitted and no referrer. GitHub sees the friend's IP address and the files requested, not the personal layer after the `#`.
 
 There is no background synchronization, contribution polling, analytics, or AI-provider call added by this integration. Free-text research could contain information a user entered deliberately or accidentally: preview before publishing. Hosting providers see ordinary request metadata; this is not a claim that no network traffic exists.
 

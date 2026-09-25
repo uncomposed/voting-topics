@@ -56,6 +56,7 @@ A shorter link for guides whose research is published. It carries only the perso
 - The writer refuses to create a link unless the assembled guide matches the author's guide in contests, ratings, evidence, marks and decisions.
 - Not kept: individual verification times (every item takes the latest), chatbot task ids and input digests, priority categories, notes, sources and menu origin, and the author's election provenance.
 - A blocked or failed fetch and a digest mismatch show different messages. Neither alters local work.
+- Review status is checked at the same time from `https://raw.githubusercontent.com/<repository>/HEAD/reviews/<digest>.json`, the library's default branch, because status can change after publication. A matching `us-election-research.review.v1` record shows "Reviewed research"; a 404 shows "Not reviewed yet" and tells the friend to treat the claims as the author's own research; anything else shows "Review status unknown". The guide opens in every case. Self-contained `p3` links show no review status.
 
 The share page does not write `p4` links yet.
 

@@ -11,7 +11,7 @@ async function demoLinks(baseURL: string) {
   const pack = createResearchPack(DEMO_ELECTION, DEMO_PROFILE, workspace);
   const research = { repository: 'example/research', commit: 'c'.repeat(40), digest: await researchDigest(pack) };
   const link = await createPeerLink(guide, research, pack);
-  return { pack, fileUrl: researchUrl(research), selfContained: buildPeerGuideUrl(guide, `${baseURL}/`).url, twoLayer: buildPeerLinkUrl(link, `${baseURL}/`).url };
+  return { pack, digest: research.digest, fileUrl: researchUrl(research), selfContained: buildPeerGuideUrl(guide, `${baseURL}/`).url, twoLayer: buildPeerLinkUrl(link, `${baseURL}/`).url };
 }
 
 // The page as a friend reads it, minus the snapshot fingerprint, which differs by design between formats.
@@ -26,15 +26,30 @@ test('a p4 link fetches research by commit and shows the same guide as a self-co
   expect(twoLayer.length).toBeLessThan(selfContained.length / 2);
   const fetched: string[] = [];
   await page.route('https://raw.githubusercontent.com/**', async (route) => {
-    fetched.push(route.request().url());
+    const url = route.request().url(); fetched.push(url);
+    if (url.includes('/reviews/')) { await route.fulfill({ status: 404, headers: { 'Access-Control-Allow-Origin': '*' }, body: '404: Not Found' }); return; }
     await route.fulfill({ status: 200, contentType: 'text/plain; charset=utf-8', headers: { 'Access-Control-Allow-Origin': '*' }, body: `${JSON.stringify(pack, null, 2)}\n` });
   });
   const expected = await friendView(page, selfContained);
   expect(fetched).toEqual([]);
   const actual = await friendView(page, twoLayer);
-  expect(fetched).toEqual([fileUrl]);
+  expect(fetched.filter((url) => !url.includes('/reviews/'))).toEqual([fileUrl]);
   expect(actual).toBe(expected);
   await expect(page.getByRole('alert')).toHaveCount(0);
+  await expect(page.getByRole('status').filter({ hasText: 'Not reviewed yet.' })).toContainText('Treat the claims as Alex’s own research.');
+  // A self-contained link has no library review status to report.
+  await page.goto(selfContained);
+  await expect(page.getByText('I trust Jordan on transit.')).toBeVisible();
+  await expect(page.getByText('Not reviewed yet.')).toHaveCount(0);
+});
+
+test('a p4 link whose research has a merged review record says it was reviewed', async ({ page, baseURL }) => {
+  const { pack, twoLayer, digest } = await demoLinks(baseURL!);
+  const record = { version: 'us-election-research.review.v1', researchDigest: digest, country: 'US', state: 'ME', coverage: 'partial-research', asOfDate: '2026-09-22', summary: 'Demo.', supersedes: [] };
+  await page.route('https://raw.githubusercontent.com/**', (route) => route.fulfill({ status: 200, headers: { 'Access-Control-Allow-Origin': '*' }, body: JSON.stringify(route.request().url().includes('/example/research/HEAD/reviews/') ? record : pack) }));
+  await page.goto(twoLayer);
+  await expect(page.getByRole('status').filter({ hasText: 'Reviewed research.' })).toContainText('research as of 2026-09-22');
+  await expect(page.getByText('Not reviewed yet.')).toHaveCount(0);
 });
 
 test('a p4 link whose research is blocked or altered explains why and changes nothing', async ({ page, baseURL }) => {

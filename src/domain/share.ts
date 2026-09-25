@@ -1,6 +1,6 @@
 import { gzipSync, gunzipSync, strFromU8, strToU8 } from 'fflate';
 import { canonicalize, sha256 } from './portable';
-import { PeerLinkSchema, ResearchMismatchError, ResearchUnavailableError, fetchResearchText, openPeerLink, type FetchResearch, type PeerLink } from './peer-link';
+import { PeerLinkSchema, ResearchMismatchError, ResearchUnavailableError, checkReview, fetchResearchText, openPeerLink, type FetchResearch, type PeerLink, type ReviewStatus } from './peer-link';
 import {
   GUIDE_VERSION,
   LegacyPeerGuideSchema,
@@ -177,7 +177,8 @@ export function buildPeerLinkUrl(linkInput: PeerLink, baseUrl: string): { url: s
   return { url: result, withinTarget: result.length < TARGET_SHARE_URL_LENGTH };
 }
 
-export type SharedGuideResult = { kind: 'none' } | { kind: 'valid'; guide: PeerGuide } | { kind: 'invalid'; error: string };
+// Only p4 guides have a review status; a p3 guide carries the author's own research and nothing else.
+export type SharedGuideResult = { kind: 'none' } | { kind: 'valid'; guide: PeerGuide; review?: ReviewStatus } | { kind: 'invalid'; error: string };
 
 export async function readPeerGuideUrl(urlInput: string, fetchResearch: FetchResearch = fetchResearchText): Promise<SharedGuideResult> {
   try {
@@ -190,7 +191,10 @@ export async function readPeerGuideUrl(urlInput: string, fetchResearch: FetchRes
     const decompressed = gunzipSync(fromBase64Url(raw.slice(prefix.length)), { out: new Uint8Array(MAX_DECOMPRESSED_BYTES + 1) });
     if (decompressed.length > MAX_DECOMPRESSED_BYTES) return { kind: 'invalid', error: 'This snapshot expands beyond the safe limit. Local work was not changed.' };
     const value: unknown = JSON.parse(strFromU8(decompressed));
-    return { kind: 'valid', guide: prefix === RESEARCH_LINK_PREFIX ? await openPeerLink(value, fetchResearch) : await parsePeerGuide(value) };
+    if (prefix !== RESEARCH_LINK_PREFIX) return { kind: 'valid', guide: await parsePeerGuide(value) };
+    const link = PeerLinkSchema.parse(value);
+    const [guide, review] = await Promise.all([openPeerLink(link, fetchResearch), checkReview(link.research, fetchResearch)]);
+    return { kind: 'valid', guide, review };
   } catch (error) {
     if (error instanceof ResearchUnavailableError) return { kind: 'invalid', error: 'This guide’s research couldn’t be loaded from GitHub. Some school and work networks block it, so try another connection. Local work was not changed.' };
     if (error instanceof ResearchMismatchError) return { kind: 'invalid', error: 'The research this link points to doesn’t match its fingerprint, so the guide wasn’t opened. Local work was not changed.' };
