@@ -4,7 +4,7 @@ Status: draft, nothing implemented. Written by Claude on 2026-09-25 against the 
 
 ## In one paragraph
 
-A friend's link carries only the personal layer: the author's ratings, which races and priorities this friend's ballot uses, hand overrides, notes, and the author's own claims about what they checked. The public layer is the author's research pack, stored once on GitHub by the existing relay. The link names that pack by two things: its content fingerprint, which proves the file is the right one, and the commit it was saved in, which keeps the address from changing. The friend's browser fetches the pack, checks the fingerprint, and assembles the same `PeerGuide` the friend view already renders. GitHub becomes storage we don't have to trust.
+A friend's link carries only the personal layer: the author's ratings, which races and priorities this friend's ballot uses, hand overrides, notes, and the author's own claims about what they checked. The public layer is the author's research pack, stored once on GitHub by the existing relay, in the separate public research repository Codex proposed (`uncomposed/us-election-research`, not created yet). The link names that pack by two things: its content fingerprint, which proves the file is the right one, and the commit it was saved in, which keeps the address from changing. The friend's browser fetches the pack, checks the fingerprint, and assembles the same `PeerGuide` the friend view already renders. GitHub becomes storage we don't have to trust.
 
 ## Measured size
 
@@ -25,7 +25,7 @@ The `p4` figure uses random fingerprints, since fake ones compress unrealistical
 {
   "version": "vt.peer-link.v1",
   "research": {
-    "repository": "uncomposed/voting-topics",
+    "repository": "uncomposed/us-election-research",
     "commit": "<40 hex>",
     "digest": "<64 hex, SHA-256 of the canonical research pack>"
   },
@@ -53,7 +53,7 @@ The `p4` figure uses random fingerprints, since fake ones compress unrealistical
 
 The proposal said each friend's trimmed research would become its own draft pull request. Reading the relay reverses that:
 
-1. **Trimming hides nothing.** Every pack becomes a public branch and draft pull request the moment it's submitted. A friend who never sees a trimmed pack could still find the full one.
+1. **Trimming hides little.** Every pack becomes a public branch and draft pull request the moment it's submitted. Someone who browses the repository can find every pack for an election and match them to one author by their shared claims.
 2. **The site-wide limit would run out.** `SubmissionLedger` allows 10 submissions per person per hour but only 100 per day for the whole site (`VT_GLOBAL_DAILY_LIMIT`). Twenty authors sharing with five friends each would use the whole day.
 
 So the author publishes research once per election, and each friend's link picks the races and priorities from it. The privacy choice moves to publish time. A priority's title appears in the pack as an "outcome" if any published race uses it. An author who doesn't want a priority's title public keeps it out of the published research, and races that depend on it fall back to a self-contained `p3` link.
