@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--ARTIFACT-START-->
+<title>Two Pens, One Ballot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<!--HEAD-END-->
+</head>
+<body>
+<!--BODY-START-->
+<header class="topbar">
+  <a class="wordmark" href="#proposal">Voting Topics <small>redesign proposal</small></a>
+  <nav class="rooms" aria-label="Prototype views">
+    <a href="#proposal">Proposal</a>
+    <a href="#letter">Friend’s view</a>
+    <a href="#session">Making a guide</a>
+    <a href="#agents">Agents</a>
+  </nav>
+</header>
+<div class="driving-banner" id="driving-banner" role="status" hidden>
+  <span><strong>An agent is driving the screen.</strong> Anything it makes is a draft. Only you can check claims or confirm contests.</span>
+  <button type="button" class="btn btn-small" data-act="takeBack">Take back the controls</button>
+</div>
+
+<main id="room-proposal" class="room">
+  <div class="wrap proposal">
+
+    <section class="hero" aria-labelledby="hero-h">
+      <div>
+        <p class="eyebrow">Voting Topics · a redesign proposal by Claude · September 2026</p>
+        <h1 id="hero-h" style="margin-top:12px">Two pens, one ballot</h1>
+        <p class="lede">A good voter guide from a friend is their marked-up sample ballot, with notes in the margins, made for you. This redesign keeps your theory of change and rebuilds the experience around that picture. Your friend marks it in blue, using the priorities you two share. You can re-mark it in orange if you want. Then you talk about the differences.</p>
+        <div class="row">
+          <a class="btn btn-ink" href="#letter">Open the friend’s view</a>
+          <a class="btn" href="#session">See how a guide is made</a>
+          <a class="btn btn-quiet" href="#agents">See the agent lanes</a>
+        </div>
+      </div>
+      <figure style="margin:0" class="stack-sm">
+        <div id="hero-sample"></div>
+        <figcaption class="xs muted">Live, not a picture. The Mayor’s race in the ballot Maya made for her friend Sam. She used only the priorities they share, which turned it into a close call. Sam then rated city hall 5 and housing 3. Fictional data.</figcaption>
+      </figure>
+    </section>
+
+    <section class="sec" aria-labelledby="idea-h">
+      <h2 id="idea-h">The idea in four parts</h2>
+      <div class="cols-2">
+        <article class="paper card"><p class="eyebrow">For friends</p><h3>The guide is a letter</h3><p class="small">Most people will only ever see a guide a friend sends them. It opens with a note and the whole ballot at a glance. Reasons come next, and receipts are one tap away. No agent, no setup, no account.</p></article>
+        <article class="paper card"><p class="eyebrow">For the author</p><h3>Made for one friend</h3><p class="small">You keep one full set of priorities. For each friend, you pick their election and the priorities you share, and their ballot is built from those alone. You see what that changes before you send it.</p></article>
+        <article class="paper card"><p class="eyebrow">For friends, if they want</p><h3>Re-marking is optional</h3><p class="small">A friend can change any rating and see orange marks appear next to the blue ones. Every contest says what would change it. A reply writes itself from what they changed.</p></article>
+        <article class="paper card"><p class="eyebrow">For the author</p><h3>Making one takes real input</h3><p class="small">Entering an election and rating priorities is real work, and that’s fine. The author goes one card at a time, with any agent they like, or none. Agents draft, and people check each claim as they accept it.</p></article>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="why-h">
+      <h2 id="why-h">Why change it</h2>
+      <div class="cols-2">
+        <article class="paper card">
+          <h3>What today’s app gets right</h3>
+          <ul class="small" style="margin:0;padding-left:20px;display:grid;gap:6px">
+            <li>Priorities written as outcomes, not topics. This is the best idea in the project.</li>
+            <li>Honest math: the same inputs always give the same marks, and Unknown is never zero.</li>
+            <li>Every claim cites a source, and friends can copy the whole guide with no account.</li>
+          </ul>
+        </article>
+        <article class="paper card">
+          <h3>What gets in the way</h3>
+          <ul class="small" style="margin:0;padding-left:20px;display:grid;gap:6px">
+            <li>The words are written for auditors: “immutable peer snapshot,” a hash, “option ids.”</li>
+            <li>Every step is a long form, and confirming means ticking the same box five times.</li>
+            <li>A friend’s page never asks what the friend cares about, and copying a guide drops them into the author’s whole editor.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="stay-h">
+      <h2 id="stay-h">What stays the same</h2>
+      <p>The theory of change doesn’t move. These are the parts of <code>PRODUCT.md</code> the redesign protects.</p>
+      <div class="cols-2">
+        <ol class="numbered small">
+          <li><span>Priorities are outcomes rated 0 to 5, and they carry over to every election.</span></li>
+          <li><span>The election belongs to the person who made it. There is no central database.</span></li>
+          <li><span>Every fit claim needs a source a person can open. Unknown stays Unknown.</span></li>
+          <li><span>The scoring math is unchanged. This prototype reuses the formula in <code>scoring.ts</code>.</span></li>
+        </ol>
+        <ol class="numbered small" start="5" style="counter-reset:n 4">
+          <li><span>Marks come out in each contest’s real voting method.</span></li>
+          <li><span>Friends make independent copies. There is no shared group profile.</span></li>
+          <li><span>Nothing counts until a person checks it, and no AI vendor is built in.</span></li>
+          <li><span>Everything works with no agent at all.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="changes-h">
+      <h2 id="changes-h">Eight changes</h2>
+      <ol class="numbered">
+        <li><span><strong>Design the friend’s view first.</strong> It is what most people will ever see. It starts with the whole ballot at a glance, then reasons, then receipts. Re-marking waits behind one button. It needs no agent and shows none. <a href="#letter">See it.</a></span></li>
+        <li><span><strong>Tailor each ballot to one friend.</strong> Pick the election and the priorities you share with them. The suggestion stays true to your beliefs without the noise of priorities they don’t hold. <a href="#tailor-h">How it works.</a></span></li>
+        <li><span><strong>Two pens.</strong> The author’s marks are blue and yours are orange, on the same ballot. Color has only this one job, and shape and labels back it up: blue marks are filled ovals, orange marks are rings.</span></li>
+        <li><span><strong>Say what would change each mark.</strong> For example: “Affordable homes at 2 or lower changes this to Jordan Vale.” This turns a winner into a trade-off you can talk about.</span></li>
+        <li><span><strong>One card at a time for the author.</strong> Five chapters, each asking one thing. Today’s dense studio becomes an Advanced view for power users. <a href="#session">See it.</a></span></li>
+        <li><span><strong>Check claims as you accept them.</strong> “I checked the source. Looks right.” sits on each draft. The end-of-flow checkbox pile goes away. Close calls become a short “Your call” with a reason friends can read.</span></li>
+        <li><span><strong>One tray for every agent.</strong> In-page agents, screen agents, and pasted chatbot replies all land as drafts in the same review tray. <a href="#agents">See it.</a></span></li>
+        <li><span><strong>Plain words, short names, and read-aloud.</strong> Every priority gets a two- or three-word nickname for scanning and listening. The friend’s view reads itself aloud.</span></li>
+      </ol>
+    </section>
+
+    <section class="sec" aria-labelledby="loop-h">
+      <h2 id="loop-h">The loop, before and after</h2>
+      <div class="table-scroll">
+        <table class="loop">
+          <thead><tr><th scope="col">Step</th><th scope="col">Today</th><th scope="col">Proposed</th></tr></thead>
+          <tbody>
+            <tr><td>1. Choose priorities</td><td>Category pager, checkboxes, and 0–5 buttons on one long page</td><td>Outcome cards to keep, “how much should this move your ballot” ovals, and one reflective question that catches mismatched ratings</td></tr>
+            <tr><td>2. Own the election</td><td>Every contest and field open at once</td><td>An agent or the person drafts contests from the official sample ballot. The person checks each against the source and marks which races they vote in themselves.</td></tr>
+            <tr><td>3. Pair and research</td><td>Option-by-priority editor with dropdowns</td><td>A progress grid, and one claim card at a time with Verify, Change, Unknown, or Throw out</td></tr>
+            <tr><td>4. Generate and review</td><td>Scorecards, override menus, five “I reviewed” boxes</td><td>The ballot in its real layout. Close calls are asked as “Your call,” and each contest gets one “Looks right”</td></tr>
+            <tr><td>5. Share</td><td>Export buttons and a snapshot</td><td>“Make one for a friend”: pick their election and the priorities you share, see what changes, add a note, send a short link</td></tr>
+            <tr><td>6. Inspect, copy, reshare</td><td>Read-only snapshot, then the author’s whole editor</td><td>The ballot at a glance, reasons, and receipts. Optional re-marking, what would change it, and a reply. Copying starts from what you changed.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="tailor-h">
+      <h2 id="tailor-h">A ballot made for one friend</h2>
+      <p>Some friends don’t weigh every issue the way you do. If a guide counts a priority they don’t hold, like good outdoor access, then part of the gap between candidates reflects you, not them, and the guide can feel like it isn’t for them. So you fill out your full set once. For each friend, you choose their election and tick the priorities you know you share. Their suggestions come from that subset alone, using your own ratings. <a href="#session" data-act="chapter" data-n="5">Try it in chapter 5.</a></p>
+      <ol class="numbered">
+        <li><span><strong>Choose from your list, never re-rate.</strong> Your ratings stay as they are. Changing them per friend would stop the suggestion from being yours.</span></li>
+        <li><span><strong>Always say how many were left out, never which.</strong> “Built on 6 of Maya’s 10 priorities.” The ones you leave out aren’t in the link at all, not even their names.</span></li>
+        <li><span><strong>Suggestions don’t need your vote.</strong> A friend in another city has down-ballot races you’ll never vote in, and you can still suggest on them. Each race is marked as on your ballot or not, and the friend sees which.</span></li>
+        <li><span><strong>Say when your full list points elsewhere.</strong> On by default. For a race you vote in, it shows your own mark. For one you don’t, it says so. Either way, a suggestion never reads as your vote.</span></li>
+        <li><span><strong>Show the author what changes before sending.</strong> Each contest is labeled: same mark, closer race, wider margin, different mark, or no suggestion.</span></li>
+        <li><span><strong>No shared priorities means no suggestion.</strong> The contest still appears, unmarked, with a sentence saying why.</span></li>
+      </ol>
+      <p><strong>What to expect:</strong> usually this narrows gaps that came from priorities the friend doesn’t hold, which puts what you have in common up front. In the sample, the Mayor race goes from 0.66 to 0.22 apart. It can also change a mark, like the second council seat, or leave a race with nothing to go on, like Parks. The author sees each of those before sending.</p>
+    </section>
+
+    <section class="sec" aria-labelledby="link-h">
+      <h2 id="link-h">What goes in the link</h2>
+      <p>Having no central database is worth keeping, but it puts the whole guide in the link. Here is what that costs, measured with real compression on this prototype’s guide: 5 contests, 10 priorities, 29 cited claims.</p>
+      <div class="table-scroll">
+        <table class="loop">
+          <thead><tr><th scope="col">What rides in the link</th><th scope="col">Characters</th><th scope="col">Grows with</th></tr></thead>
+          <tbody>
+            <tr><td>Everything, all 10 priorities</td><td class="num">3,180</td><td>Every claim, about 60 characters each</td></tr>
+            <tr><td>Everything, 6 shared priorities</td><td class="num">2,422</td><td>Every shared claim</td></tr>
+            <tr><td>Only the personal part, research linked by address</td><td class="num">1,087</td><td>Priorities and notes only</td></tr>
+            <tr><td>Today’s app, its fictional demo (observed)</td><td class="num">3,948</td><td>Every claim</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">Measured as compressed JSON in URL-safe text, not counting the site address. My estimate, not a measurement: a real county ballot with 15 contests and about 135 claims would need roughly 9,000 to 10,000 characters if everything rides in the link.</p>
+
+      <h3 style="font-size:var(--t-lg)">The constraints</h3>
+      <ol class="numbered small">
+        <li><span>No central database of elections or mappings. That’s in <code>PRODUCT.md</code>.</span></li>
+        <li><span>Guides must be immutable, so the same link always shows the same thing.</span></li>
+        <li><span>Links travel through texts, group chats, and email. Long ones get cut or mangled, and QR codes top out near 3,000 characters.</span></li>
+        <li><span>Everything after the # stays in the browser. That’s private, but it’s also why chats can’t show a preview card.</span></li>
+        <li><span>Real claims are unique sentences, so they compress far less than the repeated placeholder text in today’s demo.</span></li>
+      </ol>
+
+      <h3 style="font-size:var(--t-lg)">Four options</h3>
+      <ol class="numbered">
+        <li><span><strong>Everything in the link, as today.</strong> Simple, private, and it works forever. It breaks down on a real ballot.</span></li>
+        <li><span><strong>Tailoring alone.</strong> Leaving out priorities also leaves out their claims. It helps, about 25% here, but not enough on its own.</span></li>
+        <li><span><strong>Two layers.</strong> The election and the cited claims are public facts about public candidates, and research packs already exist for them. Publish those once at any HTTPS address. The link then carries the pack’s address and its SHA-256 fingerprint, plus the personal part: which priorities, your ratings, notes, and close calls. The fingerprint makes the pack tamper-evident, so it doesn’t matter who hosts it, and many friends’ links can point at the same pack.</span></li>
+        <li><span><strong>An encrypted short link.</strong> Store the whole guide encrypted on a server, with the key after the # so the server can’t read it. Short, private, and previewable with a generic card. But it is server-side guide storage, which the MVP rules out, and every link depends on that server staying up.</span></li>
+      </ol>
+
+      <h3 style="font-size:var(--t-lg)">My recommendation</h3>
+      <p>Use two layers (option 3), and choose automatically: when everything fits comfortably, put it all in the link. When it doesn’t, link to the research.</p>
+      <ul class="small" style="margin:0;padding-left:20px;display:grid;gap:6px;max-width:70ch">
+        <li><strong>Trim the pack for each friend.</strong> If a friend’s link pointed at your full research, they could see claims for priorities you left out. So the app publishes a pack with only the shared priorities’ claims. Packs are small and fingerprinted, so one per subset is cheap.</li>
+        <li><strong>The personal part never leaves the link.</strong> Ratings, notes, and the choice of priorities stay after the #.</li>
+        <li><strong>Decided: packs live on GitHub,</strong> with a write-once store on the VPS as an accepted alternative. The relay already makes GitHub work without waiting for a merge. It puts each submission on a branch named after its SHA-256 fingerprint, <code>research/&lt;digest&gt;</code>, and opens a draft pull request. The file can be fetched from raw.githubusercontent.com right away, and the app already imports from GitHub raw links. The friend’s link carries the fingerprint, and the app refuses a pack that doesn’t match.</li>
+        <li><strong>Pin links to a commit.</strong> Have the relay return the commit it made and put that in the link, so deleting the branch after a merge can’t break old links.</li>
+        <li><strong>Watch the pull-request count.</strong> Each friend’s trimmed pack is its own submission, so ten friends could mean ten draft pull requests to review. If that gets noisy, send per-friend packs to the VPS store and keep GitHub for research meant for everyone.</li>
+        <li><strong>Still to check:</strong> that the live site’s security headers allow fetching from raw.githubusercontent.com, and that the relay’s rate limits allow a few packs per author.</li>
+        <li><strong>The risk:</strong> whoever hosts a pack has to keep it up through election day, and a friend’s phone has to be able to fetch it.</li>
+      </ul>
+      <p><strong>What would show this was wrong:</strong> if pilot authors won’t publish even a trimmed pack, or friends’ phones fail to load packs from GitHub, then the encrypted short link (option 4) becomes the better default.</p>
+    </section>
+
+    <section class="sec" aria-labelledby="principles-h">
+      <h2 id="principles-h">Design principles</h2>
+      <ol class="numbered">
+        <li><span><strong>People first, then numbers.</strong> Open with who made the guide and what they care about.</span></li>
+        <li><span><strong>Color has one job.</strong> Hue only says whose mark it is. Size uses bar length and dot counts. Warnings use a yellow highlighter with an icon and words.</span></li>
+        <li><span><strong>One decision per screen.</strong> This helps phone users, people who listen instead of read, and screen agents alike.</span></li>
+        <li><span><strong>Every number has a receipt.</strong> One tap shows the claim, the source, and who checked it.</span></li>
+        <li><span><strong>Say what we don’t know.</strong> Unknown gets a striped pattern and a sentence. It is never blank and never zero.</span></li>
+        <li><span><strong>Made for listening.</strong> Short sentences, nicknames, and a read-aloud script built from the same data.</span></li>
+        <li><span><strong>Fun comes from seeing your values move marks.</strong> No points, streaks, or confetti. Voting deserves a light touch, not a game.</span></li>
+      </ol>
+    </section>
+
+    <section class="sec" aria-labelledby="visual-h">
+      <h2 id="visual-h">Visual language</h2>
+      <p>It borrows from the real thing. The black bars down the left edge are timing marks, which optical-scan ballots use to line themselves up. Contest headers are dark bars carrying the ballot’s own instruction, like “Vote for up to two.” The mark is an oval, and each contest is drawn in its method’s real layout: a column of ovals, a ranking grid, or a 0–5 score row.</p>
+      <div class="swatches">
+        <div class="swatch"><i style="background:#1d5fc4"></i><div><strong>Blue pen</strong><span>The author’s marks</span><span class="muted">#1d5fc4 · 6.0:1 on white · dark #4a8ae8</span></div></div>
+        <div class="swatch"><i style="background:#c35400"></i><div><strong>Orange pen</strong><span>Your marks</span><span class="muted">#c35400 · 4.6:1 on white · dark #e0691c</span></div></div>
+        <div class="swatch"><i style="background:#fff1a1"></i><div><strong>Highlighter</strong><span>Look here, with an icon</span><span class="muted">#fff1a1 · ink on it 15.8:1</span></div></div>
+        <div class="swatch"><i style="background:#15181c"></i><div><strong>Ink</strong><span>Text, bars, fit dots</span><span class="muted">#15181c</span></div></div>
+        <div class="swatch"><i class="hatch" style="background-color:#ffffff"></i><div><strong>Stripes</strong><span>Unknown</span><span class="muted">A pattern, not a color</span></div></div>
+      </div>
+      <p class="small">I checked the two pens with a colorblindness simulator. They stay far apart for all three common kinds of color vision difference, including red-green, in both light and dark themes. Neither pen is ever the only signal: filled ovals and rings, and the words “Maya” and “You,” say the same thing.</p>
+      <div class="cols-3">
+        <div class="paper card type-specimen"><p class="eyebrow">Display · Archivo, condensed</p><p class="spec-display">Vote for one</p><p class="xs muted">Narrow and heavy, like a ballot’s contest header.</p></div>
+        <div class="paper card type-specimen"><p class="eyebrow">Body · Atkinson Hyperlegible</p><p class="spec-body">Il1 O0 rn m: easy to tell apart.</p><p class="xs muted">Made by the Braille Institute so similar letters are easy to tell apart.</p></div>
+        <div class="paper card type-specimen"><p class="eyebrow">Briefs · IBM Plex Mono</p><p class="spec-mono">EVIDENCE | Sam Diaz | streets | 3</p><p class="xs muted">Only for text meant to be copied to an agent.</p></div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="agents-h">
+      <h2 id="agents-h">Bring your own agent</h2>
+      <p>People already have an agent they trust, and computer use has gotten good. Voting Topics shouldn’t choose an agent or call one itself. It should make helping easy for any agent and deciding impossible. There are three lanes, and all of them end in one review tray.</p>
+      <ol class="numbered">
+        <li><span><strong>In the page, over WebMCP.</strong> The most precise lane. The tools are rebuilt around the guided session, so <code>vt_next_step</code> keeps the agent and the screen on the same path. Tools can read, make drafts, or apply ratings the person said out loud. None can check a claim, publish, or send.</span></li>
+        <li><span><strong>On the screen, with computer use.</strong> A screen agent clicks like a person, so the page can’t tell who clicked. The person flips “An agent is driving” before handing over. Everything made becomes a draft, and checking is locked until they take back control. This is a convention, not a guarantee.</span></li>
+        <li><span><strong>Copy and paste, with any chatbot.</strong> This replaces the JSON handoff. The brief is short and readable, and the reply comes back as plain lines. The page explains any line it skips, like a claim with no source link.</span></li>
+      </ol>
+      <p><a class="btn" href="#agents">Try all three lanes</a></p>
+    </section>
+
+    <section class="sec" aria-labelledby="risks-h">
+      <h2 id="risks-h">Risks and open questions</h2>
+      <ol class="numbered">
+        <li><span><strong>Fun could feel flippant.</strong> Re-marking might read as a toy. The design keeps play limited to seeing values move marks, and keeps the receipts close.</span></li>
+        <li><span><strong>Pressure to agree.</strong> “4 of 5 the same” could become a score to chase. It is labeled as something to talk about, and “Start me at 3 for everything” is one tap away.</span></li>
+        <li><span><strong>“What would change it” simplifies.</strong> It only tries one rating at a time, and it can’t capture a dispute about the evidence. The friend’s view says so.</span></li>
+        <li><span><strong>Link previews.</strong> Guides live after the # in a link, so group chats can’t show a preview card. Rich previews need something stored on a server. <code>PRODUCT.md</code> already names this as the moment to stop and decide.</span></li>
+        <li><span><strong>Link size.</strong> See “What goes in the link.” Two layers solve it, but they need a host that stays up.</span></li>
+        <li><span><strong>Screen-agent provenance.</strong> The “agent is driving” switch depends on the person using it.</span></li>
+        <li><span><strong>Read-aloud voices vary.</strong> The browser’s built-in voices range from good to rough across devices.</span></li>
+        <li><span><strong>Cherry-picking.</strong> An author could choose priorities to steer a friend toward a candidate. The author sees every effect before sending, the friend always sees how many priorities were used, and differences from the author’s own vote are flagged by default. That lowers the risk without removing it.</span></li>
+      </ol>
+    </section>
+
+    <section class="sec" aria-labelledby="not-h">
+      <h2 id="not-h">What this prototype doesn’t show</h2>
+      <ul class="small" style="margin:0;padding-left:20px;display:grid;gap:6px;max-width:70ch">
+        <li>All data is fictional. Maya, the candidates, the measure, and every source are invented.</li>
+        <li>Nothing is saved. Reloading the page starts over.</li>
+        <li>The agent lanes are simulated. The page checks whether your browser offers WebMCP, but it doesn’t register real tools.</li>
+        <li>There are no real share links, forks, or diffs. The reply and link buttons copy text only. The link-size meter uses real compression on this data, but no real link is made.</li>
+        <li>Nobody has used it yet. Every judgment here is mine, not evidence from people.</li>
+        <li>It has basic keyboard and screen-reader labels, but it hasn’t been tested with a screen reader.</li>
+      </ul>
+    </section>
+
+    <section class="sec" aria-labelledby="know-h">
+      <h2 id="know-h">How we’d know it works</h2>
+      <p>Run the friend half of the pilot in <code>docs/mvp-pilot.md</code> on the new friend’s view before building anything else. Give three friends a guide link on their phones with no coaching, and ask them to:</p>
+      <ol class="numbered">
+        <li><span>Say Maya’s mark in one contest and her main reason.</span></li>
+        <li><span>Say whether Maya used all of her priorities for this ballot, and whether she votes in the Mayor’s race.</span></li>
+        <li><span>Find the source behind one claim.</span></li>
+        <li><span>Change one rating and explain what changed on the ballot.</span></li>
+        <li><span>Write a reply they would actually send.</span></li>
+      </ol>
+      <p><strong>What would prove me wrong:</strong> if friends read the marks and skip re-marking, the letter should get simpler, and the effort should go into making guides faster to create instead.</p>
+    </section>
+
+    <section class="sec" aria-labelledby="build-h">
+      <h2 id="build-h">Build order</h2>
+      <p>Each step ships on its own and leaves the product working.</p>
+      <ol class="numbered">
+        <li><span><strong>The friend’s view.</strong> Rewrite <code>SharedGuide.tsx</code>: at a glance, reasons, receipts, optional re-marking, and the reply. No agent panel. Add the “why” and “what would change it” functions from this prototype’s <code>engine.js</code> next to <code>scoring.ts</code>. The only schema additions are optional nicknames and notes.</span></li>
+        <li><span><strong>Tailored ballots and the two-layer link.</strong> These belong together, because the chosen priorities decide what goes in the link. Research packs go to GitHub through the relay, pinned by commit. Add the “I vote in this race” flag to contests at the same time.</span></li>
+        <li><span><strong>Plain words.</strong> A copy pass across every screen, plus the nickname field.</span></li>
+        <li><span><strong>The guided session.</strong> Chapters for priorities and research first, with the review tray. Today’s studio stays available as the Advanced view.</span></li>
+        <li><span><strong>Agent lanes.</strong> Rebuild the WebMCP tools around the session, add “agent is driving,” and replace the JSON handoff with the line-format brief.</span></li>
+      </ol>
+    </section>
+
+    <footer class="xs muted" style="border-top:1px solid var(--rule);padding-top:16px">A redesign proposal by Claude for Voting Topics. Fictional data throughout. It is not voting advice.</footer>
+  </div>
+</main>
+
+<main id="room-letter" class="room" hidden></main>
+<main id="room-session" class="room" hidden></main>
+<main id="room-agents" class="room" hidden></main>
+
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+<script src="letter.js"></script>
+<script src="session.js"></script>
+<script src="agents.js"></script>
+<script src="proposal.js"></script>
+<!--BODY-END-->
+</body>
+</html>
