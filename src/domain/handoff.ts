@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { PRIORITY_MENU } from './priority-menu';
-import { digestValue } from './portable';
+import { canonicalize, digestValue } from './portable';
 import {
   AssessmentBatchSchema,
   ElectionProposalSchema,
@@ -131,6 +131,13 @@ export function validateProposalReferences(
     const relevant = new Set(context.workspace?.mapping.contests.find((item) => item.contestId === proposal.contestId)?.relevantTopicIds ?? []);
     const optionIds = new Set(contest?.options.map((option) => option.id) ?? []);
     const sourceIds = new Set([...(context.workspace?.mapping.sources.map((source) => source.id) ?? []), ...proposal.sources.map((source) => source.id)]);
+    const incomingSourceIds = new Set<string>();
+    for (const source of proposal.sources) {
+      if (incomingSourceIds.has(source.id)) errors.push(`Duplicate source “${source.id}”.`);
+      incomingSourceIds.add(source.id);
+      const existing = context.workspace?.mapping.sources.find((item) => item.id === source.id);
+      if (existing && canonicalize(existing) !== canonicalize(source)) errors.push(`Source “${source.id}” already exists with different content. Use a new id to preserve other claims' evidence.`);
+    }
     const seen = new Set<string>();
     for (const assessment of proposal.assessments) {
       const key = `${assessment.optionId}\u0000${assessment.topicId}`;

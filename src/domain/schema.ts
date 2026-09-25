@@ -133,7 +133,7 @@ export const ElectionOptionSchema = z.object({
   name: ShortTextSchema,
   party: z.string().trim().max(100).optional(),
   description: z.string().trim().max(800).optional(),
-  website: z.string().trim().url().max(2000).optional(),
+  website: z.string().trim().url().max(2000).refine((value) => /^https?:\/\//u.test(value), 'Websites must use HTTP(S).').optional(),
   sourceIds: z.array(IdSchema).max(10).default([]),
 });
 
@@ -173,6 +173,7 @@ const LegacyContestSchema = z.discriminatedUnion('method', [
 function validateElection(election: { contests: Array<z.infer<typeof ContestSchema> | z.infer<typeof LegacyContestSchema>>; sources?: Array<{ id: string }> }, context: z.RefinementCtx) {
   const contestIds = new Set<string>();
   const sourceIds = new Set(election.sources?.map((source) => source.id) ?? []);
+  if (sourceIds.size !== (election.sources?.length ?? 0)) context.addIssue({ code: z.ZodIssueCode.custom, path: ['sources'], message: 'Election source ids must be unique.' });
   election.contests.forEach((contest, contestIndex) => {
     if (contestIds.has(contest.id)) context.addIssue({ code: z.ZodIssueCode.custom, path: ['contests', contestIndex, 'id'], message: 'Contest ids must be unique.' });
     contestIds.add(contest.id);

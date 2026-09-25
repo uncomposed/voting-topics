@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { createHandoffTask, parseProposal, renderHandoffMarkdown, validateProposalReferences, validateProposalScope, type Proposal } from '../domain/handoff';
-import { digestValue } from '../domain/portable';
+import { canonicalize, digestValue } from '../domain/portable';
 import { PRIORITY_MENU } from '../domain/priority-menu';
 import type { ElectionTemplate, ElectionWorkspace, HandoffTask, TopicProfile } from '../domain/schema';
 
@@ -69,6 +69,9 @@ function ProposalRows({ proposal, selected, onToggle, references }: { proposal: 
 }
 
 export function HandoffPanel({ taskType, context, referenceContext, title, description, onAccept }: Props) {
+  const latestContext = useRef(context);
+  latestContext.current = context;
+  const validatedContext = useRef<string | null>(null);
   const [question, setQuestion] = useState('');
   const [toolLabel, setToolLabel] = useState('');
   const [task, setTask] = useState<HandoffTask | null>(null);
@@ -93,10 +96,13 @@ export function HandoffPanel({ taskType, context, referenceContext, title, descr
       const staleErrors = ['The Voting Topics inputs changed after this task packet was prepared. Prepare a new task packet before accepting a response.'];
       setProposal(null); setErrors(staleErrors); setRepair(['Prepare a new task packet from the current Voting Topics step.', ...staleErrors.map((error) => `- ${error}`)].join('\n')); return;
     }
+    const captured = canonicalize(context);
+    if (captured !== canonicalize(latestContext.current)) { setErrors(['Inputs changed while validating. Prepare a new task.']); return; }
     const result = parseProposal(raw, task);
     if (result.kind === 'invalid') { setProposal(null); setErrors(result.errors); setRepair(result.repairBrief); return; }
     const referenceErrors = [...validateProposalScope(result.proposal, task), ...validateProposalReferences(result.proposal, referenceContext ?? {})];
     if (referenceErrors.length) { setProposal(null); setErrors(referenceErrors); setRepair(['Correct these references and return one JSON object only:', ...referenceErrors.map((error) => `- ${error}`), '', JSON.stringify(task.example, null, 2)].join('\n')); return; }
+    validatedContext.current = captured;
     setProposal(result.proposal); setSelected(new Set(keysFor(result.proposal))); setErrors([]); setRepair(''); setMessage('Structurally valid. Review every selected change before accepting it.');
   };
 
@@ -116,7 +122,7 @@ export function HandoffPanel({ taskType, context, referenceContext, title, descr
         <button className="button button-primary" disabled={!raw.trim()} onClick={() => void validate()} type="button">Validate and preview</button>
       </>}
       {errors.length > 0 && <div className="notice notice-error" role="alert"><strong>Nothing was changed.</strong><ul>{errors.map((error) => <li key={error}>{error}</li>)}</ul>{repair && <><label>Repair brief<textarea readOnly value={repair} /></label><button className="button button-secondary" onClick={() => navigator.clipboard.writeText(repair)} type="button">Copy repair brief</button></>}</div>}
-      {proposal && <section className="proposal-preview"><h3>Review proposed changes</h3><p>Uncheck anything you reject. To edit a claim before acceptance, change the returned JSON above and validate it again. Nothing below is stored yet.</p><ProposalRows onToggle={(key) => setSelected((current) => { const next = new Set(current); if (next.has(key)) next.delete(key); else next.add(key); return next; })} proposal={proposal} references={referenceContext ?? {}} selected={selected} /><button className="button button-primary" disabled={selected.size === 0} onClick={() => { onAccept(proposal, selected, toolLabel.trim() || undefined); setMessage(`Accepted ${selected.size} verified proposal item${selected.size === 1 ? '' : 's'}.`); setProposal(null); setRaw(''); }} type="button">Accept selected verified changes</button></section>}
+      {proposal && <section className="proposal-preview"><h3>Review proposed changes</h3><p>Uncheck anything you reject. To edit a claim before acceptance, change the returned JSON above and validate it again. Nothing below is stored yet.</p><ProposalRows onToggle={(key) => setSelected((current) => { const next = new Set(current); if (next.has(key)) next.delete(key); else next.add(key); return next; })} proposal={proposal} references={referenceContext ?? {}} selected={selected} /><button className="button button-primary" disabled={selected.size === 0} onClick={() => { if (validatedContext.current !== canonicalize(latestContext.current)) { setErrors(['Inputs changed after preview. Prepare a new task before accepting.']); setProposal(null); return; } onAccept(proposal, selected, toolLabel.trim() || undefined); setMessage(`Accepted ${selected.size} verified proposal item${selected.size === 1 ? '' : 's'}.`); setProposal(null); setRaw(''); }} type="button">Accept selected verified changes</button></section>}
       {message && <p className="notice notice-success" role="status">{message}</p>}
     </div>
   </details>;
