@@ -14,6 +14,8 @@ export default defineConfig({
   use: {
     baseURL: process.env.BASE_URL || 'http://127.0.0.1:5173',
     headless: true,
+    channel: process.env.PLAYWRIGHT_CHANNEL || undefined,
+    launchOptions: process.env.WEBMCP_NATIVE === '1' ? { args: ['--enable-blink-features=WebMCP', '--enable-features=WebMCP'] } : undefined,
     trace: 'on-first-retry',
   },
   projects: [

@@ -2397,3 +2397,11 @@ blockquote {
     box-shadow: none;
   }
 }
+
+.agent-panel { margin: 1rem auto; width: min(1120px, calc(100% - 2rem)); }
+.agent-panel summary { cursor: pointer; font-weight: 650; }
+.agent-panel p { max-width: 80ch; }
+.agent-proposal { border-top: 1px solid #d1d5db; margin-top: 1rem; padding-top: 1rem; }
+.agent-proposal pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 24rem; overflow: auto; background: #f3f4f6; color: #111827; padding: 1rem; border-radius: .5rem; }
+.contribution-panel { margin-top: 1rem; }
+.contribution-panel textarea { width: 100%; font-family: monospace; }

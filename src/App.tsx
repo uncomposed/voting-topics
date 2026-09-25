@@ -10,6 +10,8 @@ import { MappingEditor } from './features/MappingEditor';
 import { ProfileEditor } from './features/ProfileEditor';
 import { ReviewPage } from './features/ReviewPage';
 import { SharePage } from './features/SharePage';
+import { AgentPanel } from './components/AgentPanel';
+import { ViewSchema, useAgentState } from './agent/workflow';
 import { SharedGuide } from './features/SharedGuide';
 
 type View = 'home' | 'priorities' | 'election' | 'research' | 'review' | 'share';
@@ -22,6 +24,7 @@ function App() {
   const store = useAppStore();
   const [view, setView] = useState<View>('home');
   const [shared, setShared] = useState<PeerGuide | null>(null);
+  useEffect(() => { useAgentState.setState({ viewedGuide: shared }); }, [shared]);
   const [linkError, setLinkError] = useState('');
   const [migration, setMigration] = useState<MigrationPreview | null>(null);
   const [migrationError, setMigrationError] = useState('');
@@ -48,6 +51,12 @@ function App() {
     inspectHash(); window.addEventListener('hashchange', inspectHash); return () => window.removeEventListener('hashchange', inspectHash);
   }, []);
 
+  useEffect(() => {
+    const onNavigate = (event: Event) => { const parsed = ViewSchema.safeParse((event as CustomEvent).detail); if (parsed.success) { setView(parsed.data); setShared(null); } };
+    window.addEventListener('vt:navigate', onNavigate);
+    return () => window.removeEventListener('vt:navigate', onNavigate);
+  }, []);
+
   const navigate = (next: View) => { setView(next); setShared(null); window.scrollTo({ top: 0 }); };
   const openWorkspace = (id: string) => { store.setActiveWorkspace(id); navigate('research'); };
   const openPair = () => {
@@ -71,6 +80,7 @@ function App() {
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
     <header className="app-header"><button className="brand-button" onClick={() => navigate('home')} type="button">Voting Topics</button>{!shared && <nav className="main-nav" aria-label="Builder steps" tabIndex={0}><button aria-current={view === 'priorities' ? 'page' : undefined} disabled={!profile} onClick={() => navigate('priorities')} type="button">1 Priorities</button><button aria-current={view === 'election' ? 'page' : undefined} disabled={!election} onClick={() => navigate('election')} type="button">2 Election</button><button aria-current={view === 'research' ? 'page' : undefined} disabled={!canPair && !canResearch} onClick={canResearch ? () => navigate('research') : openPair} type="button">3 Pair & research</button><button aria-current={view === 'review' ? 'page' : undefined} disabled={!canResearch} onClick={() => navigate('review')} type="button">4 Draft & review</button><button aria-current={view === 'share' ? 'page' : undefined} disabled={!canResearch} onClick={() => navigate('share')} type="button">5 Share</button></nav>}<span className="header-context">{shared ? 'Peer inspection' : navContext}</span></header>
+    <AgentPanel />
     {linkError && <div className="notice-wrap"><p className="notice notice-error" role="alert">{linkError}</p></div>}
     {shared ? <SharedGuide guide={shared} onFork={(author) => { store.forkGuide(shared, author); window.history.replaceState({}, '', `${window.location.pathname}${window.location.search}`); setShared(null); setView('priorities'); }} onImportElection={() => { const now = new Date().toISOString(); store.importElection({ ...shared.election, id: newId('election'), title: `${shared.election.title} copy`, authorship: { kind: 'fork' }, lineage: { parentElectionId: shared.election.id, parentDigest: shared.snapshotDigest }, createdAt: now, updatedAt: now }); window.history.replaceState({}, '', `${window.location.pathname}${window.location.search}`); setShared(null); setView('election'); }} /> : view === 'home' ? <LibraryHome
       archived={{ profiles: store.preferences.archivedProfileIds, elections: store.preferences.archivedElectionIds, workspaces: store.preferences.archivedWorkspaceIds, guides: store.preferences.archivedGuideIds }}
