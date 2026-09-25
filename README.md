@@ -14,6 +14,12 @@ Each work step also has an optional **Work with a chatbot** drawer. It creates a
 
 The bundled demonstration is fictional and is not voting advice.
 
+## Browser agents and shared research
+
+Enable **Work with your browser agent** to use WebMCP across the entire studio: brainstorm priorities, populate election details, research candidates, preview scores, record personal choices, fork guides, and prepare sharing. Evidence remains subject to visible human review. Research can be exported independently of personal priority weights and ballots, and an optional rate-limited VPS relay can create public GitHub review PRs without contributor accounts.
+
+See [WebMCP, privacy audit, and relay setup](docs/webmcp-and-research.md). The relay requires server-side configuration; the static app works without it.
+
 ## Run locally
 
 Node 20 is supported.
@@ -29,6 +35,8 @@ Open the URL Vite prints, normally `http://localhost:3000`. Run the release chec
 npm run lint
 npm run test:run
 npm run check:schemas
+npm run check:relay
+npm run test:relay
 npm run test:e2e
 npm run build
 npm run check:bundle

@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Research publication review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "researchDigest", "country", "state", "coverage", "asOfDate", "summary", "supersedes"],
+  "properties": {
+    "version": { "const": "us-election-research.review.v1" },
+    "researchDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "country": { "const": "US" },
+    "state": { "type": ["string", "null"], "enum": [null,"AL","AK","AZ","AR","CA","CO","CT","DE","DC","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY","AS","GU","MP","PR","VI"] },
+    "coverage": { "enum": ["election-details-only", "partial-research", "complete-declared-scope"] },
+    "asOfDate": { "type": "string", "format": "date" },
+    "summary": { "type": "string", "minLength": 20, "maxLength": 2000 },
+    "supersedes": { "type": "array", "maxItems": 20, "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-f0-9]{64}$" } }
+  }
+}

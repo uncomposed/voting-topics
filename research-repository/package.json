@@ -1,0 +1,20 @@
+{
+  "name": "us-election-research",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "tsx --test tests/*.test.ts",
+    "validate": "tsx scripts/validate.ts",
+    "check:pr": "tsx scripts/check-pr.ts",
+    "check": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "tsx": "4.23.1",
+    "@types/node": "20.19.43",
+    "typescript": "5.9.3"
+  }
+}

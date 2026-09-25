@@ -6,7 +6,7 @@ Voting Topics is a complete voter-guide studio for the politically activated fri
 
 The trusted voter guide is the understandable output of that mechanism. It is not a replacement for the reusable priority profile, user-owned election, or option-to-priority research that makes the ballot useful across elections and peers.
 
-Every task must work well inside Voting Topics. A user may optionally coordinate with any chatbot by exporting a task-specific brief and importing a proposed payload. Chatbots can help the user think, research, and reduce repetitive entry, but they never provide a capability missing from the direct interface and their proposals never affect accepted work before human review.
+Every task must work well inside Voting Topics. Users may also choose a browser agent as their conversational interface across the entire workflow; the website remains the visual workspace. Personal edits expressed by the user can be saved locally through WebMCP, while evidence and election proposals require visible review. A user may optionally coordinate with any chatbot by exporting a task-specific brief and importing a proposed payload. Chatbots can help the user think, research, and reduce repetitive entry, but they never provide a capability missing from the direct interface and their proposals never affect accepted work before human review.
 
 ## Primary actors
 
@@ -58,3 +58,7 @@ The MVP does not include real-election APIs, accounts, server-side guide storage
 - If mapping effort becomes excessive, simplify the mapping and verification interaction—not the reusable profile or audit trail.
 - If chatbot verification takes as long as entering the same prepared research directly, simplify the task packet or verification queue before adding integrations.
 - If any core task is only pleasant with a chatbot, the MVP has failed.
+
+## Optional public research contributions
+
+Reusable research packs separate election facts and cited assessments from personal importance weights, private notes, and ballot decisions. Packs import as independent drafts and may be hosted anywhere. An optional VPS relay accepts only explicitly reviewed research payloads and proposes public GitHub PRs using a service credential. Contributors need no account. Per-client and global persistent rate limits bound abuse. The relay does not sync browser work, store personal ballots, maintain a canonical election database, or merge submissions automatically. See `docs/webmcp-and-research.md` for the network inventory and audit tests.

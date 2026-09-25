@@ -1,0 +1,583 @@
+{
+  "version": "vt.research-pack.v1",
+  "election": {
+    "version": "vt.election-template.v3",
+    "id": "riverbend-2026",
+    "title": "Riverbend 2026 community election",
+    "electionDate": "2026-11-03",
+    "jurisdiction": "Riverbend County",
+    "isFictional": true,
+    "disclaimer": "Fictional demonstration only. Every person, measure, claim, and source is invented for product testing—not voting advice.",
+    "sources": [
+      {
+        "id": "source-election",
+        "label": "Fictional official election notice",
+        "url": "https://example.org/riverbend/official-election"
+      }
+    ],
+    "authorship": {
+      "kind": "import"
+    },
+    "lineage": {},
+    "contests": [
+      {
+        "id": "mayor",
+        "title": "Mayor",
+        "sourceIds": [
+          "source-election"
+        ],
+        "verification": {
+          "status": "draft"
+        },
+        "options": [
+          {
+            "id": "avery",
+            "name": "Avery Stone",
+            "sourceIds": []
+          },
+          {
+            "id": "jordan",
+            "name": "Jordan Vale",
+            "sourceIds": []
+          }
+        ],
+        "method": "fptp"
+      },
+      {
+        "id": "council",
+        "title": "County Council — choose up to two",
+        "sourceIds": [
+          "source-election"
+        ],
+        "verification": {
+          "status": "draft"
+        },
+        "options": [
+          {
+            "id": "casey",
+            "name": "Casey Brooks",
+            "sourceIds": []
+          },
+          {
+            "id": "riley",
+            "name": "Riley Chen",
+            "sourceIds": []
+          },
+          {
+            "id": "sam",
+            "name": "Sam Diaz",
+            "sourceIds": []
+          }
+        ],
+        "method": "choose-up-to",
+        "maxSelections": 2
+      },
+      {
+        "id": "school",
+        "title": "School Board — ranked choice",
+        "sourceIds": [
+          "source-election"
+        ],
+        "verification": {
+          "status": "draft"
+        },
+        "options": [
+          {
+            "id": "jamie",
+            "name": "Jamie Park",
+            "sourceIds": []
+          },
+          {
+            "id": "quinn",
+            "name": "Quinn Bell",
+            "sourceIds": []
+          },
+          {
+            "id": "taylor",
+            "name": "Taylor Okafor",
+            "sourceIds": []
+          }
+        ],
+        "method": "rcv",
+        "maxRankings": 3
+      },
+      {
+        "id": "parks",
+        "title": "Parks Commissioner — STAR voting",
+        "sourceIds": [
+          "source-election"
+        ],
+        "verification": {
+          "status": "draft"
+        },
+        "options": [
+          {
+            "id": "morgan",
+            "name": "Morgan Reed",
+            "sourceIds": []
+          },
+          {
+            "id": "devon",
+            "name": "Devon Ibarra",
+            "sourceIds": []
+          }
+        ],
+        "method": "star"
+      },
+      {
+        "id": "water-bond",
+        "title": "Water resilience bond",
+        "sourceIds": [
+          "source-election"
+        ],
+        "verification": {
+          "status": "draft"
+        },
+        "options": [
+          {
+            "id": "yes",
+            "name": "Yes",
+            "sourceIds": []
+          },
+          {
+            "id": "no",
+            "name": "No",
+            "sourceIds": []
+          }
+        ],
+        "method": "yes-no"
+      }
+    ],
+    "createdAt": "2026-07-01T12:00:00.000Z",
+    "updatedAt": "2026-07-01T12:00:00.000Z"
+  },
+  "outcomes": [
+    {
+      "id": "housing",
+      "title": "More residents can afford stable housing near jobs and services"
+    },
+    {
+      "id": "transit",
+      "title": "People can reliably reach daily needs without owning a car"
+    },
+    {
+      "id": "climate",
+      "title": "Local decisions reduce long-term climate pollution and risk"
+    },
+    {
+      "id": "small-business",
+      "title": "Small local businesses can start, survive, and grow"
+    },
+    {
+      "id": "public-trust",
+      "title": "Public decisions are transparent and answerable to residents"
+    },
+    {
+      "id": "student-support",
+      "title": "Every student can access the support needed to learn"
+    },
+    {
+      "id": "safe-streets",
+      "title": "People of every age can travel on streets without serious injury"
+    },
+    {
+      "id": "library-access",
+      "title": "Residents can freely access useful information and community space"
+    },
+    {
+      "id": "health-access",
+      "title": "Residents can get timely, affordable physical and mental health care"
+    },
+    {
+      "id": "water",
+      "title": "Drinking water remains safe and resilient for future residents"
+    }
+  ],
+  "sources": [
+    {
+      "id": "source-mayor",
+      "label": "Fictional mayor questionnaire",
+      "url": "https://example.org/riverbend/mayor-questionnaire"
+    },
+    {
+      "id": "source-council",
+      "label": "Fictional council forum transcript",
+      "url": "https://example.org/riverbend/council-forum"
+    },
+    {
+      "id": "source-school",
+      "label": "Fictional school board interviews",
+      "url": "https://example.org/riverbend/school-board"
+    },
+    {
+      "id": "source-parks",
+      "label": "Fictional parks candidate statements",
+      "url": "https://example.org/riverbend/parks"
+    },
+    {
+      "id": "source-water",
+      "label": "Fictional water bond analysis",
+      "url": "https://example.org/riverbend/water-bond"
+    }
+  ],
+  "contests": [
+    {
+      "contestId": "mayor",
+      "relevantTopicIds": [
+        "housing",
+        "public-trust",
+        "transit"
+      ],
+      "assessments": [
+        {
+          "status": "assessed",
+          "contestId": "mayor",
+          "optionId": "avery",
+          "topicId": "housing",
+          "stars": 5,
+          "confidence": "high",
+          "reason": "The fictional source provides a concrete record supporting this 5-star fit assessment.",
+          "sourceIds": [
+            "source-mayor"
+          ]
+        },
+        {
+          "status": "assessed",
+          "contestId": "mayor",
+          "optionId": "avery",
+          "topicId": "public-trust",
+          "stars": 4,
+          "confidence": "high",
+          "reason": "The fictional source provides a concrete record supporting this 4-star fit assessment.",
+          "sourceIds": [
+            "source-mayor"
+          ]
+        },
+        {
+          "status": "assessed",
+          "contestId": "mayor",
+          "optionId": "avery",
+          "topicId": "transit",
+          "stars": 4,
+          "confidence": "high",
+          "reason": "The fictional source provides a concrete record supporting this 4-star fit assessment.",
+          "sourceIds": [
+            "source-mayor"
+          ]
+        },
+        {
+          "status": "assessed",
+          "contestId": "mayor",
+          "optionId": "jordan",
+          "topicId": "housing",
+          "stars": 2,
+          "confidence": "high",
+          "reason": "The fictional source provides a concrete record supporting this 2-star fit assessment.",
+          "sourceIds": [
+            "source-mayor"
+          ]
+        },
+        {
+          "status": "assessed",
+          "contestId": "mayor",
+          "optionId": "jordan",
+          "topicId": "public-trust",
+          "stars": 3,
+          "confidence": "high",
+          "reason": "The fictional source provides a concrete record supporting this 3-star fit assessment.",
+          "sourceIds": [
+            "source-mayor"
+          ]
+        },
+        {
+          "status": "assessed",
+          "contestId": "mayor",
+          "optionId": "jordan",
+          "topicId": "transit",
+          "stars": 2,
+          "confidence": "high",
+          "reason": "The fictional source provides a concrete record supporting this 2-star fit assessment.",
+          "sourceIds": [
+            "source-mayor"
+          ]
+        }
+      ]
+    },
+    {
+      "contestId": "council",
+      "relevantTopicIds": [
+        "small-business",
+        "safe-streets"
+      ],
+      "assessments": [
+        {
+          "status": "assessed",
+          "contestId": "council",
+          "optionId": "casey",
+          "topicId": "small-business",
+          "stars": 5,
+          "confidence": "high",
+          "reason": "The fictional source provides a concrete record supporting this 5-star fit assessment.",
+          "sourceIds": [
+            "source-council"
+          ]
+        },
+        {
+          "status": "assessed",
+          "contestId": "council",
+          "optionId": "casey",
+          "topicId": "safe-streets",
+          "stars": 3,
+          "confidence": "high",
+          "reason": "The fictional source provides a concrete record supporting this 3-star fit assessment.",
+          "sourceIds": [
+            "source-council"
+          ]
+        },
+        {
+          "status": "assessed",
+          "contestId": "council",
+          "optionId": "riley",
+          "topicId": "small-business",
+          "stars": 3,
+          "confidence": "high",
+          "reason": "The fictional source provides a concrete record supporting this 3-star fit assessment.",
+          "sourceIds": [
+            "source-council"
+          ]
+        },
+        {
+          "status": "assessed",
+          "contestId": "council",
+          "optionId": "riley",
+          "topicId": "safe-streets",
+          "stars": 5,
+          "confidence": "high",
+          "reason": "The fictional source provides a concrete record supporting this 5-star fit assessment.",
+          "sourceIds": [
+            "source-council"
+          ]
+        },
+        {
+          "status": "assessed",
+          "contestId": "council",
+          "optionId": "sam",
+          "topicId": "small-business",
+          "stars": 2,
+          "confidence": "high",
+          "reason": "The fictional source provides a concrete record supporting this 2-star fit assessment.",
+          "sourceIds": [
+            "source-council"
+          ]
+        },
+        {
+          "status": "assessed",
+          "contestId": "council",
+          "optionId": "sam",
+          "topicId": "safe-streets",
+          "stars": 2,
+          "confidence": "high",
+          "reason": "The fictional source provides a concrete record supporting this 2-star fit assessment.",
+          "sourceIds": [
+            "source-council"
+          ]
+        }
+      ]
+    },
+    {
+      "contestId": "school",
+      "relevantTopicIds": [
+        "student-support",
+        "library-access"
+      ],
+      "assessments": [
+        {
+          "status": "assessed",
+          "contestId": "school",
+          "optionId": "jamie",
+          "topicId": "student-support",
+          "stars": 5,
+          "confidence": "high",
+          "reason": "The fictional source provides a concrete record supporting this 5-star fit assessment.",
+          "sourceIds": [
+            "source-school"
+          ]
+        },
+        {
+          "status": "assessed",
+          "contestId": "school",
+          "optionId": "jamie",
+          "topicId": "library-access",
+          "stars": 5,
+          "confidence": "high",
+          "reason": "The fictional source provides a concrete record supporting this 5-star fit assessment.",
+          "sourceIds": [
+            "source-school"
+          ]
+        },
+        {
+          "status": "assessed",
+          "contestId": "school",
+          "optionId": "quinn",
+          "topicId": "student-support",
+          "stars": 3,
+          "confidence": "high",
+          "reason": "The fictional source provides a concrete record supporting this 3-star fit assessment.",
+          "sourceIds": [
+            "source-school"
+          ]
+        },
+        {
+          "status": "assessed",
+          "contestId": "school",
+          "optionId": "quinn",
+          "topicId": "library-access",
+          "stars": 4,
+          "confidence": "high",
+          "reason": "The fictional source provides a concrete record supporting this 4-star fit assessment.",
+          "sourceIds": [
+            "source-school"
+          ]
+        },
+        {
+          "status": "assessed",
+          "contestId": "school",
+          "optionId": "taylor",
+          "topicId": "student-support",
+          "stars": 2,
+          "confidence": "high",
+          "reason": "The fictional source provides a concrete record supporting this 2-star fit assessment.",
+          "sourceIds": [
+            "source-school"
+          ]
+        },
+        {
+          "status": "assessed",
+          "contestId": "school",
+          "optionId": "taylor",
+          "topicId": "library-access",
+          "stars": 3,
+          "confidence": "high",
+          "reason": "The fictional source provides a concrete record supporting this 3-star fit assessment.",
+          "sourceIds": [
+            "source-school"
+          ]
+        }
+      ]
+    },
+    {
+      "contestId": "parks",
+      "relevantTopicIds": [
+        "climate",
+        "health-access"
+      ],
+      "assessments": [
+        {
+          "status": "assessed",
+          "contestId": "parks",
+          "optionId": "morgan",
+          "topicId": "climate",
+          "stars": 5,
+          "confidence": "high",
+          "reason": "The fictional source provides a concrete record supporting this 5-star fit assessment.",
+          "sourceIds": [
+            "source-parks"
+          ]
+        },
+        {
+          "status": "assessed",
+          "contestId": "parks",
+          "optionId": "morgan",
+          "topicId": "health-access",
+          "stars": 4,
+          "confidence": "high",
+          "reason": "The fictional source provides a concrete record supporting this 4-star fit assessment.",
+          "sourceIds": [
+            "source-parks"
+          ]
+        },
+        {
+          "status": "assessed",
+          "contestId": "parks",
+          "optionId": "devon",
+          "topicId": "climate",
+          "stars": 3,
+          "confidence": "high",
+          "reason": "The fictional source provides a concrete record supporting this 3-star fit assessment.",
+          "sourceIds": [
+            "source-parks"
+          ]
+        },
+        {
+          "status": "assessed",
+          "contestId": "parks",
+          "optionId": "devon",
+          "topicId": "health-access",
+          "stars": 4,
+          "confidence": "high",
+          "reason": "The fictional source provides a concrete record supporting this 4-star fit assessment.",
+          "sourceIds": [
+            "source-parks"
+          ]
+        }
+      ]
+    },
+    {
+      "contestId": "water-bond",
+      "relevantTopicIds": [
+        "water",
+        "public-trust"
+      ],
+      "assessments": [
+        {
+          "status": "assessed",
+          "contestId": "water-bond",
+          "optionId": "yes",
+          "topicId": "water",
+          "stars": 5,
+          "confidence": "high",
+          "reason": "The fictional source provides a concrete record supporting this 5-star fit assessment.",
+          "sourceIds": [
+            "source-water"
+          ]
+        },
+        {
+          "status": "assessed",
+          "contestId": "water-bond",
+          "optionId": "yes",
+          "topicId": "public-trust",
+          "stars": 4,
+          "confidence": "high",
+          "reason": "The fictional source provides a concrete record supporting this 4-star fit assessment.",
+          "sourceIds": [
+            "source-water"
+          ]
+        },
+        {
+          "status": "assessed",
+          "contestId": "water-bond",
+          "optionId": "no",
+          "topicId": "water",
+          "stars": 1,
+          "confidence": "high",
+          "reason": "The fictional source provides a concrete record supporting this 1-star fit assessment.",
+          "sourceIds": [
+            "source-water"
+          ]
+        },
+        {
+          "status": "assessed",
+          "contestId": "water-bond",
+          "optionId": "no",
+          "topicId": "public-trust",
+          "stars": 3,
+          "confidence": "high",
+          "reason": "The fictional source provides a concrete record supporting this 3-star fit assessment.",
+          "sourceIds": [
+            "source-water"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -30,6 +30,17 @@ jobs:
       - name: Check generated JSON Schemas
         run: npm run check:schemas
 
+      - name: Check contribution relay
+        run: npm run check:relay && npm run test:relay
+
+      - name: Validate research repository starter
+        run: |
+          npm run research:check
+          npm ci --prefix research-repository --ignore-scripts
+          npm --prefix research-repository run check
+          npm --prefix research-repository test
+          npm --prefix research-repository run validate
+
       - name: Install browser
         run: npx playwright install --with-deps chromium
 

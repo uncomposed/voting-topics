@@ -30,3 +30,7 @@ Profiles, elections, paired workspaces, and guide snapshots are separately porta
 ## Falsification
 
 This decision fails if users need a chatbot or JSON editor to finish, if imported work bypasses human verification, if a task packet only works with one vendor, or if verification is no faster than entering the same prepared data directly.
+
+## Extension: full-workflow WebMCP (2026-09-22)
+
+The user explicitly requested both agent and visual interfaces across the complete workflow, including conversational priority population. WebMCP now exposes local personal edits and stages election/research claims for human review. It does not introduce an embedded AI provider. Browser-agent data access is opt-in per tab and may be processed by the user's chosen provider. Research-only publication is a separate, explicit optional upload through a rate-limited VPS relay; the ordinary studio still has no background synchronization. This supersedes the blanket statement that all agent-originated personal edits require a separate proposal, while retaining human verification for evidence.
