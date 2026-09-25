@@ -46,6 +46,19 @@ An immutable guide includes the relevant profile subset, election, evidence map,
 
 Oversize, corruption, digest mismatch, and unknown versions never alter local work. If realistic pilot links cannot retain evidence within the target, stop and evaluate immutable short-link storage.
 
+### `vt.peer-link.v1` (two-layer link)
+
+A shorter link for guides whose research is published. It carries only the personal layer: the author's label, ratings for the priorities this ballot uses, per-contest decisions and notes, one verification time, non-human authorship of relevance and claims, lineage, and a reference to a published `vt.research-pack.v1` by repository, commit and SHA-256 digest.
+
+- URL prefix: `#guide=p4.`, with the same size limits as `p3`.
+- On opening, the app fetches `https://raw.githubusercontent.com/<repository>/<commit>/research/<digest>.json` without credentials or referrer, checks the digest, and assembles an ordinary `vt.peer-guide.v3`. The same link always assembles the same snapshot digest.
+- Ratings select the priorities: a pack outcome without a rating is left out, with its relevance and claims. A contest left with no rated priorities stays on the ballot without a suggestion.
+- The writer refuses to create a link unless the assembled guide matches the author's guide in contests, ratings, evidence, marks and decisions.
+- Not kept: individual verification times (every item takes the latest), chatbot task ids and input digests, priority categories, notes, sources and menu origin, and the author's election provenance.
+- A blocked or failed fetch and a digest mismatch show different messages. Neither alters local work.
+
+The share page does not write `p4` links yet.
+
 ## Task-scoped chatbot protocol
 
 `vt.handoff-task.v1` contains a task id, digest of the exact scoped inputs, instructions, expected response version, context, and valid example. A task contains only what that step needs.

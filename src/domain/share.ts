@@ -1,5 +1,6 @@
 import { gzipSync, gunzipSync, strFromU8, strToU8 } from 'fflate';
 import { canonicalize, sha256 } from './portable';
+import { PeerLinkSchema, ResearchMismatchError, ResearchUnavailableError, fetchResearchText, openPeerLink, type FetchResearch, type PeerLink } from './peer-link';
 import {
   GUIDE_VERSION,
   LegacyPeerGuideSchema,
@@ -19,6 +20,7 @@ import {
 } from './schema';
 
 export const SHARE_PREFIX = 'p3.';
+export const RESEARCH_LINK_PREFIX = 'p4.';
 export const PREVIOUS_SHARE_PREFIX = 'p2.';
 export const LEGACY_SHARE_PREFIX = 'p1.';
 export const TARGET_SHARE_URL_LENGTH = 4_000;
@@ -165,20 +167,33 @@ export function buildPeerGuideUrl(guideInput: PeerGuide, baseUrl: string): { url
   return { url: result, withinTarget: result.length < TARGET_SHARE_URL_LENGTH };
 }
 
+// A p4 link carries only the personal layer; its research is fetched by commit when the link is opened.
+export function buildPeerLinkUrl(linkInput: PeerLink, baseUrl: string): { url: string; withinTarget: boolean } {
+  const link = PeerLinkSchema.parse(linkInput);
+  const url = new URL(baseUrl);
+  url.hash = `guide=${RESEARCH_LINK_PREFIX}${toBase64Url(gzipSync(strToU8(canonicalize(link)), { level: 9 }))}`;
+  const result = url.toString();
+  if (result.length > MAX_SHARE_URL_LENGTH) throw new Error(`This link is ${result.length.toLocaleString()} URL characters. Export JSON instead.`);
+  return { url: result, withinTarget: result.length < TARGET_SHARE_URL_LENGTH };
+}
+
 export type SharedGuideResult = { kind: 'none' } | { kind: 'valid'; guide: PeerGuide } | { kind: 'invalid'; error: string };
 
-export async function readPeerGuideUrl(urlInput: string): Promise<SharedGuideResult> {
+export async function readPeerGuideUrl(urlInput: string, fetchResearch: FetchResearch = fetchResearchText): Promise<SharedGuideResult> {
   try {
     if (urlInput.length > MAX_SHARE_URL_LENGTH) return { kind: 'invalid', error: 'This snapshot link is too large to open safely. Local work was not changed.' };
     const url = new URL(urlInput);
     const raw = new URLSearchParams(url.hash.slice(1)).get('guide');
     if (!raw) return { kind: 'none' };
-    const prefix = raw.startsWith(SHARE_PREFIX) ? SHARE_PREFIX : raw.startsWith(PREVIOUS_SHARE_PREFIX) ? PREVIOUS_SHARE_PREFIX : raw.startsWith(LEGACY_SHARE_PREFIX) ? LEGACY_SHARE_PREFIX : null;
+    const prefix = raw.startsWith(SHARE_PREFIX) ? SHARE_PREFIX : raw.startsWith(RESEARCH_LINK_PREFIX) ? RESEARCH_LINK_PREFIX : raw.startsWith(PREVIOUS_SHARE_PREFIX) ? PREVIOUS_SHARE_PREFIX : raw.startsWith(LEGACY_SHARE_PREFIX) ? LEGACY_SHARE_PREFIX : null;
     if (!prefix) return { kind: 'invalid', error: 'This snapshot uses an unsupported format. Local work was not changed.' };
     const decompressed = gunzipSync(fromBase64Url(raw.slice(prefix.length)), { out: new Uint8Array(MAX_DECOMPRESSED_BYTES + 1) });
     if (decompressed.length > MAX_DECOMPRESSED_BYTES) return { kind: 'invalid', error: 'This snapshot expands beyond the safe limit. Local work was not changed.' };
-    return { kind: 'valid', guide: await parsePeerGuide(JSON.parse(strFromU8(decompressed))) };
-  } catch {
+    const value: unknown = JSON.parse(strFromU8(decompressed));
+    return { kind: 'valid', guide: prefix === RESEARCH_LINK_PREFIX ? await openPeerLink(value, fetchResearch) : await parsePeerGuide(value) };
+  } catch (error) {
+    if (error instanceof ResearchUnavailableError) return { kind: 'invalid', error: 'This guide’s research couldn’t be loaded from GitHub. Some school and work networks block it, so try another connection. Local work was not changed.' };
+    if (error instanceof ResearchMismatchError) return { kind: 'invalid', error: 'The research this link points to doesn’t match its fingerprint, so the guide wasn’t opened. Local work was not changed.' };
     return { kind: 'invalid', error: 'This snapshot is damaged, stale, or incomplete. Local work was not changed.' };
   }
 }
