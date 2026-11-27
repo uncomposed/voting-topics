@@ -12,7 +12,7 @@ const Poles = z.tuple([z.string().trim().min(1).max(24), z.string().trim().min(1
 
 export const KINDS = ['outcome', 'experience', 'action', 'input', 'structure'] as const;
 export const CHECKS = ['condition', 'single', 'fair', 'plain', 'grain', 'distinct', 'level'] as const;
-export const VERDICTS = ['keep', 'reword', 'reframe', 'split', 'merge', 'drop'] as const;
+export const VERDICTS = ['keep', 'retag', 'reword', 'reframe', 'split', 'merge', 'drop'] as const;
 export const PATTERNS = ['none', 'wording', 'access', 'two-outcomes', 'outcome-beneath', 'kept-action', 'kept-input', 'kept-structure'] as const;
 
 const WordingSchema = z.object({
@@ -45,7 +45,7 @@ export const RecordSchema = z.object({
   problems: z.array(Line),
   verdict: z.enum(VERDICTS),
   pattern: z.enum(PATTERNS),
-  /** The wording or wordings that would replace this one. Empty for keep, merge and drop. */
+  /** The wording or wordings that would replace this one. For retag, the same wording with new levels or topics. Empty for keep, merge and drop. */
   proposal: z.array(ProposalSchema).max(3),
   /** For merge: the dimension that already covers this one. */
   mergeInto: Id.optional(),
@@ -105,7 +105,13 @@ export function problemsIn(records: DatabookRecord[], catalogue: Dimension[], to
     const conditionKind = record.kind === 'outcome' || record.kind === 'experience';
     if (record.checks.condition !== conditionKind) out.push(`${at} "condition" passes exactly when the kind is outcome or experience`);
 
-    const needsProposal = record.verdict === 'reword' || record.verdict === 'reframe' || record.verdict === 'split';
+    const needsProposal = record.verdict === 'retag' || record.verdict === 'reword' || record.verdict === 'reframe' || record.verdict === 'split';
+    const only = record.proposal.length === 1 ? record.proposal[0] : null;
+    const sameWords = Boolean(only && record.current && only.id === record.id && only.name === record.current.name
+      && same(only.poles, record.current.poles) && (only.after ?? '') === (record.current.after ?? ''));
+    if (record.verdict === 'retag' && !sameWords) out.push(`${at} a retag keeps the id and the wording and changes only levels or topics`);
+    if (record.verdict === 'retag' && failed.some((check) => check !== 'level' && check !== 'condition')) out.push(`${at} a retag fixes "level" only; other failed checks need another verdict`);
+    if (record.verdict === 'reword' && sameWords) out.push(`${at} the wording is unchanged, so this is a retag, not a reword`);
     if (needsProposal && record.proposal.length === 0) out.push(`${at} verdict "${record.verdict}" needs a proposal`);
     if (!needsProposal && record.proposal.length > 0 && record.current) out.push(`${at} verdict "${record.verdict}" takes no proposal`);
     if (record.verdict === 'split' && record.proposal.length < 2) out.push(`${at} a split needs at least two proposals`);
@@ -116,7 +122,7 @@ export function problemsIn(records: DatabookRecord[], catalogue: Dimension[], to
     if (record.verdict === 'keep' && failed.some((check) => check !== 'condition')) out.push(`${at} kept with failed checks other than "condition"`);
     if (record.verdict === 'keep' && !record.checks.condition && !record.pattern.startsWith('kept-')) out.push(`${at} kept although it is not a condition; the pattern must say which kind was kept`);
     if (record.verdict === 'keep' && record.checks.condition && record.pattern !== 'none') out.push(`${at} a kept condition has pattern "none"`);
-    if (record.verdict !== 'keep' && !record.loses) out.push(`${at} every change says what it loses`);
+    if (record.verdict !== 'keep' && record.verdict !== 'retag' && !record.loses) out.push(`${at} every change says what it loses`);
     if (record.verdict === 'keep' && record.loses) out.push(`${at} a kept wording loses nothing`);
 
     for (const item of record.proposal) {
@@ -136,6 +142,12 @@ export function problemsIn(records: DatabookRecord[], catalogue: Dimension[], to
 const cell = (text: string) => text.replace(/\|/gu, '\\|').replace(/\n/gu, ' ');
 const wording = (item: { name: string; poles: [string, string] }) => `${item.name}: ${item.poles[0].toLowerCase()} / ${item.poles[1].toLowerCase()}`;
 
+function proposed(record: DatabookRecord): string {
+  if (record.mergeInto) return `into ${record.mergeInto}`;
+  if (record.verdict === 'retag' && record.current) return `levels: ${record.current.levels.join(', ')} → ${record.proposal[0].levels.join(', ')}`;
+  return record.proposal.map(wording).join('; ') || '—';
+}
+
 /** The databook as a page a person can read and mark up. */
 export function render(records: DatabookRecord[], topicLabels: Map<string, string>): string {
   const count = <T extends string>(values: T[]) => values.reduce<Record<string, number>>((all, value) => ({ ...all, [value]: (all[value] ?? 0) + 1 }), {});
@@ -143,7 +155,7 @@ export function render(records: DatabookRecord[], topicLabels: Map<string, strin
   const lines: string[] = [
     '# Catalogue databook',
     '',
-    'Generated from `catalogue/databook.json` by `npm run databook`. Edit the JSON, not this page. The method is in `catalogue/METHOD.md`.',
+    'Generated from `catalogue/databook.json` by `npm run databook`. Edit the JSON, not this page. The method is in `catalogue/METHOD.md`, and what the records show when read together is in `catalogue/SET-REVIEW.md`.',
     '',
     `${records.length} records. Verdicts: ${tally(count(records.map((record) => record.verdict)))}.`,
     '',
@@ -153,7 +165,7 @@ export function render(records: DatabookRecord[], topicLabels: Map<string, strin
     '',
     '| Dimension | Now | Verdict | Proposed | Status |',
     '|---|---|---|---|---|',
-    ...records.map((record) => `| [${record.id}](#${record.id}) | ${cell(record.current ? wording(record.current) : 'not in the catalogue')} | ${record.verdict}${record.pattern === 'none' ? '' : ` (${record.pattern})`} | ${cell(record.mergeInto ? `into ${record.mergeInto}` : record.proposal.map(wording).join('; ') || '—')} | ${record.status} |`),
+    ...records.map((record) => `| [${record.id}](#${record.id}) | ${cell(record.current ? wording(record.current) : 'not in the catalogue')} | ${record.verdict}${record.pattern === 'none' ? '' : ` (${record.pattern})`} | ${cell(proposed(record))} | ${record.status} |`),
     '',
     '## Records',
   ];
@@ -178,7 +190,7 @@ export function render(records: DatabookRecord[], topicLabels: Map<string, strin
     for (const item of record.proposal) {
       lines.push('', `**Proposed \`${item.id}\`:** ${wording(item)} — ${item.agreement} — ${item.levels.join(', ')} — ${item.topics.map((id) => topicLabels.get(id) ?? id).join(', ')}${item.after ? ` — written out as “${item.poles[0]} ${item.after}”` : ''}`);
     }
-    if (record.verdict !== 'keep') {
+    if (record.verdict !== 'keep' && record.verdict !== 'retag') {
       lines.push('', `**Where people land:** ${record.current?.poles[0] ?? 'First end'}: ${record.lands[0]} ${record.current?.poles[1] ?? 'Second end'}: ${record.lands[1]}`, '', `**Loses:** ${record.loses}`);
     }
     if (record.question) lines.push('', `**Question for the owner:** ${record.question}`);

@@ -19,6 +19,7 @@ Everything is stored in the browser. Nothing is sent anywhere.
 | --- | --- |
 | `src/elicit/catalog.ts` | Levels, topic tags and the dimension catalogue (United States) |
 | `src/elicit/model.ts` | Profile format `vt.directions.v2` (v1 browser data is migrated on load) |
+| `catalogue/` | How a dimension is assessed (`METHOD.md`), one assessment per dimension (`databook.json`, readable as `DATABOOK.md`), and the set-level review (`SET-REVIEW.md`). `npm run databook` checks and re-renders it |
 | `src/elicit/maxdiff.ts` | Round planning and ranking for the comparison step |
 | `src/elicit/store.ts` | Local state and persistence |
 | `src/elicit/ui/` | Screens |
