@@ -105,20 +105,20 @@ test('one direction counts at each of its levels, and each level ranks it on its
   await page.goto('/#/state/choose');
   await expect(page.getByRole('heading', { name: '3 chosen at state' })).toBeVisible();
   await page.getByRole('searchbox').fill('abortion');
-  await end(page, 'Access to abortion', 'Wider').click();
+  await end(page, 'Access to abortion', 'Easier').click();
   await page.getByRole('searchbox').fill('');
   await expect(end(page, 'Rent and home prices compared with incomes', 'Lower')).toHaveAttribute('aria-pressed', 'true');
 
   await page.goto('/#/state/stack');
-  await page.getByRole('button', { name: 'Put at the top: Wider Access to abortion' }).click();
+  await page.getByRole('button', { name: 'Put at the top: Easier Access to abortion' }).click();
   await page.getByRole('button', { name: 'Put at the bottom: Lower Rent and home prices compared with incomes' }).click();
-  await expect(page.locator('ol.stack > li').nth(0)).toContainText('Wider access to abortion');
+  await expect(page.locator('ol.stack > li').nth(0)).toContainText('Easier access to abortion');
   await expect(page.locator('ol.stack > li').nth(1)).toContainText('Lower rent and home prices');
 
   await page.goto('/#/local/stack');
   await expect(page.locator('ol.stack > li').nth(0)).toContainText('Lower rent and home prices');
   await expect(page.locator('ol.stack > li')).toHaveCount(2);
-  await expect(page.getByText('Wider access to abortion')).toHaveCount(0);
+  await expect(page.getByText('Easier access to abortion')).toHaveCount(0);
 });
 
 test('a direction can be tagged into a synergy while choosing, and the tag follows it', async ({ page }) => {

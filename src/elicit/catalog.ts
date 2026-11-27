@@ -85,6 +85,7 @@ const FEWER_MORE: Poles = ['Fewer', 'More'];
 const LOWER_HIGHER: Poles = ['Lower', 'Higher'];
 const SHORTER_LONGER: Poles = ['Shorter', 'Longer'];
 const NARROWER_WIDER: Poles = ['Narrower', 'Wider'];
+const HARDER_EASIER: Poles = ['Harder', 'Easier'];
 const WEAKER_STRONGER: Poles = ['Weaker', 'Stronger'];
 const SMALLER_LARGER: Poles = ['Smaller', 'Larger'];
 
@@ -159,8 +160,8 @@ export const DIMENSIONS: Dimension[] = [
   d('rural-care', 'Distance to a hospital or clinic in rural areas', SHORTER_LONGER, ['rural', 'health'], [S, F]),
   d('overdoses', 'Overdose deaths', FEWER_MORE, ['mental', 'health', 'safety'], [L, S, F]),
   d('mental-care', 'Mental health and addiction treatment within reach', LESS_MORE, ['mental', 'health', 'homelessness'], [L, S]),
-  d('abortion-access', 'Access to abortion', NARROWER_WIDER, ['repro', 'health', 'rights'], [S, F]),
-  d('abortions', 'Abortions', FEWER_MORE, ['repro', 'families'], [S, F]),
+  d('abortion-access', 'Access to abortion', HARDER_EASIER, ['repro', 'health', 'rights'], [S, F]),
+  d('unintended-pregnancies', 'Unintended pregnancies', FEWER_MORE, ['repro', 'health', 'families'], [S, F]),
   d('maternal-deaths', 'Deaths in pregnancy and childbirth', FEWER_MORE, ['repro', 'health'], [S, F]),
 
   // Environment, energy, disasters
