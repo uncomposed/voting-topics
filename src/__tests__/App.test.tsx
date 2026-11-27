@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import App from '../App';
+import App from '../studio/StudioApp';
 import { LEGACY_STORAGE_KEY, useAppStore } from '../domain/store';
 
 describe('corrected Gate 1 shell and safety', () => {

@@ -1,18 +1,34 @@
-# Voting Topics — first-class voter-guide studio
+# Voting Topics
 
-Voting Topics helps the politically activated friend build reusable STAR-rated priorities, define an election they own, research how every viable option fits those priorities, and generate a sample ballot in the voting method that contest actually uses. They can share an evidence-backed guide that peers inspect, copy, change, regenerate, compare, and reshare independently.
+Voting Topics helps a person work out what they want before they look at a ballot. They pick the things they care about, say which direction each should move, and sort out which of it matters most.
 
-The entire workflow works inside Voting Topics:
+**Status: the elicitation flow is being rebuilt and is the whole app for now.** The earlier voter-guide studio (elections, research matrix, review, sharing, chatbot handoff) is parked: its code is still in the repository but no screen reaches it.
 
-1. **Priorities:** search a versioned menu of specific civic outcomes, add custom outcomes, and rate their importance from 0–5.
-2. **Election:** create, import, verify, fork, and export a user-owned election covering FPTP, choose-up-to-N, RCV/IRV, STAR, and Yes/No.
-3. **Pair & research:** select materially relevant priorities, then assess every option/priority pair with cited 0–5 fit evidence or explicit Unknown.
-4. **Draft & review:** inspect deterministic scores, evidence coverage, voting-method translation, close calls, provenance, and human overrides.
-5. **Share:** export a profile or election, or publish an immutable guide for the peer loop.
+## How it works
 
-Each work step also has an optional **Work with a chatbot** drawer. It creates a task-scoped brief for any chatbot and validates the returned proposal. Nothing is sent automatically, no vendor is required, and no proposal affects calculations until the user previews and accepts verified items. Removing these drawers leaves a complete product.
+- **Levels.** Local, state, federal and international are separate. Finishing any one of them gives a ranked list for that level and the offices that decide it.
+- **Topics are tags.** "Housing" or "Cost of living" are labels for finding things, nothing more. A dimension can carry several.
+- **Dimensions and directions.** A dimension names something in the world that can move, such as *rent and home prices compared with incomes*. It never names a bill or a programme. A direction is the end the person wants it to move toward. One tap on an end chooses both.
+- **Comparing.** Directions are shown a few at a time; the person marks the one that matters most and the one that matters least (best-worst scaling). Later rounds concentrate on the top of the list, and a few one-tap questions settle neighbours that were never compared.
+- **The stack.** The result is a ranked list that can be rearranged by hand, copied as text or printed. Directions added later wait to be placed instead of disturbing the order.
+- **Synergies.** Directions that reinforce each other can be tagged into named groups, across levels.
 
-The bundled demonstration is fictional and is not voting advice.
+Everything is stored in the browser. Nothing is sent anywhere.
+
+| Path | Responsibility |
+| --- | --- |
+| `src/elicit/catalog.ts` | Levels, topic tags and the dimension catalogue (United States) |
+| `src/elicit/model.ts` | Profile format `vt.directions.v1` |
+| `src/elicit/maxdiff.ts` | Round planning and ranking for the comparison step |
+| `src/elicit/store.ts` | Local state and persistence |
+| `src/elicit/ui/` | Screens |
+| `e2e/elicit.spec.ts` | Desktop and mobile flow, accessibility |
+
+Not built yet: sample ballots for yourself and for friends, and a feed of upcoming decisions and events.
+
+---
+
+Everything below this line describes the parked voter-guide studio (`src/studio`, `src/features`, `src/domain`, `e2e/parked-studio`). Its unit tests still run; its end-to-end specs are excluded in `playwright.config.ts` because there is no screen to run them against.
 
 ## Run locally
 

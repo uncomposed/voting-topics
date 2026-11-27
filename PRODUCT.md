@@ -1,5 +1,7 @@
 # Voting Topics Product Constitution
 
+> **Out of date.** This describes the parked voter-guide studio. The app is currently being rebuilt around eliciting and prioritizing directions; see `README.md`. This document has not been rewritten to match.
+
 ## Mission
 
 Voting Topics is a complete voter-guide studio for the politically activated friend in a social group. It helps them choose and STAR-rate reusable priorities, build or import an election they own, pair those priorities with contests, assess every viable option from cited evidence, generate the ballot that election actually accepts, and share an explainable guide that peers can inspect, fork, change, regenerate, and reshare.

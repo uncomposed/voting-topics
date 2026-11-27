@@ -1,16 +1,16 @@
 import { useEffect, useMemo, useState } from 'react';
-import { previewLegacyRaw, previewPrototypeConversion, type MigrationPreview, type PrototypeMigrationPreview } from './domain/migration';
-import type { PortableArtifact } from './domain/import';
-import { readPeerGuideUrl } from './domain/share';
-import { EXPERIMENTAL_GUIDE_KEY, LEGACY_STORAGE_KEY, PROTOTYPE_PROFILE_STORAGE_KEY, PROTOTYPE_WORKSPACE_STORAGE_KEY, readRawLocal, useAppStore } from './domain/store';
-import { TopicProfileSchema, newId, type PeerGuide } from './domain/schema';
-import { ElectionSetup } from './features/ElectionSetup';
-import { LibraryHome } from './features/LibraryHome';
-import { MappingEditor } from './features/MappingEditor';
-import { ProfileEditor } from './features/ProfileEditor';
-import { ReviewPage } from './features/ReviewPage';
-import { SharePage } from './features/SharePage';
-import { SharedGuide } from './features/SharedGuide';
+import { previewLegacyRaw, previewPrototypeConversion, type MigrationPreview, type PrototypeMigrationPreview } from '../domain/migration';
+import type { PortableArtifact } from '../domain/import';
+import { readPeerGuideUrl } from '../domain/share';
+import { EXPERIMENTAL_GUIDE_KEY, LEGACY_STORAGE_KEY, PROTOTYPE_PROFILE_STORAGE_KEY, PROTOTYPE_WORKSPACE_STORAGE_KEY, readRawLocal, useAppStore } from '../domain/store';
+import { TopicProfileSchema, newId, type PeerGuide } from '../domain/schema';
+import { ElectionSetup } from '../features/ElectionSetup';
+import { LibraryHome } from '../features/LibraryHome';
+import { MappingEditor } from '../features/MappingEditor';
+import { ProfileEditor } from '../features/ProfileEditor';
+import { ReviewPage } from '../features/ReviewPage';
+import { SharePage } from '../features/SharePage';
+import { SharedGuide } from '../features/SharedGuide';
 
 type View = 'home' | 'priorities' | 'election' | 'research' | 'review' | 'share';
 

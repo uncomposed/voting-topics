@@ -1,0 +1,121 @@
+import { useEffect, useState } from 'react';
+import { LEVELS } from '../catalog';
+import { estimateScreens, isFinished, progress } from '../maxdiff';
+import { stackOrder, type Level } from '../model';
+import { useDimensions, useProfile } from '../store';
+import { Direction } from './bits';
+
+export function Compare({ level }: { level: Level }) {
+  const meta = LEVELS.find((item) => item.id === level)!;
+  const dimensions = useDimensions();
+  const state = useProfile((profile) => profile.levels[level]);
+  const { beginCompare, answerCompare, undoCompare, finishCompare, cancelCompare } = useProfile();
+  const [most, setMost] = useState<string | null>(null);
+  const [least, setLeast] = useState<string | null>(null);
+  const compare = state.compare;
+  const current = compare?.queue[0];
+  const setKey = current?.join('|') ?? '';
+  const count = Object.keys(state.picks).length;
+  const hasStack = stackOrder(state).placed.length > 0;
+
+  useEffect(() => { setMost(null); setLeast(null); }, [setKey, compare?.judgments.length]);
+
+  useEffect(() => {
+    if (compare && isFinished(compare)) {
+      finishCompare(level);
+      window.location.hash = `#/${level}/stack`;
+    }
+  }, [compare, finishCompare, level]);
+
+  // A pair needs one answer; a larger set needs both ends.
+  const isPair = current?.length === 2;
+  useEffect(() => {
+    if (!current || !most || !current.includes(most)) return;
+    const worst = isPair ? current.find((id) => id !== most) : least;
+    if (!worst) return;
+    const timer = window.setTimeout(() => answerCompare(level, most, worst), 260);
+    return () => window.clearTimeout(timer);
+  }, [answerCompare, current, isPair, least, level, most]);
+
+  if (count < 2) {
+    return (
+      <div className="narrow">
+        <h2 className="page-title">Nothing to compare yet</h2>
+        <p className="lede">Choose at least two directions at the {meta.label.toLowerCase()} level, then come back to sort out which matter most.</p>
+        <a className="button button-primary" href={`#/${level}/choose`}>Choose directions</a>
+      </div>
+    );
+  }
+
+  if (!compare || !current) {
+    const screens = estimateScreens(count);
+    return (
+      <div className="narrow">
+        <h2 className="page-title">Which of these matter most?</h2>
+        <p className="lede">
+          You chose {count} directions. You’ll see them a few at a time and mark the one that matters most to you and the one that matters least.
+          It takes {screens === 1 ? 'one screen' : `${screens} screens at most`}, and you can rearrange the result by hand afterwards.
+        </p>
+        {hasStack && <p className="notice">Comparing again replaces the order of your current stack.</p>}
+        <button className="button button-primary" type="button" onClick={() => beginCompare(level)}>Start comparing</button>
+      </div>
+    );
+  }
+
+  const { done, total } = progress(compare);
+  const choose = (kind: 'most' | 'least', id: string) => {
+    if (kind === 'most') { setMost(most === id ? null : id); if (least === id) setLeast(null); }
+    else { setLeast(least === id ? null : id); if (most === id) setMost(null); }
+  };
+
+  return (
+    <div className="narrow compare">
+      <h2 className="page-title">{isPair ? 'Which matters more to you?' : 'Which matters most, and which least?'}</h2>
+      <p className="progress" aria-live="polite">
+        <span className="progress-bar" aria-hidden="true"><span style={{ width: `${(done / total) * 100}%` }} /></span>
+        Set {done + 1} of {total === done + 1 ? total : `about ${total}`}
+      </p>
+
+      <table className="ballot">
+        <thead>
+          <tr>
+            <th scope="col" className="col-mark">Most</th>
+            <th scope="col" className="col-text"><span className="visually-hidden">Direction</span></th>
+            {!isPair && <th scope="col" className="col-mark">Least</th>}
+          </tr>
+        </thead>
+        <tbody>
+          {current.map((id) => {
+            const dimension = dimensions.get(id);
+            if (!dimension) return null;
+            const text = `${dimension.poles[state.picks[id]]} ${dimension.name}`;
+            return (
+              <tr key={id} data-most={most === id || undefined} data-least={least === id || undefined}>
+                <td className="col-mark">
+                  <button type="button" className="mark" aria-pressed={most === id} aria-label={`Matters most: ${text}`} onClick={() => choose('most', id)}>
+                    <span className="oval" aria-hidden="true" />
+                  </button>
+                </td>
+                <td className="col-text"><Direction dimension={dimension} pole={state.picks[id]} /></td>
+                {!isPair && (
+                  <td className="col-mark">
+                    <button type="button" className="mark" aria-pressed={least === id} aria-label={`Matters least: ${text}`} onClick={() => choose('least', id)}>
+                      <span className="oval" aria-hidden="true" />
+                    </button>
+                  </td>
+                )}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+
+      <div className="compare-actions">
+        <button className="button button-quiet" type="button" disabled={done === 0} onClick={() => undoCompare(level)}>Back one set</button>
+        {compare.round > 1
+          ? <button className="button" type="button" onClick={() => { finishCompare(level); window.location.hash = `#/${level}/stack`; }}>Stop here and see my stack</button>
+          : <button className="button button-quiet" type="button" onClick={() => { cancelCompare(level); window.location.hash = `#/${level}/choose`; }}>Cancel</button>}
+      </div>
+    </div>
+  );
+}
