@@ -1,7 +1,7 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { LEVELS } from '../catalog';
-import { ProfileSchema, stackOrder } from '../model';
-import { useDimensions, useProfile } from '../store';
+import { ProfileSchema } from '../model';
+import { useDimensions, useProfile, useStacks } from '../store';
 import { everythingText } from '../takeaway';
 import { Direction } from './bits';
 
@@ -10,11 +10,12 @@ export function Everything() {
   const profile = useProfile();
   const [status, setStatus] = useState('');
   const fileRef = useRef<HTMLInputElement>(null);
-  const total = LEVELS.reduce((sum, level) => sum + Object.keys(profile.levels[level.id].picks).length, 0);
+  const stacks = useStacks();
+  const total = Object.keys(profile.directions).length;
 
   const download = () => {
-    const { version, topics, customTopics, customDimensions, levels, synergies } = profile;
-    const blob = new Blob([`${JSON.stringify({ version, topics, customTopics, customDimensions, levels, synergies }, null, 2)}\n`], { type: 'application/json' });
+    const { version, topics, customTopics, customDimensions, directions, levels, synergies } = profile;
+    const blob = new Blob([`${JSON.stringify({ version, topics, customTopics, customDimensions, directions, levels, synergies }, null, 2)}\n`], { type: 'application/json' });
     const anchor = document.createElement('a');
     anchor.href = URL.createObjectURL(blob);
     anchor.download = 'my-directions.json';
@@ -47,8 +48,7 @@ export function Everything() {
 
       <div className="levels-grid">
         {LEVELS.map((level) => {
-          const state = profile.levels[level.id];
-          const { placed, unplaced } = stackOrder(state);
+          const { placed, unplaced } = stacks[level.id];
           return (
             <section className="level-card" key={level.id} aria-labelledby={`all-${level.id}`}>
               <h3 className="band" id={`all-${level.id}`}>{level.label}</h3>
@@ -57,11 +57,11 @@ export function Everything() {
                 : (
                   <>
                     <ol className="mini-stack">
-                      {placed.map((id) => { const dimension = dimensions.get(id); return dimension ? <li key={id}><Direction dimension={dimension} pole={state.picks[id]} /></li> : null; })}
+                      {placed.map((id) => { const dimension = dimensions.get(id); return dimension ? <li key={id}><Direction dimension={dimension} pole={profile.directions[id]} /></li> : null; })}
                     </ol>
                     {unplaced.length > 0 && (
                       <ul className="mini-stack mini-loose">
-                        {unplaced.map((id) => { const dimension = dimensions.get(id); return dimension ? <li key={id}><Direction dimension={dimension} pole={state.picks[id]} /></li> : null; })}
+                        {unplaced.map((id) => { const dimension = dimensions.get(id); return dimension ? <li key={id}><Direction dimension={dimension} pole={profile.directions[id]} /></li> : null; })}
                       </ul>
                     )}
                     <p className="level-links">
@@ -101,7 +101,7 @@ function Synergies() {
   const dimensions = useDimensions();
   const profile = useProfile();
   const [name, setName] = useState('');
-  const chosen = [...new Map(LEVELS.flatMap((level) => Object.entries(profile.levels[level.id].picks))).entries()];
+  const chosen = Object.entries(profile.directions);
 
   const add = (event: FormEvent) => {
     event.preventDefault();
@@ -112,17 +112,17 @@ function Synergies() {
 
   return (
     <section className="synergies" aria-labelledby="synergy-title">
-      <h3 className="section-title" id="synergy-title">Directions that work together</h3>
-      <p>Some of what you want reinforces the rest. Name a group and tag the directions that belong in it. A direction can sit in more than one group.</p>
+      <h3 className="section-title" id="synergy-title">Synergies</h3>
+      <p>Some of what you want reinforces the rest. Name a synergy and tag the directions that belong in it. A direction can sit in more than one. You can also tag directions while you choose them.</p>
 
       {profile.synergies.map((synergy) => (
         <article className="synergy" key={synergy.id}>
           <div className="synergy-head">
             <label className="field field-grow">
-              <span className="visually-hidden">Group name</span>
+              <span className="visually-hidden">Synergy name</span>
               <input defaultValue={synergy.name} maxLength={60} onBlur={(event) => profile.renameSynergy(synergy.id, event.currentTarget.value)} />
             </label>
-            <button className="button button-quiet button-small" type="button" onClick={() => profile.removeSynergy(synergy.id)}>Delete group</button>
+            <button className="button button-quiet button-small" type="button" onClick={() => profile.removeSynergy(synergy.id)}>Delete synergy</button>
           </div>
           <div className="synergy-members" role="group" aria-label={`Directions in ${synergy.name}`}>
             {chosen.map(([id, pole]) => {
@@ -140,10 +140,10 @@ function Synergies() {
 
       <form className="synergy-new" onSubmit={add}>
         <label className="field field-grow">
-          <span>New group</span>
+          <span>New synergy</span>
           <input value={name} onChange={(event) => setName(event.currentTarget.value)} placeholder="A city you can afford to stay in" maxLength={60} />
         </label>
-        <button className="button" type="submit" disabled={!name.trim()}>Add group</button>
+        <button className="button" type="submit" disabled={!name.trim()}>Add synergy</button>
       </form>
     </section>
   );

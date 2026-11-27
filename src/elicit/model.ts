@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const PROFILE_VERSION = 'vt.directions.v1' as const;
+export const PROFILE_VERSION = 'vt.directions.v2' as const;
 
 export const LevelSchema = z.enum(['local', 'state', 'federal', 'international']);
 export type Level = z.infer<typeof LevelSchema>;
@@ -37,9 +37,7 @@ export const CompareSchema = z.object({
 export type CompareState = z.infer<typeof CompareSchema>;
 
 export const LevelStateSchema = z.object({
-  /** Dimension id to the end the person wants the world to move toward. */
-  picks: z.record(IdSchema, PoleSchema),
-  /** Placed directions, most important first. Picks missing from here are not placed yet. */
+  /** Placed directions, most important first. Directions at this level that are missing from here are not placed yet. */
   order: z.array(IdSchema),
   compare: CompareSchema.nullable(),
 });
@@ -58,6 +56,12 @@ export const ProfileSchema = z.object({
   topics: z.array(IdSchema),
   customTopics: z.array(TopicSchema),
   customDimensions: z.array(DimensionSchema),
+  /**
+   * Dimension id to the end the person wants the world to move toward.
+   * One choice per dimension: it applies at every level the dimension is tagged with,
+   * and each of those levels ranks it separately.
+   */
+  directions: z.record(IdSchema, PoleSchema),
   levels: z.object({
     local: LevelStateSchema,
     state: LevelStateSchema,
@@ -69,7 +73,7 @@ export const ProfileSchema = z.object({
 export type Profile = z.infer<typeof ProfileSchema>;
 
 export function emptyLevel(): LevelState {
-  return { picks: {}, order: [], compare: null };
+  return { order: [], compare: null };
 }
 
 export function emptyProfile(): Profile {
@@ -78,6 +82,7 @@ export function emptyProfile(): Profile {
     topics: [],
     customTopics: [],
     customDimensions: [],
+    directions: {},
     levels: { local: emptyLevel(), state: emptyLevel(), federal: emptyLevel(), international: emptyLevel() },
     synergies: [],
   };
@@ -91,11 +96,17 @@ export function phrase(dimension: Dimension, pole: Pole): string {
   return [dimension.poles[pole], lowered, ...rest].join(' ');
 }
 
-/** Every pick at a level in stack order: placed first, then not-yet-placed in the order they were chosen. */
-export function stackOrder(level: LevelState): { placed: string[]; unplaced: string[] } {
-  const placed = level.order.filter((id) => id in level.picks);
+/** The chosen directions that apply at a level, in the order they were chosen. */
+export function idsAt(directions: Record<string, Pole>, level: Level, dimensions: Map<string, Dimension>): string[] {
+  return Object.keys(directions).filter((id) => dimensions.get(id)?.levels.includes(level));
+}
+
+/** A level's directions in stack order: placed first, then not-yet-placed in the order they were chosen. */
+export function stackOrder(order: string[], ids: string[]): { placed: string[]; unplaced: string[] } {
+  const here = new Set(ids);
+  const placed = order.filter((id) => here.has(id));
   const seen = new Set(placed);
-  return { placed, unplaced: Object.keys(level.picks).filter((id) => !seen.has(id)) };
+  return { placed, unplaced: ids.filter((id) => !seen.has(id)) };
 }
 
 export function slug(text: string): string {

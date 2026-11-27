@@ -1,21 +1,21 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { LEVELS } from '../catalog';
 import { estimateScreens } from '../maxdiff';
-import { type Dimension, type Level, type Pole } from '../model';
-import { useDimensions, useProfile, useTopics } from '../store';
+import { LEVEL_IDS, type Dimension, type Level, type Pole } from '../model';
+import { useDimensions, useProfile, useStacks, useTopics } from '../store';
 import { Axis, Direction } from './bits';
+import { SynergyTags } from './SynergyTags';
 
 export function Choose({ level }: { level: Level }) {
   const meta = LEVELS.find((item) => item.id === level)!;
   const dimensions = useDimensions();
   const topics = useTopics();
   const cared = useProfile((state) => state.topics);
-  const levels = useProfile((state) => state.levels);
+  const picks = useProfile((state) => state.directions);
   const toggleTopic = useProfile((state) => state.toggleTopic);
   const pick = useProfile((state) => state.pick);
   const [query, setQuery] = useState('');
-  const picks = levels[level].picks;
-  const pickedIds = Object.keys(picks);
+  const pickedIds = useStacks()[level].ids;
 
   const here = useMemo(() => [...dimensions.values()].filter((dimension) => dimension.levels.includes(level)), [dimensions, level]);
   const topicsHere = useMemo(() => topics
@@ -41,20 +41,22 @@ export function Choose({ level }: { level: Level }) {
   const shown = new Set(groups.flatMap((group) => group.items.map((dimension) => dimension.id)));
   const hiddenPicks = needle ? [] : pickedIds.filter((id) => !shown.has(id) && dimensions.has(id));
   const elsewhere = (dimension: Dimension) => LEVELS
-    .filter((other) => other.id !== level && dimension.id in levels[other.id].picks)
-    .map((other) => `${dimension.poles[levels[other.id].picks[dimension.id]]} at ${other.label.toLowerCase()}`);
+    .filter((other) => other.id !== level && dimension.levels.includes(other.id))
+    .map((other) => other.label.toLowerCase());
   const label = (id: string) => topics.find((topic) => topic.id === id)?.label ?? id;
 
   const row = (dimension: Dimension) => {
     const also = elsewhere(dimension);
+    const picked = dimension.id in picks;
     return (
-      <li className="axis" key={dimension.id} data-on={dimension.id in picks || undefined}>
+      <li className="axis" key={dimension.id} data-on={picked || undefined}>
         <h4 className="axis-name">{dimension.name}</h4>
-        <Axis dimension={dimension} pole={picks[dimension.id]} onPick={(pole) => pick(level, dimension.id, pole)} />
+        <Axis dimension={dimension} pole={picks[dimension.id]} onPick={(pole) => pick(dimension.id, pole)} />
         <p className="axis-meta">
           {dimension.topics.map((id) => <span className="tag" key={id}>{label(id)}</span>)}
-          {also.length > 0 && <span className="also">You chose {also.join(', ')}</span>}
+          {also.length > 0 && <span className="also">Also counts at {also.join(' and ')}</span>}
         </p>
+        {picked && <SynergyTags dimensionId={dimension.id} label={dimension.name} />}
       </li>
     );
   };
@@ -136,14 +138,15 @@ function AddOwn({ level, topics }: { level: Level; topics: Array<{ id: string; l
   const [pole, setPole] = useState<Pole>(1);
   const [tags, setTags] = useState<string[]>([]);
   const [newTopic, setNewTopic] = useState('');
-  const ready = name.trim().length > 2 && low.trim() && high.trim();
+  const [at, setAt] = useState<Level[]>([level]);
+  const ready = name.trim().length > 2 && low.trim() && high.trim() && at.length > 0;
   const preview = ready ? `${(pole === 0 ? low : high).trim()} ${name.trim().charAt(0).toLowerCase()}${name.trim().slice(1)}` : '';
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
     if (!ready) return;
-    addDimension({ name, poles: [low.trim(), high.trim()], topics: tags, newTopic, level, pole });
-    setName(''); setTags([]); setNewTopic('');
+    addDimension({ name, poles: [low.trim(), high.trim()], topics: tags, newTopic, levels: LEVEL_IDS.filter((id) => at.includes(id)), pole });
+    setName(''); setTags([]); setNewTopic(''); setAt([level]);
   };
 
   return (
@@ -163,6 +166,17 @@ function AddOwn({ level, topics }: { level: Level; topics: Array<{ id: string; l
           <legend>Which way do you want it to go?</legend>
           <label className="radio"><input type="radio" name="own-pole" checked={pole === 0} onChange={() => setPole(0)} /> {low || 'One end'}</label>
           <label className="radio"><input type="radio" name="own-pole" checked={pole === 1} onChange={() => setPole(1)} /> {high || 'Other end'}</label>
+        </fieldset>
+        <fieldset className="field">
+          <legend>Where is it decided?</legend>
+          <div>
+            {LEVELS.map((item) => (
+              <label className="radio" key={item.id}>
+                <input type="checkbox" checked={at.includes(item.id)}
+                  onChange={() => setAt((current) => current.includes(item.id) ? current.filter((id) => id !== item.id) : [...current, item.id])} /> {item.label}
+              </label>
+            ))}
+          </div>
         </fieldset>
         <fieldset className="field">
           <legend>Tag it, so it shows up with related things</legend>

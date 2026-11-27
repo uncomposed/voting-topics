@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { LEVELS } from '../catalog';
 import { estimateScreens, isFinished, progress } from '../maxdiff';
-import { stackOrder, type Level } from '../model';
-import { useDimensions, useProfile } from '../store';
+import { type Level } from '../model';
+import { useDimensions, useProfile, useStacks } from '../store';
 import { Direction } from './bits';
 
 export function Compare({ level }: { level: Level }) {
@@ -15,8 +15,10 @@ export function Compare({ level }: { level: Level }) {
   const compare = state.compare;
   const current = compare?.queue[0];
   const setKey = current?.join('|') ?? '';
-  const count = Object.keys(state.picks).length;
-  const hasStack = stackOrder(state).placed.length > 0;
+  const picks = useProfile((profile) => profile.directions);
+  const stack = useStacks()[level];
+  const count = stack.ids.length;
+  const hasStack = stack.placed.length > 0;
 
   useEffect(() => { setMost(null); setLeast(null); }, [setKey, compare?.judgments.length]);
 
@@ -88,7 +90,7 @@ export function Compare({ level }: { level: Level }) {
           {current.map((id) => {
             const dimension = dimensions.get(id);
             if (!dimension) return null;
-            const text = `${dimension.poles[state.picks[id]]} ${dimension.name}`;
+            const text = `${dimension.poles[picks[id]]} ${dimension.name}`;
             return (
               <tr key={id} data-most={most === id || undefined} data-least={least === id || undefined}>
                 <td className="col-mark">
@@ -96,7 +98,7 @@ export function Compare({ level }: { level: Level }) {
                     <span className="oval" aria-hidden="true" />
                   </button>
                 </td>
-                <td className="col-text"><Direction dimension={dimension} pole={state.picks[id]} /></td>
+                <td className="col-text"><Direction dimension={dimension} pole={picks[id]} /></td>
                 {!isPair && (
                   <td className="col-mark">
                     <button type="button" className="mark" aria-pressed={least === id} aria-label={`Matters least: ${text}`} onClick={() => choose('least', id)}>

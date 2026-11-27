@@ -1,14 +1,13 @@
 import { DIMENSIONS, LEVELS } from '../catalog';
-import { stackOrder } from '../model';
-import { useProfile } from '../store';
+import { useProfile, useStacks } from '../store';
 import { Axis } from './bits';
 
 const SAMPLE = DIMENSIONS.find((dimension) => dimension.id === 'housing-cost')!;
 
 export function Home() {
-  const levels = useProfile((state) => state.levels);
+  const stacks = useStacks();
   const pick = useProfile((state) => state.pick);
-  const samplePole = levels.local.picks[SAMPLE.id];
+  const samplePole = useProfile((state) => state.directions[SAMPLE.id]);
 
   return (
     <div className="home">
@@ -20,11 +19,11 @@ export function Home() {
 
       <div className="try">
         <p className="try-name">{SAMPLE.name}</p>
-        <Axis dimension={SAMPLE} pole={samplePole} onPick={(pole) => pick('local', SAMPLE.id, pole)} />
+        <Axis dimension={SAMPLE} pole={samplePole} onPick={(pole) => pick(SAMPLE.id, pole)} />
         <p className="try-note" aria-live="polite">
           {samplePole === undefined
             ? 'Try it. Tap the end you’d want.'
-            : <>That’s your first local direction. <a href="#/local/choose">Keep going with local</a></>}
+            : <>That’s a direction. It counts at the local and state levels. <a href="#/local/choose">Keep going with local</a></>}
         </p>
       </div>
 
@@ -32,8 +31,7 @@ export function Home() {
       <p className="home-sub">Each one stands alone. Finish any of them and you leave with a ranked list for that level.</p>
       <ul className="level-list">
         {LEVELS.map((level) => {
-          const state = levels[level.id];
-          const { placed, unplaced } = stackOrder(state);
+          const { placed, unplaced } = stacks[level.id];
           const count = placed.length + unplaced.length;
           const href = count === 0 ? `#/${level.id}/choose` : placed.length ? `#/${level.id}/stack` : `#/${level.id}/choose`;
           return (
@@ -42,7 +40,7 @@ export function Home() {
                 <span className="level-name">{level.label}</span>
                 <span className="level-blurb">{level.blurb}</span>
                 <span className="level-state">
-                  {count === 0 ? 'Not started' : placed.length ? `${count} ranked` : `${count} chosen`}
+                  {count === 0 ? 'Not started' : !placed.length ? `${count} chosen` : unplaced.length ? `${placed.length} ranked, ${unplaced.length} to place` : `${count} ranked`}
                 </span>
               </a>
             </li>

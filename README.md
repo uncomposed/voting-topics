@@ -6,19 +6,19 @@ Voting Topics helps a person work out what they want before they look at a ballo
 
 ## How it works
 
-- **Levels.** Local, state, federal and international are separate. Finishing any one of them gives a ranked list for that level and the offices that decide it.
+- **Levels.** Local, state, federal and international each get their own ranked list and the offices that decide it; finishing any one is enough. A dimension can be tagged with several levels. Its direction is chosen once and counts at each of them, and each level ranks it separately.
 - **Topics are tags.** "Housing" or "Cost of living" are labels for finding things, nothing more. A dimension can carry several.
 - **Dimensions and directions.** A dimension names something in the world that can move, such as *rent and home prices compared with incomes*. It never names a bill or a programme. A direction is the end the person wants it to move toward. One tap on an end chooses both.
 - **Comparing.** Directions are shown a few at a time; the person marks the one that matters most and the one that matters least (best-worst scaling). Later rounds concentrate on the top of the list, and a few one-tap questions settle neighbours that were never compared.
 - **The stack.** The result is a ranked list that can be rearranged by hand, copied as text or printed. Directions added later wait to be placed instead of disturbing the order.
-- **Synergies.** Directions that reinforce each other can be tagged into named groups, across levels.
+- **Synergies.** Directions that reinforce each other can be tagged into named synergies, across levels, while choosing them or from the stack.
 
 Everything is stored in the browser. Nothing is sent anywhere.
 
 | Path | Responsibility |
 | --- | --- |
 | `src/elicit/catalog.ts` | Levels, topic tags and the dimension catalogue (United States) |
-| `src/elicit/model.ts` | Profile format `vt.directions.v1` |
+| `src/elicit/model.ts` | Profile format `vt.directions.v2` (v1 browser data is migrated on load) |
 | `src/elicit/maxdiff.ts` | Round planning and ranking for the comparison step |
 | `src/elicit/store.ts` | Local state and persistence |
 | `src/elicit/ui/` | Screens |

@@ -3,18 +3,48 @@ import { create } from 'zustand';
 import { DIMENSIONS, TOPICS } from './catalog';
 import { answer, rank, startCompare, undo } from './maxdiff';
 import {
-  ProfileSchema, emptyLevel, emptyProfile, slug, stackOrder,
+  LEVEL_IDS, ProfileSchema, emptyProfile, idsAt, slug, stackOrder,
   type Dimension, type Level, type LevelState, type Pole, type Profile, type Topic,
 } from './model';
 
-export const STORAGE_KEY = 'vt.directions.v1';
+export const STORAGE_KEY = 'vt.directions.v2';
+const PREVIOUS_STORAGE_KEY = 'vt.directions.v1';
+
+function allDimensions(custom: Dimension[]): Map<string, Dimension> {
+  return new Map([...DIMENSIONS, ...custom].map((dimension) => [dimension.id, dimension]));
+}
+
+/** v1 kept a separate choice per level. v2 has one choice per dimension; the first level that chose it wins. */
+function fromPrevious(raw: string): Profile | null {
+  try {
+    const old = JSON.parse(raw);
+    const directions: Record<string, Pole> = {};
+    const levels = emptyProfile().levels;
+    for (const level of LEVEL_IDS) {
+      for (const [id, pole] of Object.entries(old.levels?.[level]?.picks ?? {})) {
+        if (!(id in directions) && (pole === 0 || pole === 1)) directions[id] = pole;
+      }
+      levels[level].order = old.levels?.[level]?.order ?? [];
+    }
+    const parsed = ProfileSchema.safeParse({
+      ...emptyProfile(), topics: old.topics, customTopics: old.customTopics, customDimensions: old.customDimensions,
+      directions, levels, synergies: old.synergies,
+    });
+    return parsed.success ? parsed.data : null;
+  } catch {
+    return null;
+  }
+}
 
 function load(): Profile {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return emptyProfile();
-    const parsed = ProfileSchema.safeParse(JSON.parse(raw));
-    return parsed.success ? parsed.data : emptyProfile();
+    if (raw) {
+      const parsed = ProfileSchema.safeParse(JSON.parse(raw));
+      if (parsed.success) return parsed.data;
+    }
+    const previous = window.localStorage.getItem(PREVIOUS_STORAGE_KEY);
+    return (previous && fromPrevious(previous)) || emptyProfile();
   } catch {
     return emptyProfile();
   }
@@ -34,20 +64,24 @@ function uniqueId(base: string, taken: Set<string>): string {
   return id;
 }
 
+function mapLevels(levels: Profile['levels'], change: (state: LevelState, level: Level) => LevelState): Profile['levels'] {
+  return { local: change(levels.local, 'local'), state: change(levels.state, 'state'), federal: change(levels.federal, 'federal'), international: change(levels.international, 'international') };
+}
+
 interface Actions {
   toggleTopic: (id: string) => void;
-  /** Choose an end of a dimension at a level. Choosing the same end again clears it. */
-  pick: (level: Level, dimensionId: string, pole: Pole) => void;
-  unpick: (level: Level, dimensionId: string) => void;
-  addDimension: (input: { name: string; poles: [string, string]; topics: string[]; newTopic?: string; level: Level; pole: Pole }) => void;
+  /** Choose an end of a dimension. Choosing the same end again clears it. Applies at every level the dimension is tagged with. */
+  pick: (dimensionId: string, pole: Pole) => void;
+  unpick: (dimensionId: string) => void;
+  addDimension: (input: { name: string; poles: [string, string]; topics: string[]; newTopic?: string; levels: Level[]; pole: Pole }) => void;
   beginCompare: (level: Level) => void;
   answerCompare: (level: Level, best: string, worst: string) => void;
   undoCompare: (level: Level) => void;
   finishCompare: (level: Level) => void;
   cancelCompare: (level: Level) => void;
-  /** Move a direction to a position in the placed stack (0 is the top). */
+  /** Move a direction to a position in one level's placed stack (0 is the top). */
   moveTo: (level: Level, dimensionId: string, index: number) => void;
-  addSynergy: (name: string) => string;
+  addSynergy: (name: string, firstMember?: string) => string;
   renameSynergy: (id: string, name: string) => void;
   removeSynergy: (id: string) => void;
   toggleSynergyMember: (id: string, dimensionId: string) => void;
@@ -60,11 +94,24 @@ export type Store = Profile & Actions;
 export const useProfile = create<Store>((set, get) => {
   const commit = (change: (profile: Profile) => Partial<Profile>) => {
     set((state) => change(state));
-    const { version, topics, customTopics, customDimensions, levels, synergies } = get();
-    save({ version, topics, customTopics, customDimensions, levels, synergies });
+    const { version, topics, customTopics, customDimensions, directions, levels, synergies } = get();
+    save({ version, topics, customTopics, customDimensions, directions, levels, synergies });
   };
-  const changeLevel = (level: Level, change: (state: LevelState) => LevelState) =>
-    commit((profile) => ({ levels: { ...profile.levels, [level]: change(profile.levels[level]) } }));
+  const changeLevel = (level: Level, change: (state: LevelState, profile: Profile) => LevelState) =>
+    commit((profile) => ({ levels: { ...profile.levels, [level]: change(profile.levels[level], profile) } }));
+  const idsFor = (profile: Profile, level: Level) => idsAt(profile.directions, level, allDimensions(profile.customDimensions));
+
+  const remove = (dimensionId: string) => commit((profile) => {
+    const directions = { ...profile.directions };
+    delete directions[dimensionId];
+    return {
+      directions,
+      levels: mapLevels(profile.levels, (state) => ({
+        order: state.order.filter((id) => id !== dimensionId),
+        compare: state.compare?.ids.includes(dimensionId) ? null : state.compare,
+      })),
+    };
+  });
 
   return {
     ...load(),
@@ -73,23 +120,21 @@ export const useProfile = create<Store>((set, get) => {
       topics: profile.topics.includes(id) ? profile.topics.filter((item) => item !== id) : [...profile.topics, id],
     })),
 
-    pick: (level, dimensionId, pole) => changeLevel(level, (state) => {
-      if (state.picks[dimensionId] === pole) {
-        const picks = { ...state.picks };
-        delete picks[dimensionId];
-        return { ...state, picks, order: state.order.filter((id) => id !== dimensionId), compare: null };
-      }
-      const isNew = !(dimensionId in state.picks);
-      return { ...state, picks: { ...state.picks, [dimensionId]: pole }, compare: isNew ? null : state.compare };
-    }),
+    pick: (dimensionId, pole) => {
+      const profile = get();
+      if (profile.directions[dimensionId] === pole) { remove(dimensionId); return; }
+      const isNew = !(dimensionId in profile.directions);
+      const tagged = allDimensions(profile.customDimensions).get(dimensionId)?.levels ?? [];
+      commit((current) => ({
+        directions: { ...current.directions, [dimensionId]: pole },
+        // A comparison in progress would be missing the new direction, so it starts over at the levels it joins.
+        levels: isNew ? mapLevels(current.levels, (state, level) => tagged.includes(level) ? { ...state, compare: null } : state) : current.levels,
+      }));
+    },
 
-    unpick: (level, dimensionId) => changeLevel(level, (state) => {
-      const picks = { ...state.picks };
-      delete picks[dimensionId];
-      return { ...state, picks, order: state.order.filter((id) => id !== dimensionId), compare: null };
-    }),
+    unpick: remove,
 
-    addDimension: ({ name, poles, topics, newTopic, level, pole }) => commit((profile) => {
+    addDimension: ({ name, poles, topics, newTopic, levels, pole }) => commit((profile) => {
       const topicIds = [...topics];
       let customTopics = profile.customTopics;
       const label = newTopic?.trim();
@@ -103,36 +148,37 @@ export const useProfile = create<Store>((set, get) => {
         }
       }
       const id = uniqueId(`my-${slug(name)}`, new Set([...DIMENSIONS, ...profile.customDimensions].map((item) => item.id)));
-      const dimension: Dimension = { id, name: name.trim(), poles, topics: [...new Set(topicIds)], levels: [level] };
-      const current = profile.levels[level];
+      const dimension: Dimension = { id, name: name.trim(), poles, topics: [...new Set(topicIds)], levels };
       return {
         customTopics,
         customDimensions: [...profile.customDimensions, dimension],
         topics: [...new Set([...profile.topics, ...dimension.topics])],
-        levels: { ...profile.levels, [level]: { ...current, picks: { ...current.picks, [id]: pole }, compare: null } },
+        directions: { ...profile.directions, [id]: pole },
+        levels: mapLevels(profile.levels, (state, level) => levels.includes(level) ? { ...state, compare: null } : state),
       };
     }),
 
-    beginCompare: (level) => changeLevel(level, (state) => ({ ...state, compare: startCompare(Object.keys(state.picks)) })),
+    beginCompare: (level) => changeLevel(level, (state, profile) => ({ ...state, compare: startCompare(idsFor(profile, level)) })),
     answerCompare: (level, best, worst) => changeLevel(level, (state) => state.compare ? { ...state, compare: answer(state.compare, best, worst) } : state),
     undoCompare: (level) => changeLevel(level, (state) => state.compare ? { ...state, compare: undo(state.compare) } : state),
-    finishCompare: (level) => changeLevel(level, (state) => {
+    finishCompare: (level) => changeLevel(level, (state, profile) => {
       if (!state.compare) return state;
-      const ids = state.compare.ids.filter((id) => id in state.picks);
-      return { ...state, order: rank(ids, state.compare.judgments), compare: null };
+      const ids = state.compare.ids.filter((id) => id in profile.directions);
+      return { order: rank(ids, state.compare.judgments), compare: null };
     }),
     cancelCompare: (level) => changeLevel(level, (state) => ({ ...state, compare: null })),
 
-    moveTo: (level, dimensionId, index) => changeLevel(level, (state) => {
-      if (!(dimensionId in state.picks)) return state;
-      const order = stackOrder(state).placed.filter((id) => id !== dimensionId);
+    moveTo: (level, dimensionId, index) => changeLevel(level, (state, profile) => {
+      const ids = idsFor(profile, level);
+      if (!ids.includes(dimensionId)) return state;
+      const order = stackOrder(state.order, ids).placed.filter((id) => id !== dimensionId);
       order.splice(Math.max(0, Math.min(index, order.length)), 0, dimensionId);
       return { ...state, order };
     }),
 
-    addSynergy: (name) => {
+    addSynergy: (name, firstMember) => {
       const id = uniqueId(`syn-${slug(name)}`, new Set(get().synergies.map((item) => item.id)));
-      commit((profile) => ({ synergies: [...profile.synergies, { id, name: name.trim(), dimensionIds: [] }] }));
+      commit((profile) => ({ synergies: [...profile.synergies, { id, name: name.trim(), dimensionIds: firstMember ? [firstMember] : [] }] }));
       return id;
     },
     renameSynergy: (id, name) => commit((profile) => ({
@@ -149,17 +195,33 @@ export const useProfile = create<Store>((set, get) => {
     })),
 
     replaceProfile: (profile) => commit(() => profile),
-    reset: () => commit(() => ({ ...emptyProfile(), levels: { local: emptyLevel(), state: emptyLevel(), federal: emptyLevel(), international: emptyLevel() } })),
+    reset: () => commit(() => emptyProfile()),
   };
 });
 
 /** Catalogue plus the person's own additions. */
 export function useDimensions(): Map<string, Dimension> {
   const custom = useProfile((state) => state.customDimensions);
-  return useMemo(() => new Map([...DIMENSIONS, ...custom].map((dimension) => [dimension.id, dimension])), [custom]);
+  return useMemo(() => allDimensions(custom), [custom]);
 }
 
 export function useTopics(): Topic[] {
   const custom = useProfile((state) => state.customTopics);
   return useMemo(() => [...TOPICS, ...custom], [custom]);
+}
+
+export interface LevelStack { ids: string[]; placed: string[]; unplaced: string[] }
+
+/** Each level's directions, split into the ranked stack and the ones still waiting to be placed. */
+export function useStacks(): Record<Level, LevelStack> {
+  const dimensions = useDimensions();
+  const directions = useProfile((state) => state.directions);
+  const levels = useProfile((state) => state.levels);
+  return useMemo(() => {
+    const at = (level: Level): LevelStack => {
+      const ids = idsAt(directions, level, dimensions);
+      return { ids, ...stackOrder(levels[level].order, ids) };
+    };
+    return { local: at('local'), state: at('state'), federal: at('federal'), international: at('international') };
+  }, [dimensions, directions, levels]);
 }

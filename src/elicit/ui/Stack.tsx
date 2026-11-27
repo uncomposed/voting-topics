@@ -1,20 +1,25 @@
 import { useRef, useState, type PointerEvent } from 'react';
 import { LEVELS } from '../catalog';
-import { stackOrder, type Level } from '../model';
-import { useDimensions, useProfile } from '../store';
+import { type Level } from '../model';
+import { useDimensions, useProfile, useStacks } from '../store';
 import { levelText } from '../takeaway';
 import { Direction } from './bits';
+import { SynergyTags } from './SynergyTags';
 
 export function Stack({ level }: { level: Level }) {
   const meta = LEVELS.find((item) => item.id === level)!;
   const dimensions = useDimensions();
   const profile = useProfile();
-  const state = profile.levels[level];
-  const { placed, unplaced } = stackOrder(state);
+  const picks = profile.directions;
+  const { placed, unplaced } = useStacks()[level];
   const listRef = useRef<HTMLOListElement>(null);
   const [dragging, setDragging] = useState<string | null>(null);
   const [copied, setCopied] = useState('');
-  const synergiesFor = (id: string) => profile.synergies.filter((synergy) => synergy.dimensionIds.includes(id));
+  const remove = (id: string) => {
+    const others = LEVELS.filter((other) => other.id !== level && dimensions.get(id)?.levels.includes(other.id)).map((other) => other.label.toLowerCase());
+    if (others.length && !window.confirm(`This direction also counts at ${others.join(' and ')}. Remove it everywhere?`)) return;
+    profile.unpick(id);
+  };
 
   if (placed.length + unplaced.length === 0) {
     return (
@@ -56,15 +61,13 @@ export function Stack({ level }: { level: Level }) {
             {placed.map((id, index) => {
               const dimension = dimensions.get(id);
               if (!dimension) return null;
-              const text = `${dimension.poles[state.picks[id]]} ${dimension.name}`;
+              const text = `${dimension.poles[picks[id]]} ${dimension.name}`;
               return (
                 <li className="stack-row" key={id} data-row={id} data-dragging={dragging === id || undefined}>
                   <span className="rank">{index + 1}</span>
                   <div className="stack-text">
-                    <Direction dimension={dimension} pole={state.picks[id]} />
-                    {synergiesFor(id).length > 0 && (
-                      <p className="row-tags">{synergiesFor(id).map((synergy) => <span className="tag tag-synergy" key={synergy.id}>{synergy.name}</span>)}</p>
-                    )}
+                    <Direction dimension={dimension} pole={picks[id]} />
+                    <SynergyTags dimensionId={id} label={dimension.name} />
                   </div>
                   <div className="row-controls">
                     <button type="button" className="icon" aria-label={`Move up: ${text}`} disabled={index === 0} onClick={() => profile.moveTo(level, id, index - 1)}>
@@ -77,7 +80,7 @@ export function Stack({ level }: { level: Level }) {
                       onPointerDown={onDragStart(id)} onPointerMove={onDragMove} onPointerUp={() => setDragging(null)} onPointerCancel={() => setDragging(null)}>
                       <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 5h12M2 8h12M2 11h12" /></svg>
                     </button>
-                    <button type="button" className="icon" aria-label={`Remove: ${text}`} onClick={() => profile.unpick(level, id)}>
+                    <button type="button" className="icon" aria-label={`Remove: ${text}`} onClick={() => remove(id)}>
                       <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
                     </button>
                   </div>
@@ -94,15 +97,15 @@ export function Stack({ level }: { level: Level }) {
               {unplaced.map((id) => {
                 const dimension = dimensions.get(id);
                 if (!dimension) return null;
-                const text = `${dimension.poles[state.picks[id]]} ${dimension.name}`;
+                const text = `${dimension.poles[picks[id]]} ${dimension.name}`;
                 return (
                   <li className="stack-row" key={id}>
                     <span className="rank rank-none" aria-hidden="true">–</span>
-                    <div className="stack-text"><Direction dimension={dimension} pole={state.picks[id]} /></div>
+                    <div className="stack-text"><Direction dimension={dimension} pole={picks[id]} /></div>
                     <div className="row-controls">
                       <button type="button" className="button button-small" aria-label={`Put at the top: ${text}`} onClick={() => profile.moveTo(level, id, 0)}>Top</button>
                       <button type="button" className="button button-small" aria-label={`Put at the bottom: ${text}`} onClick={() => profile.moveTo(level, id, placed.length)}>Bottom</button>
-                      <button type="button" className="icon" aria-label={`Remove: ${text}`} onClick={() => profile.unpick(level, id)}>
+                      <button type="button" className="icon" aria-label={`Remove: ${text}`} onClick={() => remove(id)}>
                         <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
                       </button>
                     </div>
@@ -129,7 +132,7 @@ export function Stack({ level }: { level: Level }) {
         <p className="keep-links">
           <a href={`#/${level}/choose`}>Add or change directions</a>
           {placed.length > 1 && <a href={`#/${level}/compare`}>Compare again</a>}
-          <a href="#/everything">Group directions that work together</a>
+          <a href="#/everything">See every level and synergy</a>
         </p>
       </aside>
     </div>

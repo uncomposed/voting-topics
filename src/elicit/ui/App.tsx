@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { LEVELS } from '../catalog';
 import { LEVEL_IDS, type Level } from '../model';
-import { useProfile } from '../store';
+import { useStacks } from '../store';
 import { Choose } from './Choose';
 import { Compare } from './Compare';
 import { Everything } from './Everything';
@@ -29,7 +29,7 @@ const STEPS: Array<{ id: Step; label: string }> = [
 
 export default function App() {
   const [route, setRoute] = useState<Route>(() => parse(window.location.hash));
-  const levels = useProfile((state) => state.levels);
+  const stacks = useStacks();
 
   useEffect(() => {
     const onChange = () => { setRoute(parse(window.location.hash)); window.scrollTo({ top: 0 }); };
@@ -46,7 +46,7 @@ export default function App() {
         <a className="brand" href="#/">Voting Topics</a>
         <nav className="levels-nav" aria-label="Levels of government">
           {LEVELS.map((level) => {
-            const count = Object.keys(levels[level.id].picks).length;
+            const count = stacks[level.id].ids.length;
             const current = route.page === 'level' && route.level === level.id;
             return (
               <a key={level.id} href={`#/${level.id}/choose`} aria-current={current ? 'page' : undefined}>

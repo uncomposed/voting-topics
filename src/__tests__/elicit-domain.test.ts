@@ -1,7 +1,7 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { DIMENSIONS, LEVELS, TOPICS } from '../elicit/catalog';
 import { answer, estimateScreens, isFinished, planRound, rank, roundsFor, startCompare, undo, type Rng } from '../elicit/maxdiff';
-import { ProfileSchema, emptyProfile, phrase, stackOrder } from '../elicit/model';
+import { ProfileSchema, emptyProfile, idsAt, phrase, stackOrder } from '../elicit/model';
 import { STORAGE_KEY, useProfile } from '../elicit/store';
 import { levelText } from '../elicit/takeaway';
 
@@ -135,42 +135,81 @@ describe('best-worst comparison', () => {
 });
 
 describe('profile store', () => {
+  const dimensions = new Map(DIMENSIONS.map((dimension) => [dimension.id, dimension]));
+  const stack = (level: 'local' | 'state' | 'federal' | 'international') => {
+    const state = useProfile.getState();
+    return stackOrder(state.levels[level].order, idsAt(state.directions, level, new Map([...dimensions, ...state.customDimensions.map((item) => [item.id, item] as const)])));
+  };
+
   beforeEach(() => { localStorage.clear(); useProfile.getState().reset(); });
 
   it('picks, flips and clears a direction with the same control', () => {
     const { pick } = useProfile.getState();
-    pick('local', 'housing-cost', 0);
-    expect(useProfile.getState().levels.local.picks).toEqual({ 'housing-cost': 0 });
-    pick('local', 'housing-cost', 1);
-    expect(useProfile.getState().levels.local.picks).toEqual({ 'housing-cost': 1 });
-    pick('local', 'housing-cost', 1);
-    expect(useProfile.getState().levels.local.picks).toEqual({});
-    expect(useProfile.getState().levels.state.picks).toEqual({});
+    pick('housing-cost', 0);
+    expect(useProfile.getState().directions).toEqual({ 'housing-cost': 0 });
+    pick('housing-cost', 1);
+    expect(useProfile.getState().directions).toEqual({ 'housing-cost': 1 });
+    pick('housing-cost', 1);
+    expect(useProfile.getState().directions).toEqual({});
+  });
+
+  it('counts one direction at every level it is tagged with, and ranks it separately at each', () => {
+    const store = useProfile.getState();
+    store.pick('housing-cost', 0); // local and state
+    store.pick('violent-crime', 0); // local and state
+    store.pick('state-taxes', 0); // state only
+    expect(stack('local').unplaced).toEqual(['housing-cost', 'violent-crime']);
+    expect(stack('state').unplaced).toEqual(['housing-cost', 'violent-crime', 'state-taxes']);
+    expect(stack('federal').unplaced).toEqual([]);
+
+    store.moveTo('local', 'housing-cost', 0);
+    store.moveTo('local', 'violent-crime', 1);
+    store.moveTo('state', 'state-taxes', 0);
+    store.moveTo('state', 'violent-crime', 1);
+    store.moveTo('state', 'housing-cost', 2);
+    expect(stack('local').placed).toEqual(['housing-cost', 'violent-crime']);
+    expect(stack('state').placed).toEqual(['state-taxes', 'violent-crime', 'housing-cost']);
+
+    store.unpick('housing-cost');
+    expect(stack('local').placed).toEqual(['violent-crime']);
+    expect(stack('state').placed).toEqual(['state-taxes', 'violent-crime']);
   });
 
   it('keeps a finished stack when a direction is added, and lists the new one as not placed', () => {
     const store = useProfile.getState();
-    for (const id of ['housing-cost', 'violent-crime', 'transit-service']) store.pick('local', id, 0);
+    for (const id of ['housing-cost', 'violent-crime', 'transit-service']) store.pick(id, 0);
     store.beginCompare('local');
     const set = useProfile.getState().levels.local.compare!.queue[0];
     store.answerCompare('local', set[0], set[2]);
     store.finishCompare('local');
     expect(useProfile.getState().levels.local.order).toEqual([set[0], set[1], set[2]]);
 
-    store.pick('local', 'green-space', 1);
-    expect(stackOrder(useProfile.getState().levels.local)).toEqual({ placed: [set[0], set[1], set[2]], unplaced: ['green-space'] });
+    store.pick('green-space', 1);
+    expect(stack('local')).toEqual({ placed: [set[0], set[1], set[2]], unplaced: ['green-space'] });
     store.moveTo('local', 'green-space', 1);
     expect(useProfile.getState().levels.local.order).toEqual([set[0], 'green-space', set[1], set[2]]);
-    store.unpick('local', set[0]);
-    expect(useProfile.getState().levels.local.order).toEqual(['green-space', set[1], set[2]]);
+  });
+
+  it('restarts a comparison only at the levels a new direction joins', () => {
+    const store = useProfile.getState();
+    for (const id of ['housing-cost', 'violent-crime', 'state-taxes', 'legal-immigration', 'inflation']) store.pick(id, 0);
+    store.beginCompare('state');
+    store.beginCompare('federal');
+    store.pick('green-space', 1); // local only
+    expect(useProfile.getState().levels.state.compare).not.toBeNull();
+    store.pick('uninsured', 0); // state and federal
+    expect(useProfile.getState().levels.state.compare).toBeNull();
+    expect(useProfile.getState().levels.federal.compare).toBeNull();
   });
 
   it('adds a person’s own dimension with a new tag and saves a valid profile', () => {
-    useProfile.getState().addDimension({ name: 'Street trees in my neighborhood', poles: ['Fewer', 'More'], topics: ['nature'], newTopic: 'My block', level: 'local', pole: 1 });
+    useProfile.getState().addDimension({ name: 'Street trees in my neighborhood', poles: ['Fewer', 'More'], topics: ['nature'], newTopic: 'My block', levels: ['local'], pole: 1 });
     const state = useProfile.getState();
     const own = state.customDimensions[0];
     expect(own.topics).toEqual(['nature', 'my-my-block']);
-    expect(state.levels.local.picks[own.id]).toBe(1);
+    expect(state.directions[own.id]).toBe(1);
+    expect(stack('local').unplaced).toEqual([own.id]);
+    expect(stack('state').unplaced).toEqual([]);
     expect(state.topics).toContain('nature');
     const saved = ProfileSchema.parse(JSON.parse(localStorage.getItem(STORAGE_KEY)!));
     expect(saved.customDimensions).toHaveLength(1);
@@ -178,17 +217,37 @@ describe('profile store', () => {
 
   it('writes a level out as text someone could paste to a friend', () => {
     const store = useProfile.getState();
-    store.pick('state', 'abortion-access', 1);
-    store.pick('state', 'state-taxes', 0);
+    store.pick('abortion-access', 1);
+    store.pick('state-taxes', 0);
     store.moveTo('state', 'state-taxes', 0);
-    const group = store.addSynergy('Keep more of my own choices');
-    store.toggleSynergyMember(group, 'state-taxes');
-    store.toggleSynergyMember(group, 'abortion-access');
-    const dimensions = new Map(DIMENSIONS.map((dimension) => [dimension.id, dimension]));
+    store.addSynergy('Keep more of my own choices', 'state-taxes');
+    store.toggleSynergyMember(useProfile.getState().synergies[0].id, 'abortion-access');
     const text = levelText({ ...emptyProfile(), ...useProfile.getState() }, 'state', dimensions);
     expect(text).toContain('1. Lower state income and sales taxes');
     expect(text).toContain('Not ranked yet:\n- Wider access to abortion');
     expect(text).toContain('Keep more of my own choices: Lower state income and sales taxes; Wider access to abortion');
     expect(text).toContain('Decided by: Governor');
+  });
+});
+
+describe('stored profiles', () => {
+  it('reads a v1 profile, where each level kept its own choices, into one choice per dimension', async () => {
+    localStorage.clear();
+    localStorage.setItem('vt.directions.v1', JSON.stringify({
+      version: 'vt.directions.v1', topics: ['housing'], customTopics: [], customDimensions: [], synergies: [],
+      levels: {
+        local: { picks: { 'housing-cost': 0, 'violent-crime': 0 }, order: ['violent-crime', 'housing-cost'], compare: null },
+        state: { picks: { 'housing-cost': 1, 'state-taxes': 0 }, order: ['state-taxes'], compare: null },
+        federal: { picks: {}, order: [], compare: null },
+        international: { picks: {}, order: [], compare: null },
+      },
+    }));
+    vi.resetModules();
+    const fresh = await import('../elicit/store');
+    const state = fresh.useProfile.getState();
+    expect(state.directions).toEqual({ 'housing-cost': 0, 'violent-crime': 0, 'state-taxes': 0 });
+    expect(state.levels.local.order).toEqual(['violent-crime', 'housing-cost']);
+    expect(state.levels.state.order).toEqual(['state-taxes']);
+    expect(state.topics).toEqual(['housing']);
   });
 });
