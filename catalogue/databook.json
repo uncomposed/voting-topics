@@ -1145,7 +1145,7 @@
     "question": "Should this count suicides? In 2024 about 62% of US gun deaths were suicides and 35% homicides, so “gun violence” as most people hear it names the smaller part. Gun owners may also read “from firearms” as blaming the tool.",
     "status": "proposed",
     "evidence": [
-      "https://www.pewresearch.org/short-reads/2026/04/28/what-the-data-says-about-gun-deaths-in-the-us/"
+      "https://www.pewresearch.org/chart/suicides-accounted-for-around-6-in-10-u-s-gun-deaths-in-2024/"
     ],
     "note": "Owner asked for deaths due to gun violence to be assessed; this dimension already covers it."
   },

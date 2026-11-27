@@ -486,7 +486,7 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 
 **Owner’s decision:** Owner asked for deaths due to gun violence to be assessed; this dimension already covers it.
 
-**Evidence:** https://www.pewresearch.org/short-reads/2026/04/28/what-the-data-says-about-gun-deaths-in-the-us/
+**Evidence:** https://www.pewresearch.org/chart/suicides-accounted-for-around-6-in-10-u-s-gun-deaths-in-2024/
 
 ### firearm-access
 
