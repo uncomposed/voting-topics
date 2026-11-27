@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { LEVELS } from '../catalog';
 import { estimateScreens, isFinished, progress } from '../maxdiff';
-import { type Level } from '../model';
+import { phrase, type Level } from '../model';
 import { useDimensions, useProfile, useStacks } from '../store';
 import { Direction } from './bits';
 
@@ -90,7 +90,7 @@ export function Compare({ level }: { level: Level }) {
           {current.map((id) => {
             const dimension = dimensions.get(id);
             if (!dimension) return null;
-            const text = `${dimension.poles[picks[id]]} ${dimension.name}`;
+            const text = phrase(dimension, picks[id]);
             return (
               <tr key={id} data-most={most === id || undefined} data-least={least === id || undefined}>
                 <td className="col-mark">

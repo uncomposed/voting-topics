@@ -19,6 +19,11 @@ export const DimensionSchema = z.object({
   name: z.string().trim().min(1).max(140),
   /** The two ends, e.g. ["Lower", "Higher"]. */
   poles: z.tuple([z.string().trim().min(1).max(24), z.string().trim().min(1).max(24)]),
+  /**
+   * What follows the pole word when a direction is written out, for names that do not read after it:
+   * "Getting a firearm" with "to get a firearm" gives "Harder to get a firearm".
+   */
+  after: z.string().trim().min(1).max(140).optional(),
   topics: z.array(IdSchema).max(8),
   levels: z.array(LevelSchema).min(1),
 });
@@ -88,12 +93,17 @@ export function emptyProfile(): Profile {
   };
 }
 
-/** "Lower" + "Rent and home prices…" reads as "Lower rent and home prices…". */
-export function phrase(dimension: Dimension, pole: Pole): string {
+/** The words after the pole: "Rent and home prices…" becomes "rent and home prices…". */
+export function afterPole(dimension: Dimension): string {
+  if (dimension.after) return dimension.after;
   const [first, ...rest] = dimension.name.split(' ');
   const keepCase = first.length > 1 && first === first.toUpperCase();
-  const lowered = keepCase ? first : first.charAt(0).toLowerCase() + first.slice(1);
-  return [dimension.poles[pole], lowered, ...rest].join(' ');
+  return [keepCase ? first : first.charAt(0).toLowerCase() + first.slice(1), ...rest].join(' ');
+}
+
+/** A direction written out: "Lower rent and home prices compared with incomes". */
+export function phrase(dimension: Dimension, pole: Pole): string {
+  return `${dimension.poles[pole]} ${afterPole(dimension)}`;
 }
 
 /** The chosen directions that apply at a level, in the order they were chosen. */

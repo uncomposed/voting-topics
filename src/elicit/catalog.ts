@@ -97,10 +97,12 @@ const I: Level = 'international';
 /**
  * A dimension names something in the world that can move, never a bill or a
  * programme. Its name must read as a phrase after either pole word:
- * "Lower" + "rent and home prices compared with incomes".
+ * "Lower" + "rent and home prices compared with incomes". Where it does not,
+ * `after` supplies the words: "Harder" + "to get a firearm".
+ * Proposed changes and the reasons for them are in catalogue/.
  */
-function d(id: string, name: string, poles: Poles, topics: string[], levels: Level[]): Dimension {
-  return { id, name, poles, topics, levels };
+function d(id: string, name: string, poles: Poles, topics: string[], levels: Level[], after?: string): Dimension {
+  return after ? { id, name, poles, after, topics, levels } : { id, name, poles, topics, levels };
 }
 
 export const DIMENSIONS: Dimension[] = [
@@ -131,7 +133,7 @@ export const DIMENSIONS: Dimension[] = [
   d('sentence-length', 'Time served for serious crimes', LESS_MORE, ['justice', 'safety'], [S, F]),
   d('reoffending', 'People who commit new crimes after release', FEWER_MORE, ['justice', 'safety'], [S]),
   d('gun-harm', 'Deaths and injuries from firearms', FEWER_MORE, ['guns', 'safety'], [S, F]),
-  d('gun-limits', 'Limits on buying and carrying firearms', FEWER_MORE, ['guns', 'rights'], [S, F]),
+  d('firearm-access', 'Getting a firearm', HARDER_EASIER, ['guns', 'rights'], [S, F], 'to get a firearm'),
 
   // Getting around
   d('car-free-trips', 'Trips that are practical without a car', FEWER_MORE, ['transport', 'climate'], [L]),
@@ -160,7 +162,7 @@ export const DIMENSIONS: Dimension[] = [
   d('rural-care', 'Distance to a hospital or clinic in rural areas', SHORTER_LONGER, ['rural', 'health'], [S, F]),
   d('overdoses', 'Overdose deaths', FEWER_MORE, ['mental', 'health', 'safety'], [L, S, F]),
   d('mental-care', 'Mental health and addiction treatment within reach', LESS_MORE, ['mental', 'health', 'homelessness'], [L, S]),
-  d('abortion-access', 'Access to abortion', HARDER_EASIER, ['repro', 'health', 'rights'], [S, F]),
+  d('abortion-access', 'Getting an abortion', HARDER_EASIER, ['repro', 'health', 'rights'], [S, F], 'to get an abortion'),
   d('unintended-pregnancies', 'Unintended pregnancies', FEWER_MORE, ['repro', 'health', 'families'], [S, F]),
   d('maternal-deaths', 'Deaths in pregnancy and childbirth', FEWER_MORE, ['repro', 'health'], [S, F]),
 
@@ -205,6 +207,7 @@ export const DIMENSIONS: Dimension[] = [
 
   // Immigration
   d('legal-immigration', 'Legal immigration', LESS_MORE, ['immigration', 'jobs'], [F]),
+  d('immigrating-legally', 'Immigrating legally', HARDER_EASIER, ['immigration', 'rights'], [F], 'to immigrate legally'),
   d('border-crossings', 'Unauthorized border crossings', FEWER_MORE, ['immigration', 'security'], [F]),
   d('legal-status', 'Paths to legal status for long-settled residents', NARROWER_WIDER, ['immigration', 'rights'], [F]),
   d('deportations', 'Deportations of people living here without authorization', FEWER_MORE, ['immigration', 'justice'], [F]),

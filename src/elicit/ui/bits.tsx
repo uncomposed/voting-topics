@@ -1,4 +1,4 @@
-import type { Dimension, Pole } from '../model';
+import { afterPole, type Dimension, type Pole } from '../model';
 
 /** The two ends of a dimension, drawn as a line with a ballot oval at each end. */
 export function Axis({ dimension, pole, onPick }: { dimension: Dimension; pole: Pole | undefined; onPick: (pole: Pole) => void }) {
@@ -33,13 +33,10 @@ export function Heading({ pole }: { pole: Pole }) {
 
 /** A direction written out: the chosen end in ink, then what it applies to. */
 export function Direction({ dimension, pole }: { dimension: Dimension; pole: Pole }) {
-  const [first, ...rest] = dimension.name.split(' ');
-  const keepCase = first.length > 1 && first === first.toUpperCase();
-  const lowered = keepCase ? first : first.charAt(0).toLowerCase() + first.slice(1);
   return (
     <span className="direction">
       <Heading pole={pole} />
-      <span><strong>{dimension.poles[pole]}</strong> {[lowered, ...rest].join(' ')}</span>
+      <span><strong>{dimension.poles[pole]}</strong> {afterPole(dimension)}</span>
     </span>
   );
 }

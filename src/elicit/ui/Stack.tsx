@@ -1,6 +1,6 @@
 import { useRef, useState, type PointerEvent } from 'react';
 import { LEVELS } from '../catalog';
-import { type Level } from '../model';
+import { phrase, type Level } from '../model';
 import { useDimensions, useProfile, useStacks } from '../store';
 import { levelText } from '../takeaway';
 import { Direction } from './bits';
@@ -61,7 +61,7 @@ export function Stack({ level }: { level: Level }) {
             {placed.map((id, index) => {
               const dimension = dimensions.get(id);
               if (!dimension) return null;
-              const text = `${dimension.poles[picks[id]]} ${dimension.name}`;
+              const text = phrase(dimension, picks[id]);
               return (
                 <li className="stack-row" key={id} data-row={id} data-dragging={dragging === id || undefined}>
                   <span className="rank">{index + 1}</span>
@@ -97,7 +97,7 @@ export function Stack({ level }: { level: Level }) {
               {unplaced.map((id) => {
                 const dimension = dimensions.get(id);
                 if (!dimension) return null;
-                const text = `${dimension.poles[picks[id]]} ${dimension.name}`;
+                const text = phrase(dimension, picks[id]);
                 return (
                   <li className="stack-row" key={id}>
                     <span className="rank rank-none" aria-hidden="true">–</span>

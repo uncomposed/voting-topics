@@ -224,8 +224,8 @@ describe('profile store', () => {
     store.toggleSynergyMember(useProfile.getState().synergies[0].id, 'abortion-access');
     const text = levelText({ ...emptyProfile(), ...useProfile.getState() }, 'state', dimensions);
     expect(text).toContain('1. Lower state income and sales taxes');
-    expect(text).toContain('Not ranked yet:\n- Easier access to abortion');
-    expect(text).toContain('Keep more of my own choices: Lower state income and sales taxes; Easier access to abortion');
+    expect(text).toContain('Not ranked yet:\n- Easier to get an abortion');
+    expect(text).toContain('Keep more of my own choices: Lower state income and sales taxes; Easier to get an abortion');
     expect(text).toContain('Decided by: Governor');
   });
 });
