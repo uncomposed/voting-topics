@@ -37,7 +37,7 @@ export function levelText(profile: Profile, level: Level, dimensions: Map<string
     for (const synergy of synergies) lines.push(`- ${synergy.name ? `${synergy.name}: ` : ''}${synergy.ids.map((id) => line(id)).filter(Boolean).join('; ')}`);
   }
   lines.push('', perRow
-    ? 'The offices in brackets usually have a say over that direction.'
+    ? 'The offices in brackets usually have a say over that direction. This is a rule of thumb by subject, not looked up for where you live.'
     : `Decided by: ${meta.deciders.join(', ')}`);
   return lines.join('\n');
 }

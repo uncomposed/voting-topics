@@ -260,7 +260,7 @@ export const DIMENSIONS: Dimension[] = [
   d('low-pay', 'Pay for the lowest-paid workers', LOWER_HIGHER, ['jobs', 'cost', 'fairness'], [L, S, F], { common: 1, also: ['minimum wage', 'wages', 'raise'] }),
   d('worker-power', 'Labor unions', WEAKER_STRONGER, ['jobs', 'fairness'], [S, F], { also: ['unions', 'right to work'] }),
   d('licensing', 'Kinds of work and business that take a license', FEWER_MORE, ['business', 'jobs'], [S], { also: ['occupational licensing', 'red tape', 'permits', 'licence', 'licenses', 'license'] }),
-  d('state-taxes', 'State income and sales taxes', LOWER_HIGHER, ['taxes', 'cost'], [S], { common: 0, also: ['income tax', 'sales tax'] }),
+  d('state-taxes', 'State income and sales taxes', LOWER_HIGHER, ['taxes', 'cost'], [S], { common: 0, also: ['income tax', 'sales tax', 'gas tax', 'fuel tax', 'diesel tax'] }),
   d('state-spending', 'State government spending', LESS_MORE, ['spending', 'taxes'], [S]),
   d('help-out-of-work', 'Getting help while out of work', HARDER_EASIER, ['fairness', 'spending', 'jobs'], [S, F], { after: 'to get help while out of work', also: ['welfare', 'unemployment benefits', 'food stamps'] }),
   d('help-unable-to-work', 'Getting help when unable to work', HARDER_EASIER, ['fairness', 'spending', 'health'], [S, F], { after: 'to get help when unable to work', common: 1, also: ['disability benefits'] }),
