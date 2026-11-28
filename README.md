@@ -7,20 +7,20 @@ Voting Topics helps a person work out what they want before they look at a ballo
 ## How it works
 
 - **Levels.** Local, state, federal and international each get their own ranked list; finishing any one is enough. A dimension can be tagged with several levels. Its direction is chosen once and counts at each of them, and each level ranks it separately. The app says so wherever a choice made at one level shows up at another.
-- **Topics are tags.** "Housing" or "Cost of living" are labels for finding things, nothing more. A dimension can carry several. Tapping a topic opens its list under it. The search box looks across every level and says where a match is decided.
+- **Topics are tags.** "Housing" or "Cost of living" are labels for finding things, nothing more. A dimension can carry several. Tapping a topic opens its list under it, with what the other levels decide about it folded below. The search box looks across every level, knows many everyday words ("potholes", "2nd amendment", "sheriff"), forgives one typing slip, and says where a match is decided.
 - **Dimensions and directions.** A dimension names something in the world that can move, such as *rent and home prices compared with incomes*. Where it can, it names a condition people live with and not a bill or a programme. A direction is the end the person wants it to move toward.
 - **One mark or two ends.** Where nearly everyone wants the same end ("Fewer deaths and injuries from firearms"), the row is a single mark with "I want the opposite" beside it. Where people really differ ("Getting a firearm: harder / easier"), the row shows both ends and one tap chooses.
 - **Adding your own.** A person can add something the list lacks as one sentence, with a starting word (More, Fewer, Easier…) or wholly in their own words.
 - **Comparing.** Directions are shown up to four at a time; the person marks the one that matters most and the one that matters least (best-worst scaling). After two rounds the app asks about one pair at a time, and only pairs it cannot already order from earlier answers. Up to nine directions come out in exactly the order the answers imply; with more, the top of the list is settled and the rest is approximate, and the stack says so.
-- **The stack.** The result is a ranked list that can be rearranged by hand, copied as text or printed. Directions added later wait to be placed instead of disturbing the order. Removing has an undo.
-- **Who decides.** At local and state level each row names the offices that usually have a say over it. This is a rule of thumb by topic. The app does not ask where the person lives and looks nothing up.
-- **Synergies.** Directions that reinforce each other can be tagged into named synergies, across levels, while choosing them or from the stack.
+- **Your list.** The code calls it the stack; the screens say "your list" because first-time readers did not know the word. The result is a ranked list that can be rearranged by hand, copied as text or printed. Directions added later wait to be placed instead of disturbing the order. Removing has an undo.
+- **Who decides.** At local and state level each row names the offices that usually have a say over it. This is a rule of thumb by topic. The app does not ask where the person lives and looks nothing up, and it names no office for something a person added themselves.
+- **Synergies.** Directions that reinforce each other can be grouped, across levels, while choosing them or from the list: a person ticks which of their other choices a direction goes with, and can name the group.
 
 Everything is stored in the browser. Nothing is sent anywhere.
 
 | Path | Responsibility |
 | --- | --- |
-| `src/elicit/catalog.ts` | Levels, topic tags, the dimension catalogue (United States, 159 dimensions) and the offices rule of thumb |
+| `src/elicit/catalog.ts` | Levels, topic tags, the dimension catalogue (United States, 160 dimensions) and the offices rule of thumb |
 | `src/elicit/model.ts` | Profile format `vt.directions.v2` (v1 browser data is migrated on load) |
 | `catalogue/` | How a dimension is assessed (`METHOD.md`), one assessment per dimension (`databook.json`, readable as `DATABOOK.md`), the set-level review with every change and what it was (`SET-REVIEW.md`), and earlier runs (`runs/`). `npm run databook` re-renders the page; `npm run check:databook` checks the records against the catalogue |
 | `src/elicit/maxdiff.ts` | Round planning and ranking for the comparison step |

@@ -1,5 +1,6 @@
 import { LEVELS, officesFor } from './catalog';
 import { idsAt, phrase, stackOrder, type Dimension, type Level, type Profile } from './model';
+import { autoGroupName } from './store';
 
 /** Plain-text version of one level's stack, for pasting into a message or notes. */
 export function levelText(profile: Profile, level: Level, dimensions: Map<string, Dimension>): string {
@@ -13,7 +14,8 @@ export function levelText(profile: Profile, level: Level, dimensions: Map<string
   const withOffices = (id: string) => {
     const dimension = dimensions.get(id);
     const text = line(id);
-    return text && dimension && perRow ? `${text} (${officesFor(dimension, level).join(', ')})` : text;
+    const offices = dimension && perRow ? officesFor(dimension, level) : [];
+    return text && offices.length ? `${text} (${offices.join(', ')})` : text;
   };
   const lines = [`What I want to see move in ${meta.place.replace(/^your /u, 'my ')}`, ''];
   placed.forEach((id, index) => { const text = withOffices(id); if (text) lines.push(`${index + 1}. ${text}`); });
@@ -23,11 +25,16 @@ export function levelText(profile: Profile, level: Level, dimensions: Map<string
   }
   const members = new Set([...placed, ...unplaced]);
   const synergies = profile.synergies
-    .map((synergy) => ({ name: synergy.name, ids: synergy.dimensionIds.filter((id) => members.has(id)) }))
+    .map((synergy) => {
+      const all = synergy.dimensionIds.filter((id) => id in profile.directions && dimensions.has(id));
+      // A group the person never named carries a name made from its members; printing that would say everything twice.
+      const named = synergy.name !== autoGroupName(all.map((id) => line(id) ?? ''));
+      return { name: named ? synergy.name : '', ids: synergy.dimensionIds.filter((id) => members.has(id)) };
+    })
     .filter((synergy) => synergy.ids.length > 1);
   if (synergies.length) {
     lines.push('', 'These go together:');
-    for (const synergy of synergies) lines.push(`- ${synergy.name}: ${synergy.ids.map((id) => line(id)).filter(Boolean).join('; ')}`);
+    for (const synergy of synergies) lines.push(`- ${synergy.name ? `${synergy.name}: ` : ''}${synergy.ids.map((id) => line(id)).filter(Boolean).join('; ')}`);
   }
   lines.push('', perRow
     ? 'The offices in brackets usually have a say over that direction.'

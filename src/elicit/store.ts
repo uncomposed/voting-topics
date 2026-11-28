@@ -226,6 +226,16 @@ export function useStacks(): Record<Level, LevelStack> {
   }, [dimensions, directions, levels]);
 }
 
+const GROUP_NAME_MAX = 60;
+const clip = (text: string, length: number) => text.length <= length ? text : `${text.slice(0, length - 1).trimEnd()}…`;
+
+/** The name a group of directions carries until the person names it: built from its members, and short enough to store. */
+export function autoGroupName(phrases: string[]): string {
+  if (phrases.length < 2) return clip(phrases[0] ?? 'Group', GROUP_NAME_MAX);
+  if (phrases.length === 2) return `${clip(phrases[0], 28)} + ${clip(phrases[1], 28)}`;
+  return `${clip(phrases[0], 46)} + ${phrases.length - 1} more`;
+}
+
 /** Download the whole profile as a file the person keeps; Everything can open it again. */
 export function saveFile(profile: Profile): void {
   const { version, topics, customTopics, customDimensions, directions, levels, synergies } = profile;

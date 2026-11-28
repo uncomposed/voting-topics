@@ -1189,6 +1189,55 @@
   "note": "Owner agreed to “Getting a firearm: harder / easier”."
  },
  {
+  "id": "firearm-kinds",
+  "current": {
+   "name": "Kinds of firearms that are legal to own",
+   "poles": [
+    "Fewer",
+    "More"
+   ],
+   "topics": [
+    "guns",
+    "rights"
+   ],
+   "levels": [
+    "state",
+    "federal"
+   ]
+  },
+  "kind": "action",
+  "agreement": "contested",
+  "ends": [
+   "People who want some kinds of firearm, such as semi-automatic rifles or large magazines, off the market or out of private hands.",
+   "Gun owners who want to keep what they own and be free to buy what is legal now, and who see bans on kinds of firearm as the first step to losing them."
+  ],
+  "checks": {
+   "condition": false,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [
+   "condition: What is legal to own is set by law, so this names what government does. It is kept because bans on kinds of firearm are argued over by name."
+  ],
+  "verdict": "keep",
+  "pattern": "kept-action",
+  "proposal": [],
+  "lands": [
+   "Unchanged.",
+   "Unchanged."
+  ],
+  "reason": "firearm-access is about getting a firearm and public-carry about carrying one. Neither lets a gun owner say 'let me keep what I have', which is how many of them state their concern. This names the thing that dispute is about without either side's slogan.",
+  "loses": "",
+  "confidence": "low",
+  "question": "Is this the fair way to let a gun owner say 'keep my guns'? 'More kinds of firearms that are legal to own' is not how they would put it; they mean 'no fewer'. The alternative is a wording about protection for ownership, which is harder to count and closer to one side's words.",
+  "status": "provisional",
+  "note": "Added on 28 Nov 2026 by the assistant after three AI reviewers playing first-time users, one of them a gun owner, said the gun items covered only access and harm. Not read by a second assessor. The owner has not decided."
+ },
+ {
   "id": "death-penalty",
   "current": {
    "name": "Use of the death penalty",

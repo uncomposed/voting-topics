@@ -186,29 +186,49 @@ test('one direction counts at each of its levels, and each level ranks it on its
   await expect(page.locator('ol.stack > li').nth(0)).toContainText('Lower rent and home prices');
 });
 
-test('a direction can be tagged into a synergy while choosing, and the tag follows it', async ({ page }) => {
-  await chooseLocal(page, LOCAL.slice(0, 2));
-  await page.getByLabel('Synergies for Homes built each year').click();
-  const homes = page.locator('li.axis', { hasText: 'Homes built each year' });
-  await homes.getByLabel('Name what this works toward').fill('Room for everyone');
-  await homes.getByRole('button', { name: 'Add', exact: true }).click();
-  await expect(homes.locator('summary .tag-synergy')).toHaveText('Room for everyone');
+test('a person says which of their choices go together by ticking them, and the group follows the choice', async ({ page }) => {
+  await chooseLocal(page, LOCAL.slice(0, 3));
+  const row = (name: string) => page.locator('li.axis', { has: page.locator('h3', { hasText: name }) });
+  const homes = row('Homes built each year');
+  const rent = row('Rent and home prices compared with incomes');
 
-  await page.getByLabel('Synergies for Rent and home prices compared with incomes').click();
-  const rent = page.locator('li.axis', { hasText: 'Rent and home prices compared with incomes' });
-  await rent.getByRole('button', { name: 'Room for everyone' }).click();
-  await expect(rent.locator('summary .tag-synergy')).toHaveText('Room for everyone');
+  // Opening it shows the person's other choices, not an empty name box.
+  await page.getByRole('button', { name: 'Say what this goes with, for Homes built each year' }).click();
+  const others = homes.getByRole('group', { name: 'Which of your other choices does this go with?' });
+  await expect(others.getByRole('checkbox')).toHaveCount(2);
+  await expect(homes.getByLabel('Name this group (optional)')).toHaveCount(0);
+  await others.getByRole('checkbox', { name: 'Lower rent and home prices compared with incomes' }).check();
+
+  // Both rows now say what they go with, before any name is given.
+  await expect(homes.locator('.syn-with')).toHaveText('Goes with: Lower rent and home prices compared with incomes');
+  await expect(rent.locator('.syn-with')).toHaveText('Goes with: More homes built each year');
+
+  // Naming is optional and comes afterwards.
+  await homes.getByLabel('Name this group (optional)').fill('Room for everyone');
+  await homes.getByRole('button', { name: 'Done' }).click();
+  await expect(rent.locator('.tag-synergy')).toHaveText('Room for everyone');
+
+  // Unticking the only other member removes the group; ticking again brings it back.
+  await rent.locator('.syn-toggle').click();
+  await rent.getByRole('checkbox', { name: 'More homes built each year' }).uncheck();
+  await expect(homes.locator('.syn-with')).toHaveCount(0);
+  await rent.getByRole('checkbox', { name: 'More homes built each year' }).check();
+  await rent.getByLabel('Name this group (optional)').fill('Room for everyone');
+  await rent.getByRole('button', { name: 'Done' }).click();
 
   await page.goto('/#/local/stack');
   await page.getByRole('button', { name: 'Put at the top: More Homes built each year' }).click();
-  await expect(page.locator('ol.stack > li').first().locator('summary .tag-synergy')).toHaveText('Room for everyone');
+  const top = page.locator('ol.stack > li').first();
+  await expect(top.locator('.syn-with')).toHaveText('Goes with: Lower rent and home prices compared with incomes');
+  await expect(top.locator('.tag-synergy')).toHaveText('Room for everyone');
 
   await page.goto('/#/everything');
   const members = page.getByRole('group', { name: 'Directions in Room for everyone' });
   await expect(members.getByRole('button', { name: /homes built each year/u })).toHaveAttribute('aria-pressed', 'true');
   await expect(members.getByRole('button', { name: /rent and home prices/u })).toHaveAttribute('aria-pressed', 'true');
-  await page.getByLabel('New synergy').fill('Safer streets');
-  await page.getByRole('button', { name: 'Add synergy' }).click();
+  await expect(members.getByRole('button', { name: /violent crime/u })).toHaveAttribute('aria-pressed', 'false');
+  await page.getByLabel('New group').fill('Safer streets');
+  await page.getByRole('button', { name: 'Add group' }).click();
   await expect(page.getByRole('group', { name: 'Directions in Safer streets' })).toBeVisible();
 });
 
@@ -249,10 +269,10 @@ test('every screen passes accessibility checks and fits the viewport', async ({ 
   await check('compare');
   await page.goto('/#/local/stack');
   await page.getByRole('button', { name: /^Put at the top/u }).first().click();
-  await page.getByLabel(/^Synergies for/u).first().click();
+  await page.getByRole('button', { name: /^Say what this goes with, for/u }).first().click();
   await check('stack');
   await page.goto('/#/everything');
-  await page.getByLabel('New synergy').fill('Together');
-  await page.getByRole('button', { name: 'Add synergy' }).click();
+  await page.getByLabel('New group').fill('Together');
+  await page.getByRole('button', { name: 'Add group' }).click();
   await check('everything');
 });

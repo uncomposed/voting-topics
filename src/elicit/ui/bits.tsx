@@ -35,23 +35,8 @@ export function OneEnd({ dimension, picked, onPick }: { dimension: Dimension; pi
   );
 }
 
-/** Small mark that says which end was chosen, used wherever a direction is listed. */
-export function Heading({ pole }: { pole: Pole }) {
-  return (
-    <svg className="heading-mark" viewBox="0 0 28 12" width="28" height="12" aria-hidden="true" data-pole={pole}>
-      <line x1="5" y1="6" x2="23" y2="6" />
-      {pole === 0 ? <path d="M9 2 L4 6 L9 10" /> : <path d="M19 2 L24 6 L19 10" />}
-    </svg>
-  );
-}
-
-/** A direction written out: the chosen end in ink, then what it applies to. */
-export function Direction({ dimension, pole, arrow = true }: { dimension: Dimension; pole: Pole; arrow?: boolean }) {
+/** A direction written out: the chosen end in bold, then what it applies to. */
+export function Direction({ dimension, pole }: { dimension: Dimension; pole: Pole }) {
   const [lead, rest] = parts(dimension, pole);
-  return (
-    <span className="direction">
-      {arrow && !dimension.asWritten && <Heading pole={pole} />}
-      <span>{lead && <><strong>{lead}</strong>{' '}</>}{rest}</span>
-    </span>
-  );
+  return <span className="direction"><span>{lead && <><strong>{lead}</strong>{' '}</>}{rest}</span></span>;
 }

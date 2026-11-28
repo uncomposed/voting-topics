@@ -16,7 +16,7 @@ export const LEVELS: Array<{ id: Level; label: string; place: string; deciders: 
     id: 'state',
     label: 'State',
     place: 'your state',
-    deciders: ['Governor', 'State legislators', 'Attorney general', 'Secretary of state', 'State judges', 'Statewide ballot measures'],
+    deciders: ['Governor', 'State legislators', 'Attorney general', 'Secretary of state', 'State judges', 'Utility commission (elected in some states)', 'Statewide ballot measures'],
     blurb: 'Taxes, health coverage, criminal law, election rules.',
   },
   {
@@ -63,17 +63,37 @@ const OFFICES: Partial<Record<Level, { usual: string[]; byTopic: Record<string, 
       rights: ['State legislators', 'State judges', 'Attorney general'],
       repro: ['State legislators', 'State judges', 'Statewide ballot measures'],
       taxes: ['Governor', 'State legislators', 'Statewide ballot measures'],
+      energy: ['Governor', 'State legislators', 'Utility commission (elected in some states)'],
     },
   },
 };
 
+/**
+ * The offices that usually have a say over a dimension at a level. Something a person added themselves gets none:
+ * the app has no way to know who decides it.
+ */
 export function officesFor(dimension: Dimension, level: Level): string[] {
+  if (isOwn(dimension)) return [];
   const meta = LEVELS.find((item) => item.id === level)!;
   const rules = OFFICES[level];
   if (!rules) return meta.deciders;
   const named = dimension.topics.flatMap((topic) => rules.byTopic[topic] ?? []);
   const offices = new Set(named.length ? named : rules.usual);
   return meta.deciders.filter((office) => offices.has(office));
+}
+
+/** Whether a person added this dimension themselves (the store gives those ids starting "my-"). */
+export function isOwn(dimension: Dimension): boolean {
+  return dimension.id.startsWith('my-');
+}
+
+/** Offices that decide only some things at their level, so searching for one by name is useful ("sheriff"). */
+export function namedOffices(dimension: Dimension): string[] {
+  return LEVELS.flatMap((level) => {
+    const rules = OFFICES[level.id];
+    if (!rules || !dimension.levels.includes(level.id)) return [];
+    return officesFor(dimension, level.id).filter((office) => !rules.usual.includes(office));
+  });
 }
 
 /** Topics are tags. A dimension can carry several; none of them owns it. */
@@ -154,7 +174,7 @@ export const DIMENSIONS: Dimension[] = [
   d('homes-built', 'Homes built each year', FEWER_MORE, ['housing', 'jobs'], [L, S], { also: ['zoning', 'density'] }),
   d('infill', 'New building in existing neighborhoods', LESS_MORE, ['housing', 'transport'], [L, S], { also: ['zoning', 'density'] }),
   d('unsheltered', 'People living without shelter', FEWER_MORE, ['homelessness', 'housing'], [L, S], { common: 0, also: ['homelessness'] }),
-  d('evictions', 'Renters forced to move', FEWER_MORE, ['housing', 'families'], [L, S], { common: 0 }),
+  d('evictions', 'Renters forced to move', FEWER_MORE, ['housing', 'families'], [L, S], { common: 0, also: ['eviction', 'evicted', 'landlord'] }),
   d('public-camps', 'Tents and camps in parks and on sidewalks', FEWER_MORE, ['homelessness', 'safety'], [L, S], { common: 0, also: ['homeless camps', 'encampments'] }),
   d('camping-penalties', 'People fined or jailed for camping in public', FEWER_MORE, ['homelessness', 'justice'], [L, S], { common: 0, also: ['camping ban'] }),
 
@@ -163,9 +183,9 @@ export const DIMENSIONS: Dimension[] = [
   d('property-tax', 'Property tax bills', LOWER_HIGHER, ['taxes', 'cost', 'housing'], [L, S], { common: 0 }),
   d('local-spending', 'Local government spending', LESS_MORE, ['spending', 'taxes'], [L]),
   d('utility-bills', 'Water and trash bills', LOWER_HIGHER, ['cost', 'energy'], [L, S], { common: 0 }),
-  d('local-business', 'Local businesses opening and surviving', FEWER_MORE, ['business', 'jobs'], [L], { common: 1 }),
+  d('local-business', 'Local businesses opening and surviving', FEWER_MORE, ['business', 'jobs'], [L], { common: 1, also: ['small business', 'shops', 'main street'] }),
   d('permit-time', 'Time and cost to get a permit', LESS_MORE, ['business', 'housing'], [L, S], { common: 0 }),
-  d('library-rec', 'Library, park and recreation hours', FEWER_MORE, ['families', 'spending'], [L], { common: 1 }),
+  d('library-rec', 'Library, park and recreation hours', FEWER_MORE, ['families', 'spending'], [L], { common: 1, also: ['libraries', 'pools', 'rec center'] }),
 
   // Safety and justice
   d('violent-crime', 'Violent crime', LESS_MORE, ['safety'], [L, S], { common: 0 }),
@@ -177,18 +197,19 @@ export const DIMENSIONS: Dimension[] = [
   d('prison-population', 'People in prison', FEWER_MORE, ['justice', 'spending'], [L, S, F]),
   d('sentence-length', 'Time served for serious crimes', LESS_MORE, ['justice', 'safety'], [L, S, F]),
   d('reoffending', 'People who commit new crimes after release', FEWER_MORE, ['justice', 'safety'], [S], { common: 0 }),
-  d('gun-harm', 'Deaths and injuries from firearms', FEWER_MORE, ['guns', 'safety'], [L, S, F], { common: 0, also: ['gun violence', 'shootings', 'suicide'] }),
-  d('firearm-access', 'Getting a firearm', HARDER_EASIER, ['guns', 'rights'], [S, F], { after: 'to get a firearm', also: ['guns', 'gun control', 'second amendment', 'background checks'] }),
+  d('gun-harm', 'Deaths and injuries from firearms', FEWER_MORE, ['guns', 'safety'], [L, S, F], { common: 0, also: ['gun violence', 'shootings', 'suicide', 'guns', 'mass shootings'] }),
+  d('firearm-access', 'Getting a firearm', HARDER_EASIER, ['guns', 'rights'], [S, F], { after: 'to get a firearm', also: ['guns', 'gun control', 'second amendment', 'background checks', '2nd amendment', 'gun rights', 'gun laws'] }),
+  d('firearm-kinds', 'Kinds of firearms that are legal to own', FEWER_MORE, ['guns', 'rights'], [S, F], { also: ['2nd amendment', 'second amendment', 'gun rights', 'gun ban', 'assault weapons', 'keep my guns', 'confiscation'] }),
 
   d('death-penalty', 'Use of the death penalty', LESS_MORE, ['justice', 'rights', 'safety'], [S, F], { also: ['capital punishment', 'executions'] }),
   d('marijuana-access', 'Getting marijuana legally', HARDER_EASIER, ['mental', 'justice', 'rights'], [L, S, F], { after: 'to get marijuana legally', also: ['cannabis', 'weed', 'legalization'] }),
-  d('public-carry', 'Carrying a firearm in public', HARDER_EASIER, ['guns', 'rights', 'safety'], [S], { after: 'to carry a firearm in public', also: ['concealed carry', 'open carry', 'guns'] }),
+  d('public-carry', 'Carrying a firearm in public', HARDER_EASIER, ['guns', 'rights', 'safety'], [S], { after: 'to carry a firearm in public', also: ['concealed carry', 'open carry', 'guns', '2nd amendment', 'second amendment', 'gun rights'] }),
   d('scam-losses', 'People who lose money to scams', FEWER_MORE, ['tech', 'safety', 'aging'], [S, F], { common: 0, also: ['fraud', 'robocalls'] }),
   // Getting around
   d('car-free-trips', 'Trips that are practical without a car', FEWER_MORE, ['transport', 'climate'], [L], { common: 1 }),
-  d('traffic-time', 'Time spent in traffic', LESS_MORE, ['transport', 'cost'], [L, S], { common: 0 }),
+  d('traffic-time', 'Time spent in traffic', LESS_MORE, ['transport', 'cost'], [L, S], { common: 0, also: ['congestion', 'commute'] }),
   d('transit-service', 'Bus and train service', LESS_MORE, ['transport', 'climate'], [L, S], { common: 1 }),
-  d('road-condition', 'Roads and bridges in poor repair', FEWER_MORE, ['transport', 'spending'], [L, S, F], { common: 0 }),
+  d('road-condition', 'Roads and bridges in poor repair', FEWER_MORE, ['transport', 'spending'], [L, S, F], { common: 0, also: ['potholes', 'pothole', 'paving', 'streets'] }),
   d('traffic-deaths', 'Deaths and serious injuries on the roads', FEWER_MORE, ['transport', 'safety'], [L, S], { common: 0 }),
 
   // Schools and families
@@ -198,7 +219,7 @@ export const DIMENSIONS: Dimension[] = [
   d('teacher-pay', 'Pay for teachers', LOWER_HIGHER, ['schools', 'jobs'], [L, S], { common: 1 }),
   d('school-choice', 'Choice of schools open to a family', NARROWER_WIDER, ['schools', 'families'], [L, S], { common: 1, also: ['vouchers', 'charter schools'] }),
   d('school-gaps', 'Gaps in school quality between neighborhoods', NARROWER_WIDER, ['schools', 'fairness'], [L, S], { common: 0 }),
-  d('child-care', 'Child care that families can afford', LESS_MORE, ['families', 'cost', 'jobs'], [L, S, F], { common: 1 }),
+  d('child-care', 'Child care that families can afford', LESS_MORE, ['families', 'cost', 'jobs'], [L, S, F], { common: 1, also: ['daycare', 'childcare', 'preschool'] }),
   d('family-support', 'Financial help for families raising children', LESS_MORE, ['families', 'cost', 'spending'], [S, F], { also: ['child tax credit'] }),
   d('college-cost', 'Cost of college and job training', LOWER_HIGHER, ['college', 'cost'], [S, F], { common: 0, also: ['tuition'] }),
   d('student-debt', 'Student debt people carry', LESS_MORE, ['college', 'cost', 'fairness'], [F], { common: 0, also: ['loan forgiveness', 'student loans'] }),
@@ -213,8 +234,8 @@ export const DIMENSIONS: Dimension[] = [
   d('drug-prices', 'Prices for prescription drugs', LOWER_HIGHER, ['health', 'cost', 'aging'], [S, F], { common: 0 }),
   d('public-coverage', 'Government role in providing health coverage', SMALLER_LARGER, ['health', 'spending', 'power'], [S, F], { also: ['Medicare for All', 'Medicaid', 'Obamacare', 'single payer'] }),
   d('rural-care', 'Distance to a hospital or clinic in rural areas', SHORTER_LONGER, ['rural', 'health'], [L, S, F], { common: 0, also: ['hospitals', 'emergency room'] }),
-  d('overdoses', 'Overdose deaths', FEWER_MORE, ['mental', 'health', 'safety'], [L, S, F], { common: 0 }),
-  d('mental-care', 'Mental health and addiction treatment within reach', LESS_MORE, ['mental', 'health', 'homelessness'], [L, S, F], { common: 1 }),
+  d('overdoses', 'Overdose deaths', FEWER_MORE, ['mental', 'health', 'safety'], [L, S, F], { common: 0, also: ['fentanyl', 'opioids', 'opioid', 'drugs', 'addiction'] }),
+  d('mental-care', 'Mental health and addiction treatment within reach', LESS_MORE, ['mental', 'health', 'homelessness'], [L, S, F], { common: 1, also: ['rehab', 'therapy', 'counseling'] }),
   d('abortion-access', 'Getting an abortion', HARDER_EASIER, ['repro', 'health', 'rights'], [S, F], { after: 'to get an abortion', also: ['abortion', 'pro-life', 'pro-choice', 'reproductive rights'] }),
   d('unintended-pregnancies', 'Unintended pregnancies', FEWER_MORE, ['repro', 'health', 'families'], [S, F], { common: 0, also: ['contraception', 'birth control', 'abortion'] }),
   d('maternal-deaths', 'Deaths in pregnancy and childbirth', FEWER_MORE, ['repro', 'health'], [S, F], { common: 0 }),
@@ -225,20 +246,20 @@ export const DIMENSIONS: Dimension[] = [
   // Environment, energy, disasters
   d('air-pollution', 'Air pollution where people live', LESS_MORE, ['nature', 'health'], [L, S, F], { common: 0 }),
   d('water-contaminants', 'Contaminants in drinking water', FEWER_MORE, ['nature', 'health'], [L, S, F], { common: 0 }),
-  d('green-space', 'Parks and green space', LESS_MORE, ['nature', 'families'], [L], { common: 1 }),
+  d('green-space', 'Parks and green space', LESS_MORE, ['nature', 'families'], [L], { common: 1, also: ['playgrounds', 'trails'] }),
   d('protected-land', 'Land and water protected from development', LESS_MORE, ['nature', 'rural', 'business'], [S, F]),
   d('water-supply', 'Risk of water shortages for farms and towns', LOWER_HIGHER, ['rural', 'nature', 'disasters'], [L, S, F], { common: 0 }),
-  d('disaster-readiness', 'Readiness for floods, fires, heat and storms', LOWER_HIGHER, ['disasters', 'climate'], [L, S, F], { common: 1 }),
+  d('disaster-readiness', 'Readiness for floods, fires, heat and storms', LOWER_HIGHER, ['disasters', 'climate'], [L, S, F], { common: 1, also: ['wildfire', 'wildfires', 'hurricane', 'tornado', 'earthquake', 'emergency'] }),
   d('emissions', 'Greenhouse gas emissions', LOWER_HIGHER, ['climate', 'energy'], [S, F, I], { common: 0, also: ['climate change', 'global warming', 'Paris Agreement'] }),
   d('wind-solar', 'Electricity from wind and solar', LESS_MORE, ['energy', 'climate'], [S, F], { also: ['clean energy', 'renewables'] }),
   d('oil-gas', 'Oil and gas produced in the United States', LESS_MORE, ['energy', 'jobs', 'climate'], [S, F], { also: ['drilling', 'fracking', 'pipelines'] }),
-  d('energy-bills', 'Household energy bills', LOWER_HIGHER, ['energy', 'cost'], [S, F], { common: 0 }),
+  d('energy-bills', 'Household energy bills', LOWER_HIGHER, ['energy', 'cost'], [S, F], { common: 0, also: ['air conditioning', 'ac', 'electric bill', 'heating', 'power bill'] }),
   d('grid-outages', 'Power outages', FEWER_MORE, ['energy', 'disasters'], [S, F], { common: 0, also: ['blackouts'] }),
 
   // Work, taxes and the economy
-  d('low-pay', 'Pay for the lowest-paid workers', LOWER_HIGHER, ['jobs', 'cost', 'fairness'], [L, S, F], { common: 1, also: ['minimum wage'] }),
+  d('low-pay', 'Pay for the lowest-paid workers', LOWER_HIGHER, ['jobs', 'cost', 'fairness'], [L, S, F], { common: 1, also: ['minimum wage', 'wages', 'raise'] }),
   d('worker-power', 'Labor unions', WEAKER_STRONGER, ['jobs', 'fairness'], [S, F], { also: ['unions', 'right to work'] }),
-  d('licensing', 'Kinds of work and business that take a license', FEWER_MORE, ['business', 'jobs'], [S], { also: ['occupational licensing', 'red tape', 'permits'] }),
+  d('licensing', 'Kinds of work and business that take a license', FEWER_MORE, ['business', 'jobs'], [S], { also: ['occupational licensing', 'red tape', 'permits', 'licence', 'licenses', 'license'] }),
   d('state-taxes', 'State income and sales taxes', LOWER_HIGHER, ['taxes', 'cost'], [S], { common: 0, also: ['income tax', 'sales tax'] }),
   d('state-spending', 'State government spending', LESS_MORE, ['spending', 'taxes'], [S]),
   d('help-out-of-work', 'Getting help while out of work', HARDER_EASIER, ['fairness', 'spending', 'jobs'], [S, F], { after: 'to get help while out of work', also: ['welfare', 'unemployment benefits', 'food stamps'] }),
@@ -253,10 +274,10 @@ export const DIMENSIONS: Dimension[] = [
   d('manufacturing', 'Manufacturing done in the United States', LESS_MORE, ['jobs', 'trade', 'security'], [F, I], { common: 1 }),
   d('business-rules', 'Health, safety and environmental rules on businesses', FEWER_MORE, ['business', 'nature'], [S, F], { also: ['regulation', 'red tape', 'deregulation'] }),
   d('market-power', 'Market power of the largest companies', LESS_MORE, ['business', 'fairness', 'tech'], [F], { common: 0 }),
-  d('retirement-income', 'Retirement income people can count on', LESS_MORE, ['aging', 'cost'], [F], { common: 1, also: ['Social Security', 'pensions'] }),
-  d('elder-care', 'Long-term care that older people can afford', LESS_MORE, ['aging', 'health', 'families'], [S, F], { common: 1 }),
+  d('retirement-income', 'Retirement income people can count on', LESS_MORE, ['aging', 'cost'], [F], { common: 1, also: ['Social Security', 'pensions', 'seniors', 'retirees'] }),
+  d('elder-care', 'Long-term care that older people can afford', LESS_MORE, ['aging', 'health', 'families'], [S, F], { common: 1, also: ['seniors', 'nursing home', 'elderly', 'caregivers'] }),
   d('farm-support', 'Government payments to farmers', SMALLER_LARGER, ['rural', 'spending'], [F]),
-  d('rural-broadband', 'Rural homes with fast internet', FEWER_MORE, ['rural', 'tech'], [S, F], { common: 1 }),
+  d('rural-broadband', 'Rural homes with fast internet', FEWER_MORE, ['rural', 'tech'], [S, F], { common: 1, also: ['broadband', 'wifi'] }),
   d('veteran-wait', 'Wait for veterans’ health care and benefits', SHORTER_LONGER, ['veterans', 'health'], [F], { common: 0 }),
   d('veteran-homelessness', 'Veterans without stable housing', FEWER_MORE, ['veterans', 'homelessness'], [L, S, F], { common: 0 }),
   d('veteran-suicide', 'Veterans lost to suicide', FEWER_MORE, ['veterans', 'mental'], [F], { common: 0 }),
@@ -285,7 +306,7 @@ export const DIMENSIONS: Dimension[] = [
   d('presidential-power', 'Presidential power relative to Congress and the courts', LESS_MORE, ['power'], [F], { also: ['executive orders'] }),
   d('voting-ease', 'Steps it takes to register and vote', FEWER_MORE, ['voting', 'rights'], [S, F], { also: ['mail voting', 'early voting', 'voter registration'] }),
   d('ineligible-votes', 'Votes cast by people ineligible to vote', FEWER_MORE, ['voting', 'integrity'], [S, F], { common: 0, also: ['voter ID', 'voter fraud', 'proof of citizenship'] }),
-  d('gerrymandering', 'Election districts drawn to favor one party', FEWER_MORE, ['voting', 'integrity'], [S], { common: 0, also: ['redistricting'] }),
+  d('gerrymandering', 'Election districts drawn to favor one party', FEWER_MORE, ['voting', 'integrity'], [S], { common: 0, also: ['redistricting', 'fair elections', 'fair maps'] }),
   d('election-standards', 'National standards for how states run elections', FEWER_MORE, ['voting', 'power'], [F]),
   d('donor-influence', 'Influence of large donors and lobbyists', LESS_MORE, ['integrity', 'voting'], [L, S, F], { common: 0, also: ['campaign finance', 'lobbying'] }),
   d('discrimination', 'Discrimination in jobs, housing and services', LESS_MORE, ['rights', 'fairness'], [S, F], { common: 0 }),
@@ -324,7 +345,7 @@ export const DIMENSIONS: Dimension[] = [
   d('pandemic-readiness', 'Readiness for the next pandemic', LOWER_HIGHER, ['security', 'health', 'science'], [S, F, I], { common: 1 }),
   d('cyber-defense', 'Defenses against cyberattacks', WEAKER_STRONGER, ['security', 'tech'], [F, I], { common: 1 }),
   d('election-interference', 'Foreign interference in US elections', LESS_MORE, ['security', 'voting'], [S, F, I], { common: 0 }),
-  d('drug-trafficking', 'Drugs trafficked into the United States', FEWER_MORE, ['security', 'mental', 'safety'], [I, F], { common: 0 }),
+  d('drug-trafficking', 'Drugs trafficked into the United States', FEWER_MORE, ['security', 'mental', 'safety'], [I, F], { common: 0, also: ['fentanyl', 'cartels', 'smuggling'] }),
   d('terror-risk', 'Risk of terrorist attacks on Americans', LOWER_HIGHER, ['security', 'safety'], [I, F], { common: 0 }),
   d('israel-support', 'US support for Israel', LESS_MORE, ['war', 'alliances'], [I], { also: ['Gaza', 'Palestine', 'Palestinians'] }),
   d('great-power-war', 'Risk of war with China or Russia', LOWER_HIGHER, ['war', 'security'], [I], { common: 0, also: ['nuclear war', 'World War III', 'China', 'Russia'] }),

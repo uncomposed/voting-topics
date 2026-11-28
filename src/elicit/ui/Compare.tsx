@@ -61,10 +61,10 @@ export function Compare({ level }: { level: Level }) {
         <h1 className="page-title">Which of these matter most?</h1>
         <p className="lede">
           You chose {count} directions. You’ll see them a few at a time and mark the one that matters most to you and the one that matters least.
-          It takes {screens === 1 ? 'one screen' : `about ${screens} quick screens`}. Where two neighbours near the top were never set against each other, you’re asked about just those two.
-          You can stop early or rearrange the result by hand afterwards.
+          It takes {screens === 1 ? 'one screen' : `about ${screens} quick screens`}. Sometimes you’ll be shown just two.
+          You can stop early, and you can move things by hand afterwards.
         </p>
-        {hasStack && <p className="notice">Comparing again replaces the order of your current stack.</p>}
+        {hasStack && <p className="notice">Comparing again replaces the order of your current list.</p>}
         <button className="button button-primary" type="button" onClick={() => beginCompare(level)}>Start comparing</button>
       </div>
     );
@@ -104,7 +104,7 @@ export function Compare({ level }: { level: Level }) {
                     <span className="oval" aria-hidden="true" />
                   </button>
                 </td>
-                <td className="col-text" aria-hidden="true"><Direction dimension={dimension} pole={picks[id]} arrow={false} /></td>
+                <td className="col-text" aria-hidden="true"><Direction dimension={dimension} pole={picks[id]} /></td>
                 {!isPair && (
                   <td className="col-mark">
                     <button type="button" className="mark" aria-pressed={least === id} aria-label={`Matters least: ${text}`} onClick={() => choose('least', id)}>
@@ -121,7 +121,7 @@ export function Compare({ level }: { level: Level }) {
       <div className="compare-actions">
         <button className="button button-quiet" type="button" disabled={done === 0} onClick={() => undoCompare(level)}>Back one screen</button>
         {compare.round > 1
-          ? <button className="button" type="button" onClick={() => { finishCompare(level); window.location.hash = `#/${level}/stack`; }}>Stop here and see my stack</button>
+          ? <button className="button" type="button" onClick={() => { finishCompare(level); window.location.hash = `#/${level}/stack`; }}>Stop here and see my list</button>
           : <button className="button button-quiet" type="button" onClick={() => { cancelCompare(level); window.location.hash = `#/${level}/choose`; }}>Cancel</button>}
       </div>
     </div>

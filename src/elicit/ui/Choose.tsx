@@ -1,18 +1,11 @@
-import { Fragment, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { LEVELS } from '../catalog';
+import { Fragment, useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { LEVELS, namedOffices } from '../catalog';
 import { estimateScreens } from '../maxdiff';
 import { LEVEL_IDS, type Dimension, type Level, type Pole } from '../model';
+import { finds } from '../search';
 import { useDimensions, useProfile, useStacks, useTopics } from '../store';
 import { Axis, Direction, OneEnd } from './bits';
 import { SynergyTags } from './SynergyTags';
-
-/** A search word matches the start of a word; a short one has to be the whole word, so "bus" does not find "businesses". */
-function finds(needle: string, texts: string[]): boolean {
-  const words = texts.join(' ').toLowerCase().split(/[^a-z0-9]+/u).filter(Boolean);
-  return needle.toLowerCase().split(/[^a-z0-9]+/u).filter(Boolean).every((token) => words.some((word) => (
-    token.length <= 3 ? word === token || word === `${token}s` : word.startsWith(token)
-  )));
-}
 
 export function Choose({ level }: { level: Level }) {
   const meta = LEVELS.find((item) => item.id === level)!;
@@ -25,7 +18,9 @@ export function Choose({ level }: { level: Level }) {
   const pick = useProfile((state) => state.pick);
   const [query, setQuery] = useState('');
   const [bothEnds, setBothEnds] = useState<string[]>([]);
-  const pickedIds = useStacks()[level].ids;
+  const stacks = useStacks();
+  const pickedIds = stacks[level].ids;
+  const otherLists = LEVELS.filter((item) => item.id !== level && stacks[item.id].ids.length > 0).map((item) => ({ id: item.id, label: item.label, count: stacks[item.id].ids.length }));
 
   const all = useMemo(() => [...dimensions.values()], [dimensions]);
   const here = useMemo(() => all.filter((dimension) => dimension.levels.includes(level)), [all, level]);
@@ -33,8 +28,8 @@ export function Choose({ level }: { level: Level }) {
     .map((topic) => ({ ...topic, items: here.filter((dimension) => dimension.topics.includes(topic.id)) }))
     .filter((topic) => topic.items.length > 0), [here, topics]);
 
-  // Each level starts with only the topics that already hold one of the person's choices open.
-  const [open, setOpen] = useState<string[]>(() => cared.filter((id) => here.some((dimension) => dimension.topics.includes(id) && dimension.id in picks)));
+  // Every level starts with its topics closed; what was chosen earlier is listed under "Already chosen".
+  const [open, setOpen] = useState<string[]>([]);
   const lastOpened = useRef<string | null>(null);
   const toggle = (id: string) => {
     const opening = !open.includes(id);
@@ -55,11 +50,28 @@ export function Choose({ level }: { level: Level }) {
     }
   }, [open]);
 
+  // The topics are one Tab stop; arrow keys move between them.
+  const [chip, setChip] = useState<string | null>(null);
+  const tabStop = topicsHere.some((topic) => topic.id === chip) ? chip : topicsHere[0]?.id;
+  const onChipKey = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const last = topicsHere.length - 1;
+    const next = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? (index === last ? 0 : index + 1)
+      : event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? (index === 0 ? last : index - 1)
+        : event.key === 'Home' ? 0 : event.key === 'End' ? last : -1;
+    if (next < 0) return;
+    event.preventDefault();
+    document.getElementById(`topic-${topicsHere[next].id}`)?.focus();
+  };
+
   const needle = query.trim();
   const labels = useMemo(() => new Map(topics.map((topic) => [topic.id, topic.label])), [topics]);
-  const found = useMemo(() => needle
-    ? all.filter((dimension) => finds(needle, [dimension.name, ...(dimension.also ?? []), ...dimension.topics.map((id) => labels.get(id) ?? '')]))
-    : [], [all, labels, needle]);
+  const [found, close] = useMemo(() => {
+    if (!needle) return [[], false] as const;
+    const matching = (loose: boolean) => all.filter((dimension) => finds(needle, [dimension.name, ...(dimension.also ?? []), ...dimension.topics.map((id) => labels.get(id) ?? ''), ...namedOffices(dimension)], loose));
+    const exact = matching(false);
+    // Only when nothing matches as typed, allow for one slip in a word.
+    return exact.length ? [exact, false] as const : [matching(true), true] as const;
+  }, [all, labels, needle]);
   const foundHere = found.filter((dimension) => dimension.levels.includes(level));
   const foundElsewhere = found.filter((dimension) => !dimension.levels.includes(level));
 
@@ -91,7 +103,8 @@ export function Choose({ level }: { level: Level }) {
               I want the opposite
             </button>
           )}
-          {!atThisLevel && <span className="also">Decided at {also.join(' and ')}, so it goes on {also.length > 1 ? 'those lists' : 'that list'}, not {meta.label.toLowerCase()}</span>}
+          {!atThisLevel && !picked && <span className="also">Decided at {also.join(' and ')}, so it goes on {also.length > 1 ? 'those lists' : 'that list'}, not {meta.label.toLowerCase()}</span>}
+          {!atThisLevel && picked && <span className="also also-added" role="status">Added to your {also.join(' and ')} {also.length > 1 ? 'lists' : 'list'}, not {meta.label.toLowerCase()}</span>}
           {atThisLevel && also.length > 0 && <span className="also">Also counts at {also.join(' and ')}</span>}
         </p>
         {picked && <SynergyTags dimensionId={dimension.id} label={dimension.name} />}
@@ -119,7 +132,8 @@ export function Choose({ level }: { level: Level }) {
 
         {needle && (
           <div role="region" aria-label="Search results" aria-live="polite">
-            {foundHere.length > 0 && group('search', `Matches for “${needle}”`, foundHere)}
+            {close && found.length > 0 && <p className="group-note">Nothing matches “{needle}” exactly. These are the closest.</p>}
+            {foundHere.length > 0 && group('search', close ? `Close to “${needle}”` : `Matches for “${needle}”`, foundHere)}
             {foundElsewhere.length > 0 && group('elsewhere', foundHere.length ? 'Decided at other levels' : `“${needle}” is decided at other levels`, foundElsewhere,
               'You can mark these here. They are added to the lists for the levels that decide them.')}
             {found.length === 0 && <p className="empty">Nothing matches “{needle}” at any level. You can add it in your own words below.</p>}
@@ -127,13 +141,18 @@ export function Choose({ level }: { level: Level }) {
         )}
 
         {!needle && (
-          <div className="topics" role="group" aria-label="Things you care about">
-            {topicsHere.map((topic) => {
+          <div className="topics" role="group" aria-label="Things you care about. Arrow keys move between them.">
+            <p className="key-hint" aria-hidden="true">Arrow keys move between these. Tab moves on.</p>
+            {topicsHere.map((topic, index) => {
               const isOpen = open.includes(topic.id);
-              const chosen = topic.items.filter((dimension) => dimension.id in picks).length;
+              // Count only under topics the person has opened, so a number never appears on something they did not touch.
+              const chosen = cared.includes(topic.id) ? topic.items.filter((dimension) => dimension.id in picks).length : 0;
+              const elsewhere = all.filter((dimension) => dimension.topics.includes(topic.id) && !dimension.levels.includes(level));
+              const elsewhereLevels = LEVELS.filter((item) => elsewhere.some((dimension) => dimension.levels.includes(item.id))).map((item) => item.label.toLowerCase());
               return (
                 <Fragment key={topic.id}>
-                  <button type="button" className="topic" id={`topic-${topic.id}`} aria-expanded={isOpen} aria-controls={isOpen ? `panel-${topic.id}` : undefined} onClick={() => toggle(topic.id)}>
+                  <button type="button" className="topic" id={`topic-${topic.id}`} aria-expanded={isOpen} aria-controls={isOpen ? `panel-${topic.id}` : undefined}
+                    tabIndex={topic.id === tabStop ? 0 : -1} onFocus={() => setChip(topic.id)} onKeyDown={(event) => onChipKey(event, index)} onClick={() => toggle(topic.id)}>
                     {topic.label}{chosen > 0 && <span className="topic-count" aria-label={`, ${chosen} chosen`}>{chosen}</span>}
                   </button>
                   {isOpen && (
@@ -143,6 +162,13 @@ export function Choose({ level }: { level: Level }) {
                         <button type="button" className="band-close" onClick={() => toggle(topic.id)}>Close</button>
                       </div>
                       <ul className="axes">{topic.items.map(row)}</ul>
+                      {elsewhere.length > 0 && (
+                        <details className="elsewhere" open={topic.items.length <= 2}>
+                          <summary>{elsewhere.length} more about {topic.label.toLowerCase()} {elsewhere.length === 1 ? 'is' : 'are'} decided at {elsewhereLevels.join(' and ')}</summary>
+                          <p className="group-note">You can mark these here. They go on the lists for the levels that decide them.</p>
+                          <ul className="axes">{elsewhere.map(row)}</ul>
+                        </details>
+                      )}
                     </section>
                   )}
                 </Fragment>
@@ -171,6 +197,11 @@ export function Choose({ level }: { level: Level }) {
             return dimension ? <li key={id}><Direction dimension={dimension} pole={picks[id]} /></li> : null;
           })}</ul>}
         <NextStep level={level} count={pickedIds.length} />
+        {otherLists.length > 0 && (
+          <p className="tally-note">On your other lists: {otherLists.map((item, index) => (
+            <Fragment key={item.id}>{index > 0 && ' · '}<a href={`#/${item.id}/choose`}>{item.label} {item.count}</a></Fragment>
+          ))}</p>
+        )}
       </aside>
     </div>
   );
@@ -178,7 +209,7 @@ export function Choose({ level }: { level: Level }) {
 
 function NextStep({ level, count }: { level: Level; count: number }) {
   if (count === 0) return null;
-  if (count === 1) return <a className="button" href={`#/${level}/stack`}>See my stack</a>;
+  if (count === 1) return <a className="button" href={`#/${level}/stack`}>See my list</a>;
   const screens = estimateScreens(count);
   return (
     <>
@@ -206,15 +237,15 @@ const OWN_WORDS = 'own';
 /** One sentence in the person's words: a starting word and the rest, or the whole thing as they would say it. */
 function AddOwn({ level, topics }: { level: Level; topics: Array<{ id: string; label: string }> }) {
   const addDimension = useProfile((state) => state.addDimension);
-  const [start, setStart] = useState('');
+  const [start, setStart] = useState(OWN_WORDS);
   const [text, setText] = useState('');
   const [tags, setTags] = useState<string[]>([]);
   const [at, setAt] = useState<Level[]>([level]);
   const [added, setAdded] = useState('');
   const words = text.trim();
   const ownWords = start === OWN_WORDS;
-  const ready = Boolean(start) && words.length > 2 && at.length > 0;
-  const preview = !words ? '' : ownWords || !start ? words : `${start} ${words.charAt(0).toLowerCase()}${words.slice(1)}`;
+  const ready = words.length > 2 && at.length > 0;
+  const preview = !words ? '' : ownWords ? words.charAt(0).toUpperCase() + words.slice(1) : `${start} ${words.charAt(0).toLowerCase()}${words.slice(1)}`;
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -223,7 +254,7 @@ function AddOwn({ level, topics }: { level: Level; topics: Array<{ id: string; l
     if (ownWords) addDimension({ name: words.charAt(0).toUpperCase() + words.slice(1), poles: ['Not this', 'This'], topics: tags, levels, pole: 1, asWritten: true });
     else addDimension({ name: words.charAt(0).toUpperCase() + words.slice(1), poles: STARTS[start].poles, topics: tags, levels, pole: STARTS[start].pole });
     setAdded(`Added: ${preview}`);
-    setStart(''); setText(''); setTags([]); setAt([level]);
+    setStart(OWN_WORDS); setText(''); setTags([]); setAt([level]);
   };
 
   return (
@@ -236,9 +267,8 @@ function AddOwn({ level, topics }: { level: Level; topics: Array<{ id: string; l
             <label>
               <span className="visually-hidden">It starts with</span>
               <select value={start} onChange={(event) => setStart(event.currentTarget.value)}>
-                <option value="" disabled>It starts with…</option>
-                {Object.keys(STARTS).map((word) => <option key={word} value={word}>{word}</option>)}
-                <option value={OWN_WORDS}>(none: I’ll write all of it)</option>
+                <option value={OWN_WORDS}>In my own words</option>
+                {Object.keys(STARTS).map((word) => <option key={word} value={word}>Starts with “{word}”</option>)}
               </select>
             </label>
             <label className="own-rest">
@@ -247,7 +277,7 @@ function AddOwn({ level, topics }: { level: Level; topics: Array<{ id: string; l
                 placeholder={ownWords ? 'Keep the county hospital open' : 'street trees on my block'} />
             </label>
           </div>
-          <small>For example “More” + “street trees on my block”. If no starting word fits, choose the last option and write the whole thing.</small>
+          <small>Write it the way you’d say it, for example “Keep the county hospital open”. Or pick a starting word: “More” + “street trees on my block”.</small>
         </fieldset>
         <p className="preview" aria-live="polite">{preview ? <>Your list will say: <strong>{preview}</strong></> : 'Your list will show it exactly as you write it here.'}</p>
         <details className="own-more">

@@ -2,9 +2,9 @@
 
 Generated from `catalogue/databook.json` by `npm run databook`. Edit the JSON, not this page. The method is in `catalogue/METHOD.md`, and what the records show when read together is in `catalogue/SET-REVIEW.md`.
 
-168 records. Verdicts: keep 165 · drop 2 · retag 1.
+169 records. Verdicts: keep 166 · drop 2 · retag 1.
 
-Kinds: outcome 91 · experience 37 · action 21 · input 12 · structure 7. Agreement: shared 97 · contested 71. Status: proposed 95 · provisional 68 · accepted 5.
+Kinds: outcome 91 · experience 37 · action 22 · input 12 · structure 7. Agreement: shared 97 · contested 72. Status: proposed 95 · provisional 69 · accepted 5.
 
 ## At a glance
 
@@ -35,6 +35,7 @@ Kinds: outcome 91 · experience 37 · action 21 · input 12 · structure 7. Agre
 | [reoffending](#reoffending) | People who commit new crimes after release: fewer / more | keep | — | proposed |
 | [gun-harm](#gun-harm) | Deaths and injuries from firearms: fewer / more | keep | — | provisional |
 | [firearm-access](#firearm-access) | Getting a firearm: harder / easier | keep | — | accepted |
+| [firearm-kinds](#firearm-kinds) | Kinds of firearms that are legal to own: fewer / more | keep (kept-action) | — | provisional |
 | [death-penalty](#death-penalty) | Use of the death penalty: less / more | keep (kept-action) | — | provisional |
 | [marijuana-access](#marijuana-access) | Getting marijuana legally: harder / easier | keep | — | provisional |
 | [public-carry](#public-carry) | Carrying a firearm in public: harder / easier | keep | — | provisional |
@@ -573,6 +574,24 @@ Kinds: outcome 91 · experience 37 · action 21 · input 12 · structure 7. Agre
 **Question for the owner:** Carrying a gun in public was folded into getting one, yet it is argued over in its own right in many states and has no dimension. Is it a candidate?
 
 **Owner’s decision:** Owner agreed to “Getting a firearm: harder / easier”.
+
+### firearm-kinds
+
+**Now:** Kinds of firearms that are legal to own: fewer / more — state, federal — Guns, Rights and equal treatment
+
+**Kind:** action. **Agreement:** contested. **Confidence:** low. **Status:** provisional.
+
+- Fewer: People who want some kinds of firearm, such as semi-automatic rifles or large magazines, off the market or out of private hands.
+- More: Gun owners who want to keep what they own and be free to buy what is legal now, and who see bans on kinds of firearm as the first step to losing them.
+
+**Checks failed:** condition
+- condition: What is legal to own is set by law, so this names what government does. It is kept because bans on kinds of firearm are argued over by name.
+
+**Verdict:** keep (kept-action). firearm-access is about getting a firearm and public-carry about carrying one. Neither lets a gun owner say 'let me keep what I have', which is how many of them state their concern. This names the thing that dispute is about without either side's slogan.
+
+**Question for the owner:** Is this the fair way to let a gun owner say 'keep my guns'? 'More kinds of firearms that are legal to own' is not how they would put it; they mean 'no fewer'. The alternative is a wording about protection for ownership, which is harder to count and closer to one side's words.
+
+**Changed without the owner’s decision:** Added on 28 Nov 2026 by the assistant after three AI reviewers playing first-time users, one of them a gun owner, said the gun items covered only access and harm. Not read by a second assessor. The owner has not decided.
 
 ### death-penalty
 

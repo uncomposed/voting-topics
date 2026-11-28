@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { LEVELS } from '../catalog';
 import { LEVEL_IDS, type Level } from '../model';
 import { useStacks } from '../store';
@@ -24,15 +24,28 @@ function parse(hash: string): Route {
 const STEPS: Array<{ id: Step; label: string }> = [
   { id: 'choose', label: 'Choose' },
   { id: 'compare', label: 'Compare' },
-  { id: 'stack', label: 'Stack' },
+  { id: 'stack', label: 'Your list' },
 ];
 
 export default function App() {
   const [route, setRoute] = useState<Route>(() => parse(window.location.hash));
   const stacks = useStacks();
 
+  // Move keyboard and screen-reader focus to the page's heading, without touching the address.
+  const focusHeading = () => {
+    const heading = document.querySelector<HTMLElement>('main h1');
+    if (!heading) return;
+    heading.setAttribute('tabindex', '-1');
+    heading.focus({ preventScroll: true });
+  };
+  const moved = useRef(false);
   useEffect(() => {
-    const onChange = () => { setRoute(parse(window.location.hash)); window.scrollTo({ top: 0 }); };
+    // After moving to another screen, start reading from its heading. Not on first load.
+    if (moved.current) focusHeading();
+  }, [route]);
+
+  useEffect(() => {
+    const onChange = () => { moved.current = true; setRoute(parse(window.location.hash)); window.scrollTo({ top: 0 }); };
     window.addEventListener('hashchange', onChange);
     return () => window.removeEventListener('hashchange', onChange);
   }, []);
@@ -41,7 +54,7 @@ export default function App() {
 
   return (
     <>
-      <a className="skip-link" href="#main">Skip to content</a>
+      <a className="skip-link" href="#main" onClick={(event) => { event.preventDefault(); focusHeading(); }}>Skip to content</a>
       <header className="masthead">
         <a className="brand" href="#/">Voting Topics</a>
         <nav className="levels-nav" aria-label="Levels of government">

@@ -57,7 +57,7 @@ export function Everything() {
                       </ul>
                     )}
                     <p className="level-links">
-                      <a href={`#/${level.id}/stack`}>Open stack</a>
+                      <a href={`#/${level.id}/stack`}>Open this list</a>
                       {unplaced.length > 0 && <span>{unplaced.length} not ranked</span>}
                     </p>
                   </>
@@ -105,16 +105,16 @@ function Synergies() {
   return (
     <section className="synergies" aria-labelledby="synergy-title">
       <h2 className="section-title" id="synergy-title">Synergies</h2>
-      <p>Some of what you want reinforces the rest. Name a synergy and tag the directions that belong in it. A direction can sit in more than one. You can also tag directions while you choose them.</p>
+      <p>A synergy is a group of your choices that work toward the same thing. Mark the ones that belong together here, or use “Say what this goes with” under any choice. A choice can sit in more than one group.</p>
 
       {profile.synergies.map((synergy) => (
         <article className="synergy" key={synergy.id}>
           <div className="synergy-head">
             <label className="field field-grow">
-              <span className="visually-hidden">Synergy name</span>
+              <span className="visually-hidden">Group name</span>
               <input defaultValue={synergy.name} maxLength={60} onBlur={(event) => profile.renameSynergy(synergy.id, event.currentTarget.value)} />
             </label>
-            <button className="button button-quiet button-small" type="button" onClick={() => profile.removeSynergy(synergy.id)}>Delete synergy</button>
+            <button className="button button-quiet button-small" type="button" onClick={() => profile.removeSynergy(synergy.id)}>Delete group</button>
           </div>
           <div className="synergy-members" role="group" aria-label={`Directions in ${synergy.name}`}>
             {chosen.map(([id, pole]) => {
@@ -132,10 +132,10 @@ function Synergies() {
 
       <form className="synergy-new" onSubmit={add}>
         <label className="field field-grow">
-          <span>New synergy</span>
+          <span>New group</span>
           <input value={name} onChange={(event) => setName(event.currentTarget.value)} placeholder="A city you can afford to stay in" maxLength={60} />
         </label>
-        <button className="button" type="submit" disabled={!name.trim()}>Add synergy</button>
+        <button className="button" type="submit" disabled={!name.trim()}>Add group</button>
       </form>
     </section>
   );

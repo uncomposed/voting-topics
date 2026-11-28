@@ -64,16 +64,20 @@ describe('best-worst comparison', () => {
     expect(roundsFor(2)).toBe(1);
     expect(estimateScreens(3)).toBe(1);
     expect(estimateScreens(4)).toBe(2);
+    expect(estimateScreens(5)).toBe(7);
     expect(estimateScreens(6)).toBe(6);
-    expect(estimateScreens(12)).toBe(13);
-    expect(estimateScreens(20)).toBe(21);
+    expect(estimateScreens(12)).toBe(15);
+    expect(estimateScreens(20)).toBe(23);
+    expect(estimateScreens(30)).toBe(31);
   });
 
   it('shows every direction in the first round, never twice in one set', () => {
     for (const n of [2, 3, 4, 5, 7, 9, 13, 20]) {
       const ids = Array.from({ length: n }, (_, index) => `d${index}`);
       const sets = planRound(ids, [], 1, seeded(n));
-      expect(new Set(sets.flat()).size).toBe(n);
+      // With five or seven, one direction sits the round out so that no set is a leftover.
+      expect(new Set(sets.flat()).size).toBe(n === 5 || n === 7 ? n - 1 : n);
+      expect(sets.flat()).toHaveLength(new Set(sets.flat()).size);
       for (const set of sets) {
         expect(new Set(set).size).toBe(set.length);
         expect(set.length).toBeGreaterThanOrEqual(Math.min(2, n));
@@ -117,11 +121,32 @@ describe('best-worst comparison', () => {
     }
   });
 
+  it('never shows more than half the list in one set of the first two rounds', () => {
+    for (let n = 5; n <= 20; n += 1) {
+      const truth = Array.from({ length: n }, (_, index) => `d${index}`);
+      for (let seed = 1; seed <= 10; seed += 1) {
+        const rng = seeded(seed * 11 + n);
+        let state = startCompare(truth, rng)!;
+        const seen = new Set<string>();
+        while (!isFinished(state) && state.round <= 2) {
+          const set = state.queue[0];
+          expect(set.length, `n=${n} round ${state.round}`).toBeLessThanOrEqual(Math.min(4, Math.floor(n / 2)));
+          expect(set.length).toBeGreaterThanOrEqual(2);
+          set.forEach((id) => seen.add(id));
+          state = answer(state, set[0], set[set.length - 1], rng);
+        }
+        // Whoever sat out the first round is in the second.
+        expect(seen.size, `n=${n} seed=${seed}`).toBe(n);
+      }
+    }
+  });
+
   it('never shows a direction twice in one round of sets, and never leaves a set of one', () => {
-    for (const n of [5, 9, 13, 17]) {
+    for (const n of [5, 7, 9, 13, 17]) {
       const ids = Array.from({ length: n }, (_, index) => `d${index}`);
       const first = planRound(ids, [], 1, seeded(n));
-      expect(first.flat()).toHaveLength(n);
+      expect(first.flat()).toHaveLength(n === 5 || n === 7 ? n - 1 : n);
+      expect(new Set(first.flat()).size).toBe(first.flat().length);
       expect(Math.min(...first.map((set) => set.length))).toBeGreaterThanOrEqual(2);
       expect(Math.max(...first.map((set) => set.length)) - Math.min(...first.map((set) => set.length))).toBeLessThanOrEqual(1);
     }

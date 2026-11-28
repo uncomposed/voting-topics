@@ -11,22 +11,23 @@ Second run, 28 November 2026. This page replaces the first run's review. The fir
 3. Two dimensions were kept by name against the first reader's proposal (`tariffs`, `business-rules`), and two kept their wording and gained a clause in how the direction reads as a sentence (`parent-say`, `war-powers`).
 4. 26 dimensions were added from the gaps the first run reported. Each was drafted by one assessor. (`transgender-sports` is one of them; it is in the first table below because the second reader reworded it.)
 5. Every new or changed wording (54 in all) was read by a second assessor who had not seen the first run. Two wordings were changed again on the second reader's advice.
-6. Each dimension now says whether one end is chosen by nearly everyone (`common` in the catalogue, `agreement: shared` in the record). The app shows those as a single mark, not a choice of two ends.
+6. One more dimension, `firearm-kinds`, was added after AI reviewers trying the app said the gun items covered only access and harm. It has not had a second reader.
+7. Each dimension now says whether one end is chosen by nearly everyone (`common` in the catalogue, `agreement: shared` in the record). The app shows those as a single mark, not a choice of two ends.
 
 ## Numbers
 
 | | First run | Now |
 |---|---|---|
-| Dimensions | 131 | 159 |
-| Contested | 58 (44%) | 68 (43%) |
+| Dimensions | 131 | 160 |
+| Contested | 58 (44%) | 69 (43%) |
 | Local | 43, of which 12 contested | 56, of which 16 contested |
-| State | 73, of which 27 contested | 105, of which 41 contested |
-| Federal | 72, of which 32 contested | 101, of which 44 contested |
+| State | 73, of which 27 contested | 106, of which 42 contested |
+| Federal | 72, of which 32 contested | 102, of which 45 contested |
 | International | 25, of which 15 contested | 28, of which 14 contested |
 
-- **Kinds.** 122 of 159 name a condition (86 outcomes, 36 experiences). 37 do not: 19 actions, 12 inputs, 6 structures. All 37 are kept by name because the dispute is about the thing itself.
-- **Confidence.** 59 high, 84 medium, 16 low. 75 records carry a question for the owner.
-- **Status.** 5 accepted by the owner, 68 provisional, 86 proposed with no change.
+- **Kinds.** 122 of 160 name a condition (86 outcomes, 36 experiences). 38 do not: 20 actions, 12 inputs, 6 structures. All 38 are kept by name because the dispute is about the thing itself.
+- **Confidence.** 59 high, 84 medium, 17 low. 76 records carry a question for the owner.
+- **Status.** 5 accepted by the owner, 69 provisional, 86 proposed with no change.
 - **Records not in the catalogue.** 9: seven drafts held back and two the second reader said to drop. They are listed below.
 
 ## Decisions that are the owner's
@@ -67,6 +68,7 @@ Unchanged from the first run. About half of its dimensions are kept actions, inp
 - **`election-trust`.** Trust can rise because elections became easier to check or because doubt went quiet. A wording about the results themselves may be better.
 - **`troops-in-cities`.** The name does not say what the troops are for, so Guard help after a storm counts under it.
 - **`electoral-college`.** Its role cannot grow, so people who pick "larger" mean "keep it".
+- **`firearm-kinds`.** Added without a second reader. "More kinds of firearms that are legal to own" is not how a gun owner would put it; they mean "no fewer". The other wording, about protection for ownership, is harder to count and closer to one side's words.
 - **`gun-harm`.** Still open from the first run: about six in ten US gun deaths are suicides, so "gun violence" as most people hear it names the smaller part.
 
 ## Collisions and overlaps
@@ -171,6 +173,7 @@ Removed ids: `camping-enforcement`, `clean-power`, `safety-net`, `eligibility-ch
 | `israel-support` | US support for Israel: less / more (international) |
 | `great-power-war` | Risk of war with China or Russia: lower / higher (international) |
 | `military-readiness` | Readiness of the US military: lower / higher (federal, international) |
+| `firearm-kinds` | Kinds of firearms that are legal to own: fewer / more (state, federal). Added after the app review, not from a first-run gap |
 
 To put one back: restore the "was" wording in `src/elicit/catalog.ts`, set the record's `status` to `rejected` with a note, and run `npm run databook`. To remove an added dimension, delete its line from the catalogue and its record.
 
@@ -196,7 +199,7 @@ Found when three AI reviewers tried the app as first-time users: local "Voting a
 
 ## What this run does not establish
 
-- **Two readers at most.** The 54 new or changed wordings were read twice. The other 105 were read once, in the first run, under the earlier version of the method.
+- **Two readers at most.** The 54 new or changed wordings were read twice. `firearm-kinds` was read by no assessor. The other 105 were read once, in the first run, under the earlier version of the method.
 - **Agreement calls are judgments.** Whether an end has real supporters was not looked up. Only `gun-harm` carries evidence.
 - **Nobody outside has read the wordings.** The `fair` check is each assessor's guess at how supporters of each end would react. Every assessor was an AI agent.
 - **The second readers knew the wording was already in the catalogue.** That may have made them slower to say "drop".

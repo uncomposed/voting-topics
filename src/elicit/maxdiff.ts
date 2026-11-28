@@ -21,12 +21,19 @@ export function roundsFor(n: number): number {
   return 2 + 2 * n;
 }
 
+/**
+ * Typical screens for 5 to 20 directions: the average over 200 simulated people who answer
+ * consistently, each with a different order of importance. Five take more than six because
+ * half of five allows only pairs.
+ */
+const TYPICAL_SCREENS = [7, 6, 8, 8, 10, 12, 13, 15, 16, 18, 19, 18, 23, 23, 23, 23];
+
 /** About how many screens a full comparison takes, shown before the person starts. */
 export function estimateScreens(n: number): number {
   if (n <= 1) return 0;
   if (n <= 3) return 1;
   if (n === 4) return 2;
-  return n <= 8 ? n : n + 1;
+  return TYPICAL_SCREENS[n - 5] ?? Math.round(0.78 * n + 8);
 }
 
 function shuffle<T>(list: T[], rng: Rng): T[] {
@@ -38,22 +45,44 @@ function shuffle<T>(list: T[], rng: Rng): T[] {
   return out;
 }
 
+/** Up to this many directions are shown whole: with so few, one screen of most and least nearly ranks them. */
+const WHOLE_LIST_UP_TO = 4;
+
+/**
+ * How many directions one set shows in the first two rounds. Never more than half
+ * the list, so that every direction is weighed against different company each
+ * time (Sawtooth's MaxDiff design guidance), and never more than `SET_SIZE`.
+ */
+export function setSizeFor(n: number): number {
+  if (n <= WHOLE_LIST_UP_TO) return n;
+  return Math.min(SET_SIZE, Math.max(2, Math.floor(n / 2)));
+}
+
 /**
  * Split a list into the fewest sets of at most `size`, as even as possible, so that
- * no direction appears twice in a round and no set is a leftover of one.
+ * no direction appears twice in a round. A direction that would be left alone
+ * (five directions in pairs) sits the round out; the pair questions place it.
  */
 function chunk(list: string[], size: number): string[][] {
   if (list.length <= size) return [list];
-  const count = Math.ceil(list.length / size);
-  const base = Math.floor(list.length / count);
-  const extra = list.length % count;
+  let count = Math.ceil(list.length / size);
+  // Seven in threes would split 3, 2, 2. Two full sets with one sitting out take fewer screens.
+  if (size > 2 && Math.floor(list.length / count) < 3) count = Math.floor(list.length / size);
+  const used = Math.min(list.length, count * size);
+  const base = Math.floor(used / count);
+  const extra = used % count;
   const sets: string[][] = [];
   for (let index = 0, start = 0; index < count; index += 1) {
     const length = base + (index < extra ? 1 : 0);
     sets.push(list.slice(start, start + length));
     start += length;
   }
-  return sets;
+  return sets.filter((set) => set.length > 1);
+}
+
+/** How many sets one of the first two rounds has. */
+function setsPerRound(n: number): number {
+  return chunk(Array.from({ length: n }, (_, index) => String(index)), setSizeFor(n)).length;
 }
 
 /** Pairwise wins implied by the answers: best beats everything shown, everything shown beats worst. */
@@ -165,7 +194,7 @@ function guesses(ids: string[], judgments: Judgment[]): Array<[string, string]> 
 
 /**
  * The sets for one round.
- *   1   everything once, at random
+ *   1   everything once, at random, in sets of at most half the list
  *   2   everything again, grouped with its neighbours in the ranking so far
  *   3+  one pair at a time: the highest two neighbours whose order is still a guess
  * It ends when no neighbours in the settled part are a guess, so a person who
@@ -173,10 +202,11 @@ function guesses(ids: string[], judgments: Judgment[]): Array<[string, string]> 
  */
 export function planRound(ids: string[], judgments: Judgment[], round: number, rng: Rng): string[][] {
   if (ids.length < 2) return [];
-  if (round === 1) return chunk(shuffle(ids, rng), SET_SIZE);
-  if (round === 2 && ids.length > SET_SIZE) {
+  const size = setSizeFor(ids.length);
+  if (round === 1) return chunk(shuffle(ids, rng), size);
+  if (round === 2 && ids.length > WHOLE_LIST_UP_TO) {
     const asked = new Set(judgments.map((judgment) => [...judgment.items].sort().join('|')));
-    const sets = chunk(rank(ids, judgments), SET_SIZE).filter((set) => !asked.has([...set].sort().join('|')));
+    const sets = chunk(rank(ids, judgments), size).filter((set) => !asked.has([...set].sort().join('|')));
     if (sets.length) return sets;
   }
   const [next] = guesses(ids, judgments);
@@ -218,11 +248,12 @@ export function progress(state: CompareState): { done: number; total: number } {
   const done = state.judgments.length;
   const n = state.ids.length;
   const queued = state.queue.length;
-  const pairsAhead = Math.max(1, estimateScreens(n) - 2 * Math.ceil(n / SET_SIZE));
+  const perRound = setsPerRound(n);
+  const pairsAhead = Math.max(1, estimateScreens(n) - 2 * perRound);
   let ahead = queued;
-  if (n === SET_SIZE && state.round === 1) ahead = queued + 1;
-  else if (n > SET_SIZE && state.round === 1) ahead = queued + Math.ceil(n / SET_SIZE) + pairsAhead;
-  else if (n > SET_SIZE && state.round === 2) ahead = queued + pairsAhead;
-  else if (n > SET_SIZE) ahead = Math.max(queued, guesses(state.ids, state.judgments).length);
+  if (n === WHOLE_LIST_UP_TO && state.round === 1) ahead = queued + 1;
+  else if (n > WHOLE_LIST_UP_TO && state.round === 1) ahead = queued + perRound + pairsAhead;
+  else if (n > WHOLE_LIST_UP_TO && state.round === 2) ahead = queued + pairsAhead;
+  else if (n > WHOLE_LIST_UP_TO) ahead = Math.max(queued, guesses(state.ids, state.judgments).length);
   return { done, total: done + ahead };
 }
