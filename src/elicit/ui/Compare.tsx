@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { LEVELS } from '../catalog';
-import { estimateScreens, isFinished, progress } from '../maxdiff';
+import { estimateScreens, isFinished, progress, setSizeFor } from '../maxdiff';
 import { phrase, type Level } from '../model';
 import { useDimensions, useProfile, useStacks } from '../store';
 import { Direction } from './bits';
@@ -60,9 +60,11 @@ export function Compare({ level }: { level: Level }) {
       <div className="narrow">
         <h1 className="page-title">Which of these matter most?</h1>
         <p className="lede">
-          You chose {count} directions. You’ll see them a few at a time and mark the one that matters most to you and the one that matters least.
-          It takes {screens === 1 ? 'one screen' : `about ${screens} quick screens`}. Sometimes you’ll be shown just two.
-          You can stop early, and you can move things by hand afterwards.
+          You chose {count} directions.{' '}
+          {setSizeFor(count) === 2
+            ? 'You’ll see them two at a time and pick the one that matters more to you.'
+            : `You’ll see them ${count <= 4 ? 'together' : 'a few at a time'} and mark the one that matters most to you and the one that matters least.${count > 3 ? ' Sometimes you’ll be shown just two.' : ''}`}{' '}
+          It takes {screens === 1 ? 'one screen' : `about ${screens} quick screens`}. You can stop early, and you can move things by hand afterwards.
         </p>
         {hasStack && <p className="notice">Comparing again replaces the order of your current list.</p>}
         <button className="button button-primary" type="button" onClick={() => beginCompare(level)}>Start comparing</button>
