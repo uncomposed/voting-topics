@@ -71,6 +71,8 @@ export function Compare({ level }: { level: Level }) {
   }
 
   const { done, total } = progress(compare);
+  // The count promised at the start never goes up on screen; past it, say what is left instead of a bigger number.
+  const promised = estimateScreens(compare.ids.length);
   const choose = (kind: 'most' | 'least', id: string) => {
     if (kind === 'most') { setMost(most === id ? null : id); if (least === id) setLeast(null); }
     else { setLeast(least === id ? null : id); if (most === id) setMost(null); }
@@ -81,7 +83,7 @@ export function Compare({ level }: { level: Level }) {
       <h1 className="page-title" tabIndex={-1} ref={headingRef}>{isPair ? 'Of just these two, which matters more?' : 'Which matters most, and which least?'}</h1>
       <p className="progress" aria-live="polite">
         <span className="progress-bar" aria-hidden="true"><span style={{ width: `${(done / total) * 100}%` }} /></span>
-        {total === done + 1 ? 'Last one' : `Screen ${done + 1} of about ${total}`}
+        {total === done + 1 ? 'Last one' : total <= promised ? `Screen ${done + 1} of about ${total}` : `Screen ${done + 1}. A few close calls left to settle.`}
       </p>
 
       <table className="ballot">
