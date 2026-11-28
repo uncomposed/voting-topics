@@ -1,7 +1,7 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { LEVELS } from '../catalog';
-import { ProfileSchema } from '../model';
-import { saveFile, useDimensions, useProfile, useStacks } from '../store';
+import { ProfileSchema, phrase } from '../model';
+import { autoGroupName, saveFile, useDimensions, useProfile, useStacks } from '../store';
 import { everythingText } from '../takeaway';
 import { Direction } from './bits';
 
@@ -51,6 +51,7 @@ export function Everything() {
                     <ol className="mini-stack">
                       {placed.map((id) => { const dimension = dimensions.get(id); return dimension ? <li key={id}><Direction dimension={dimension} pole={profile.directions[id]} /></li> : null; })}
                     </ol>
+                    {unplaced.length > 0 && placed.length > 0 && <p className="mini-label">Not ranked yet</p>}
                     {unplaced.length > 0 && (
                       <ul className="mini-stack mini-loose">
                         {unplaced.map((id) => { const dimension = dimensions.get(id); return dimension ? <li key={id}><Direction dimension={dimension} pole={profile.directions[id]} /></li> : null; })}
@@ -107,28 +108,39 @@ function Synergies() {
       <h2 className="section-title" id="synergy-title">Synergies</h2>
       <p>A synergy is a group of your choices that work toward the same thing. Mark the ones that belong together here, or use “Say what this goes with” under any choice. A choice can sit in more than one group.</p>
 
-      {profile.synergies.map((synergy) => (
+      {profile.synergies.map((synergy) => {
+        // Until the person names a group it carries a name made from its members, which is not shown as if they typed it.
+        const autoName = (ids: string[]) => autoGroupName(ids.filter((id) => id in profile.directions && dimensions.has(id)).map((id) => phrase(dimensions.get(id)!, profile.directions[id])));
+        const named = synergy.name !== autoName(synergy.dimensionIds);
+        const toggle = (id: string) => {
+          const next = synergy.dimensionIds.includes(id) ? synergy.dimensionIds.filter((member) => member !== id) : [...synergy.dimensionIds, id];
+          profile.toggleSynergyMember(synergy.id, id);
+          if (!named) profile.renameSynergy(synergy.id, autoName(next));
+        };
+        return (
         <article className="synergy" key={synergy.id}>
           <div className="synergy-head">
             <label className="field field-grow">
-              <span className="visually-hidden">Group name</span>
-              <input defaultValue={synergy.name} maxLength={60} onBlur={(event) => profile.renameSynergy(synergy.id, event.currentTarget.value)} />
+              <span className="visually-hidden">Group name (optional)</span>
+              <input key={named ? 'named' : 'auto'} defaultValue={named ? synergy.name : ''} placeholder="Name this group (optional)" maxLength={60}
+                onBlur={(event) => profile.renameSynergy(synergy.id, event.currentTarget.value.trim() || autoName(synergy.dimensionIds))} />
             </label>
             <button className="button button-quiet button-small" type="button" onClick={() => profile.removeSynergy(synergy.id)}>Delete group</button>
           </div>
-          <div className="synergy-members" role="group" aria-label={`Directions in ${synergy.name}`}>
+          <div className="synergy-members" role="group" aria-label={named ? `Choices in ${synergy.name}` : 'Choices in this group'}>
             {chosen.map(([id, pole]) => {
               const dimension = dimensions.get(id);
               if (!dimension) return null;
               return (
-                <button key={id} type="button" className="member" aria-pressed={synergy.dimensionIds.includes(id)} onClick={() => profile.toggleSynergyMember(synergy.id, id)}>
+                <button key={id} type="button" className="member" aria-pressed={synergy.dimensionIds.includes(id)} onClick={() => toggle(id)}>
                   <Direction dimension={dimension} pole={pole} />
                 </button>
               );
             })}
           </div>
         </article>
-      ))}
+        );
+      })}
 
       <form className="synergy-new" onSubmit={add}>
         <label className="field field-grow">

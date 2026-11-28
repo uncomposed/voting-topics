@@ -471,3 +471,8 @@ div.band h2 { font: inherit; }
 .syn-level { color: var(--muted); font-size: var(--small); }
 .syn-body .field input { min-height: 2.25rem; }
 @media print { .syn-change { display: none !important; } }
+
+/* Everything page: rows not ranked yet carry a label, not a dash. */
+.mini-loose li { grid-template-columns: 1fr; }
+.mini-loose li::before { content: none; }
+.mini-label { margin-top: 0.6rem; color: var(--muted); font-size: var(--small); }

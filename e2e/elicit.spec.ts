@@ -223,13 +223,13 @@ test('a person says which of their choices go together by ticking them, and the 
   await expect(top.locator('.tag-synergy')).toHaveText('Room for everyone');
 
   await page.goto('/#/everything');
-  const members = page.getByRole('group', { name: 'Directions in Room for everyone' });
+  const members = page.getByRole('group', { name: 'Choices in Room for everyone' });
   await expect(members.getByRole('button', { name: /homes built each year/u })).toHaveAttribute('aria-pressed', 'true');
   await expect(members.getByRole('button', { name: /rent and home prices/u })).toHaveAttribute('aria-pressed', 'true');
   await expect(members.getByRole('button', { name: /violent crime/u })).toHaveAttribute('aria-pressed', 'false');
   await page.getByLabel('New group').fill('Safer streets');
   await page.getByRole('button', { name: 'Add group' }).click();
-  await expect(page.getByRole('group', { name: 'Directions in Safer streets' })).toBeVisible();
+  await expect(page.getByRole('group', { name: 'Choices in Safer streets' })).toBeVisible();
 });
 
 test('dragging a row reorders the stack', async ({ page }, testInfo) => {
