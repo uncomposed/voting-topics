@@ -1,7 +1,7 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { LEVELS } from '../catalog';
 import { ProfileSchema } from '../model';
-import { useDimensions, useProfile, useStacks } from '../store';
+import { saveFile, useDimensions, useProfile, useStacks } from '../store';
 import { everythingText } from '../takeaway';
 import { Direction } from './bits';
 
@@ -13,15 +13,7 @@ export function Everything() {
   const stacks = useStacks();
   const total = Object.keys(profile.directions).length;
 
-  const download = () => {
-    const { version, topics, customTopics, customDimensions, directions, levels, synergies } = profile;
-    const blob = new Blob([`${JSON.stringify({ version, topics, customTopics, customDimensions, directions, levels, synergies }, null, 2)}\n`], { type: 'application/json' });
-    const anchor = document.createElement('a');
-    anchor.href = URL.createObjectURL(blob);
-    anchor.download = 'my-directions.json';
-    anchor.click();
-    URL.revokeObjectURL(anchor.href);
-  };
+  const download = () => saveFile(profile);
 
   const open = async (file: File | undefined) => {
     if (!file) return;
@@ -51,7 +43,7 @@ export function Everything() {
           const { placed, unplaced } = stacks[level.id];
           return (
             <section className="level-card" key={level.id} aria-labelledby={`all-${level.id}`}>
-              <h3 className="band" id={`all-${level.id}`}>{level.label}</h3>
+              <h2 className="band" id={`all-${level.id}`}>{level.label}</h2>
               {placed.length + unplaced.length === 0
                 ? <p className="level-empty">{level.blurb} <a href={`#/${level.id}/choose`}>Start {level.label.toLowerCase()}</a></p>
                 : (
@@ -78,7 +70,7 @@ export function Everything() {
       {total > 0 && <Synergies />}
 
       <section className="data" aria-labelledby="data-title">
-        <h3 className="section-title" id="data-title">Keep or move your work</h3>
+        <h2 className="section-title" id="data-title">Keep or move your work</h2>
         <p>Everything stays in this browser. Nothing is sent anywhere. Save a file if you want a copy or want to continue on another device.</p>
         <div className="keep-actions">
           <button className="button" type="button" disabled={total === 0} onClick={copy}>Copy all as text</button>
@@ -112,7 +104,7 @@ function Synergies() {
 
   return (
     <section className="synergies" aria-labelledby="synergy-title">
-      <h3 className="section-title" id="synergy-title">Synergies</h3>
+      <h2 className="section-title" id="synergy-title">Synergies</h2>
       <p>Some of what you want reinforces the rest. Name a synergy and tag the directions that belong in it. A direction can sit in more than one. You can also tag directions while you choose them.</p>
 
       {profile.synergies.map((synergy) => (

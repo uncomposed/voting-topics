@@ -119,7 +119,7 @@ export function Compare({ level }: { level: Level }) {
       </table>
 
       <div className="compare-actions">
-        <button className="button button-quiet" type="button" disabled={done === 0} onClick={() => undoCompare(level)}>Back one set</button>
+        <button className="button button-quiet" type="button" disabled={done === 0} onClick={() => undoCompare(level)}>Back one screen</button>
         {compare.round > 1
           ? <button className="button" type="button" onClick={() => { finishCompare(level); window.location.hash = `#/${level}/stack`; }}>Stop here and see my stack</button>
           : <button className="button button-quiet" type="button" onClick={() => { cancelCompare(level); window.location.hash = `#/${level}/choose`; }}>Cancel</button>}

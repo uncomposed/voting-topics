@@ -2,7 +2,7 @@ import { useRef, useState, type PointerEvent } from 'react';
 import { LEVELS, officesFor } from '../catalog';
 import { SETTLED_TOP, SETTLE_ALL_UP_TO } from '../maxdiff';
 import { phrase, type Level, type Pole } from '../model';
-import { useDimensions, useProfile, useStacks } from '../store';
+import { saveFile, useDimensions, useProfile, useStacks } from '../store';
 import { levelText } from '../takeaway';
 import { Direction } from './bits';
 import { SynergyTags } from './SynergyTags';
@@ -80,6 +80,13 @@ export function Stack({ level }: { level: Level }) {
           ? <p className="lede">Most important at the top. Move a row if the order isn’t quite right.{placed.length > SETTLE_ALL_UP_TO && ` The top ${SETTLED_TOP} follow your answers exactly. Further down the order is a best fit from fewer answers.`}</p>
           : <p className="lede">These aren’t in order yet. Compare them and the stack sorts itself, or place them yourself.</p>}
 
+        <div className="keep-actions">
+          <button className="button button-primary" type="button" onClick={copy}>Copy as text</button>
+          <button className="button" type="button" onClick={() => window.print()}>Print</button>
+          <button className="button" type="button" onClick={() => { saveFile(profile); setCopied('Saved as my-directions.json. Open it again from the Everything page.'); }}>Save a file</button>
+          <span className="keep-status" role="status">{copied}</span>
+        </div>
+
         {undoBar}
         {placed.length > 0 && (
           <ol className="stack" ref={listRef}>
@@ -118,7 +125,7 @@ export function Stack({ level }: { level: Level }) {
 
         {unplaced.length > 0 && (
           <section className="unplaced" aria-labelledby="unplaced-title">
-            <h3 className="band" id="unplaced-title">{placed.length ? 'Not placed yet' : 'Chosen, not ranked'}</h3>
+            <h2 className="band" id="unplaced-title">{placed.length ? 'Not placed yet' : 'Chosen, not ranked'}</h2>
             <ul className="stack stack-loose">
               {unplaced.map((id) => {
                 const dimension = dimensions.get(id);
@@ -159,15 +166,10 @@ export function Stack({ level }: { level: Level }) {
             <p className="keep-note">At this level each of these offices has a hand in all of your directions.</p>
           </>
         )}
-        <div className="keep-actions">
-          <button className="button button-primary" type="button" onClick={copy}>Copy as text</button>
-          <button className="button" type="button" onClick={() => window.print()}>Print</button>
-        </div>
-        <p className="keep-status" role="status">{copied}</p>
         <p className="keep-links">
           <a href={`#/${level}/choose`}>Add or change directions</a>
           {placed.length > 1 && <a href={`#/${level}/compare`}>Compare again</a>}
-          <a href="#/everything">Save a file, or see every level and synergy</a>
+          <a href="#/everything">See every level and synergy, or open a saved file</a>
         </p>
       </aside>
     </div>

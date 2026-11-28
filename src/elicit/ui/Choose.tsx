@@ -79,7 +79,7 @@ export function Choose({ level }: { level: Level }) {
     const oneEnd = dimension.common !== undefined && !bothEnds.includes(dimension.id) && (!picked || picks[dimension.id] === dimension.common);
     return (
       <li className="axis" key={dimension.id} data-on={picked || undefined}>
-        <h4 className={oneEnd ? 'visually-hidden' : 'axis-name'}>{dimension.name}</h4>
+        <h3 className={oneEnd ? 'visually-hidden' : 'axis-name'}>{dimension.name}</h3>
         {oneEnd
           ? <OneEnd dimension={dimension} picked={picked} onPick={(pole) => pick(dimension.id, pole)} />
           : <Axis dimension={dimension} pole={picks[dimension.id]} onPick={(pole) => pick(dimension.id, pole)} />}
@@ -100,7 +100,7 @@ export function Choose({ level }: { level: Level }) {
   };
   const group = (id: string, title: string, items: Dimension[], note?: string) => (
     <section className="group" key={id} aria-labelledby={`group-${id}`}>
-      <h3 className="band" id={`group-${id}`}>{title}</h3>
+      <h2 className="band" id={`group-${id}`}>{title}</h2>
       {note && <p className="group-note">{note}</p>}
       <ul className="axes">{items.map(row)}</ul>
     </section>
@@ -138,10 +138,10 @@ export function Choose({ level }: { level: Level }) {
                   </button>
                   {isOpen && (
                     <section className="group group-inline" id={`panel-${topic.id}`} aria-labelledby={`group-${topic.id}`}>
-                      <h3 className="band" id={`group-${topic.id}`}>
-                        {topic.label}
+                      <div className="band">
+                        <h2 id={`group-${topic.id}`}>{topic.label}</h2>
                         <button type="button" className="band-close" onClick={() => toggle(topic.id)}>Close</button>
-                      </h3>
+                      </div>
                       <ul className="axes">{topic.items.map(row)}</ul>
                     </section>
                   )}

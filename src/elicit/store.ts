@@ -225,3 +225,14 @@ export function useStacks(): Record<Level, LevelStack> {
     return { local: at('local'), state: at('state'), federal: at('federal'), international: at('international') };
   }, [dimensions, directions, levels]);
 }
+
+/** Download the whole profile as a file the person keeps; Everything can open it again. */
+export function saveFile(profile: Profile): void {
+  const { version, topics, customTopics, customDimensions, directions, levels, synergies } = profile;
+  const blob = new Blob([`${JSON.stringify({ version, topics, customTopics, customDimensions, directions, levels, synergies }, null, 2)}\n`], { type: 'application/json' });
+  const anchor = document.createElement('a');
+  anchor.href = URL.createObjectURL(blob);
+  anchor.download = 'my-directions.json';
+  anchor.click();
+  URL.revokeObjectURL(anchor.href);
+}
