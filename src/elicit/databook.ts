@@ -13,6 +13,7 @@ const Poles = z.tuple([z.string().trim().min(1).max(24), z.string().trim().min(1
 export const KINDS = ['outcome', 'experience', 'action', 'input', 'structure'] as const;
 export const CHECKS = ['condition', 'single', 'fair', 'plain', 'grain', 'distinct', 'level'] as const;
 export const VERDICTS = ['keep', 'retag', 'reword', 'reframe', 'split', 'merge', 'drop'] as const;
+export const STATUSES = ['proposed', 'accepted', 'rejected', 'applied', 'provisional'] as const;
 export const PATTERNS = ['none', 'wording', 'access', 'two-outcomes', 'outcome-beneath', 'kept-action', 'kept-input', 'kept-structure'] as const;
 
 const WordingSchema = z.object({
@@ -59,9 +60,15 @@ export const RecordSchema = z.object({
   question: z.string().trim().max(400),
   /** Links, when a claim about who holds a view or what the numbers are was looked up. */
   evidence: z.array(z.string().url()).optional(),
-  status: z.enum(['proposed', 'accepted', 'rejected', 'applied']),
-  /** The owner's decision, in their words or a close paraphrase. */
+  /**
+   * proposed: nobody has decided. accepted / rejected: the owner decided. applied: the owner's decision is in the catalogue.
+   * provisional: the catalogue was changed without the owner's decision, and the owner can still reverse it.
+   */
+  status: z.enum(STATUSES),
+  /** The decision and who made it. For accepted and rejected, the owner's words or a close paraphrase. */
   note: z.string().trim().max(400).optional(),
+  /** What this wording replaced, when it replaced something: the earlier id and wording, so the change can be undone. */
+  was: z.string().trim().max(400).optional(),
 }).strict();
 export type DatabookRecord = z.infer<typeof RecordSchema>;
 
@@ -93,6 +100,15 @@ export function problemsIn(records: DatabookRecord[], catalogue: Dimension[], to
       })) out.push(`${at} the catalogue wording changed since this was assessed; assess it again`);
     }
 
+    if (dimension) {
+      const nobody = record.ends.map((line) => line.startsWith('Almost no one'));
+      const common = nobody[0] === nobody[1] ? undefined : nobody[0] ? 1 : 0;
+      if (record.agreement === 'shared' && common === undefined) out.push(`${at} shared, so exactly one end starts "Almost no one"`);
+      if (record.agreement === 'contested' && (nobody[0] || nobody[1])) out.push(`${at} contested, so neither end starts "Almost no one"`);
+      if (record.agreement === 'shared' && common !== undefined && dimension.common !== common) out.push(`${at} assessed as shared, so the catalogue should mark end ${common} as the common one`);
+      if (record.agreement === 'contested' && dimension.common !== undefined) out.push(`${at} assessed as contested, so the catalogue should not mark a common end`);
+    }
+    if ((record.status === 'provisional' || record.status === 'accepted' || record.status === 'rejected') && !record.note) out.push(`${at} status "${record.status}" needs a note saying who decided and what`);
     const failed = CHECKS.filter((check) => !record.checks[check]);
     for (const check of failed) {
       if (!record.problems.some((line) => line.startsWith(`${check}:`))) out.push(`${at} check "${check}" failed without a problem line`);
@@ -194,7 +210,8 @@ export function render(records: DatabookRecord[], topicLabels: Map<string, strin
       lines.push('', `**Where people land:** ${record.current?.poles[0] ?? 'First end'}: ${record.lands[0]} ${record.current?.poles[1] ?? 'Second end'}: ${record.lands[1]}`, '', `**Loses:** ${record.loses}`);
     }
     if (record.question) lines.push('', `**Question for the owner:** ${record.question}`);
-    if (record.note) lines.push('', `**Owner’s decision:** ${record.note}`);
+    if (record.was) lines.push('', `**Was:** ${record.was}`);
+    if (record.note) lines.push('', `**${record.status === 'provisional' ? 'Changed without the owner’s decision' : record.status === 'proposed' ? 'Note' : 'Owner’s decision'}:** ${record.note}`);
     if (record.evidence?.length) lines.push('', `**Evidence:** ${record.evidence.join(' ')}`);
   }
   return `${lines.join('\n')}\n`;

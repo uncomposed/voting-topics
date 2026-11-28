@@ -1,0 +1,1794 @@
+[
+ {
+  "id": "poverty",
+  "current": null,
+  "kind": "outcome",
+  "agreement": "shared",
+  "ends": [
+   "People across parties who want fewer families unable to afford food, rent and other basics. They differ on whether work, growth or public aid gets there.",
+   "Almost no one."
+  ],
+  "checks": {
+   "condition": true,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [],
+  "verdict": "keep",
+  "pattern": "none",
+  "proposal": [
+   {
+    "id": "poverty",
+    "name": "People living in poverty",
+    "poles": [
+     "Fewer",
+     "More"
+    ],
+    "agreement": "shared",
+    "topics": [
+     "fairness",
+     "cost",
+     "families"
+    ],
+    "levels": [
+     "state",
+     "federal"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "Poverty is the outcome beneath safety-net, family-support and low-pay, and nothing in the catalogue names it. It can be counted without reading a law, and the wording names no route.",
+  "loses": "",
+  "confidence": "high",
+  "question": "Child poverty and hunger are folded in because I expect people to answer the same way for all three. Would 'Children growing up in poverty' or 'People without enough to eat' be chosen by anyone who passes this one by?",
+  "status": "proposed"
+ },
+ {
+  "id": "death-penalty",
+  "current": null,
+  "kind": "action",
+  "agreement": "contested",
+  "ends": [
+   "People who think the state should not put prisoners to death, because of wrongful convictions, unequal use or a belief that it is wrong.",
+   "People who think the worst murderers deserve death and want such sentences handed down and carried out."
+  ],
+  "checks": {
+   "condition": false,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [
+   "condition: The death penalty is something the state does. The count beneath it, people executed, was not used because few supporters would say 'I want more people executed'."
+  ],
+  "verdict": "keep",
+  "pattern": "kept-action",
+  "proposal": [
+   {
+    "id": "death-penalty",
+    "name": "Use of the death penalty",
+    "poles": [
+     "Less",
+     "More"
+    ],
+    "agreement": "contested",
+    "topics": [
+     "justice",
+     "rights",
+     "safety"
+    ],
+    "levels": [
+     "state",
+     "federal"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "People are for or against the death penalty by name, and each side answers 'why' with the punishment itself. 'Death penalty' is the term both sides use and is plainer than 'capital punishment'.",
+  "loses": "",
+  "confidence": "medium",
+  "question": "The method's other answer is a count, 'People executed: fewer / more'. It is an outcome, but its second end reads as a wish few supporters would voice. Is the kept action acceptable here?",
+  "status": "proposed"
+ },
+ {
+  "id": "marijuana-access",
+  "current": null,
+  "kind": "experience",
+  "agreement": "contested",
+  "ends": [
+   "People who think legal marijuana brings more use by teenagers, more addiction and more impaired driving, and want it kept or made illegal.",
+   "People who think adults should be able to buy and use marijuana without breaking the law, as they can alcohol."
+  ],
+  "checks": {
+   "condition": true,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [],
+  "verdict": "keep",
+  "pattern": "none",
+  "proposal": [
+   {
+    "id": "marijuana-access",
+    "name": "Getting marijuana legally",
+    "poles": [
+     "Harder",
+     "Easier"
+    ],
+    "after": "to get marijuana legally",
+    "agreement": "contested",
+    "topics": [
+     "mental",
+     "justice",
+     "rights"
+    ],
+    "levels": [
+     "local",
+     "state",
+     "federal"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "Each side answers 'why' with the access itself, so the access form fits. 'Legally' is needed because supporters want marijuana to be lawful, not more plentiful.",
+  "loses": "",
+  "confidence": "medium",
+  "question": "Other drugs are left to hard-drug-penalties, because many people answer differently for marijuana. Does 'Getting marijuana legally' read clearly in a state where it is fully illegal, or is 'Legal sale of marijuana: less / more' better?",
+  "status": "proposed"
+ },
+ {
+  "id": "hard-drug-penalties",
+  "current": null,
+  "kind": "action",
+  "agreement": "contested",
+  "ends": [
+   "People who think drug use is a health problem and that arrest and jail make recovery harder.",
+   "People who think possession should carry real consequences, to deter use, move people into treatment and keep drug use out of public places."
+  ],
+  "checks": {
+   "condition": false,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [
+   "condition: Penalties are set by law. A count of people arrested or jailed for drugs fails 'single', because it falls both when fewer people use drugs and when the law is eased."
+  ],
+  "verdict": "keep",
+  "pattern": "kept-action",
+  "proposal": [
+   {
+    "id": "hard-drug-penalties",
+    "name": "Criminal penalties for possessing hard drugs",
+    "poles": [
+     "Lower",
+     "Higher"
+    ],
+    "agreement": "contested",
+    "topics": [
+     "justice",
+     "mental",
+     "safety"
+    ],
+    "levels": [
+     "local",
+     "state"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "Beyond marijuana, legalization is argued as how far possession should be punished, and each side wants or opposes that by name. No count states both ends fairly, so a plainly worded action is kept.",
+  "loses": "",
+  "confidence": "low",
+  "question": "I am unsure how many voters still want lower penalties since Oregon reversed its change. Does this belong here, or under the separate gap 'whether lesser offences lead to prison'?",
+  "status": "proposed"
+ },
+ {
+  "id": "transgender-sports",
+  "current": null,
+  "kind": "outcome",
+  "agreement": "contested",
+  "ends": [
+   "People who think girls' and women's teams should be for those born female, for fair competition and safety.",
+   "People who think transgender girls and women should be able to play on the teams that match how they live."
+  ],
+  "checks": {
+   "condition": true,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [],
+  "verdict": "keep",
+  "pattern": "none",
+  "proposal": [
+   {
+    "id": "transgender-sports",
+    "name": "Transgender athletes on girls' and women's sports teams",
+    "poles": [
+     "Fewer",
+     "More"
+    ],
+    "agreement": "contested",
+    "topics": [
+     "rights",
+     "schools",
+     "college"
+    ],
+    "levels": [
+     "state",
+     "federal"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "The dispute is who plays on these teams, and each side answers 'why' with that itself. 'Transgender athletes' is used by both sides, where 'transgender girls' and 'biological males' each belong to one.",
+  "loses": "",
+  "confidence": "medium",
+  "question": "The second side wants athletes allowed, not a larger number. Is 'Girls' and women's sports teams open to transgender athletes: fewer / more' fairer to them, although it is easier to misread?",
+  "status": "proposed"
+ },
+ {
+  "id": "minor-transition-treatment",
+  "current": null,
+  "kind": "experience",
+  "agreement": "contested",
+  "ends": [
+   "People who think children are too young for puberty blockers, hormones or surgery and should wait until they are adults.",
+   "People who think the young person, the parents and their doctors should decide, and that being made to wait harms transgender young people."
+  ],
+  "checks": {
+   "condition": true,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [],
+  "verdict": "keep",
+  "pattern": "none",
+  "proposal": [
+   {
+    "id": "minor-transition-treatment",
+    "name": "Getting gender transition treatment before age 18",
+    "poles": [
+     "Harder",
+     "Easier"
+    ],
+    "after": "to get gender transition treatment before age 18",
+    "agreement": "contested",
+    "topics": [
+     "health",
+     "rights",
+     "families"
+    ],
+    "levels": [
+     "state",
+     "federal"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "Each side answers 'why' with the access itself, so the access form fits. 'Gender transition treatment' avoids 'gender-affirming care' and 'sex change', which each belong to one side.",
+  "loses": "",
+  "confidence": "medium",
+  "question": "Is 'treatment' neutral enough? Supporters say 'care', and opponents say 'procedures' or 'drugs and surgery'.",
+  "status": "proposed"
+ },
+ {
+  "id": "school-gender-identity",
+  "current": null,
+  "kind": "action",
+  "agreement": "contested",
+  "ends": [
+   "People who think schools should go by a student's sex for restrooms and locker rooms, and should not change a name or pronoun without the parents.",
+   "People who think a transgender student should be called by the name they use and should use the restroom that matches it."
+  ],
+  "checks": {
+   "condition": false,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [
+   "condition: This is what a public school does. No count of students states both sides' wish, so a plainly worded action is kept."
+  ],
+  "verdict": "keep",
+  "pattern": "kept-action",
+  "proposal": [
+   {
+    "id": "school-gender-identity",
+    "name": "Schools going by gender identity for names and restrooms",
+    "poles": [
+     "Fewer",
+     "More"
+    ],
+    "agreement": "contested",
+    "topics": [
+     "schools",
+     "rights",
+     "families"
+    ],
+    "levels": [
+     "local",
+     "state"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "School boards and legislatures argue over this by name, apart from sports and medicine. 'Going by gender identity' describes the practice without 'affirming', 'recognizing' or 'biological'.",
+  "loses": "",
+  "confidence": "low",
+  "question": "Names and restrooms may split, since some people accept a chosen name and oppose shared locker rooms. Whether schools tell parents is left to parent-say; does that need its own dimension?",
+  "status": "proposed"
+ },
+ {
+  "id": "race-consideration",
+  "current": null,
+  "kind": "action",
+  "agreement": "contested",
+  "ends": [
+   "People who think applicants should be judged without regard to race, and that weighing it is itself discrimination.",
+   "People who think colleges and employers should be able to weigh race, to open doors long closed to some groups and to build mixed classes and workplaces."
+  ],
+  "checks": {
+   "condition": false,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [
+   "condition: Weighing race is something colleges, employers and agencies do. The two sides dispute the results as well, such as who is admitted, so no count beneath it is shared."
+  ],
+  "verdict": "keep",
+  "pattern": "kept-action",
+  "proposal": [
+   {
+    "id": "race-consideration",
+    "name": "Consideration of race in admissions and hiring",
+    "poles": [
+     "Less",
+     "More"
+    ],
+    "agreement": "contested",
+    "topics": [
+     "rights",
+     "college",
+     "jobs",
+     "fairness"
+    ],
+    "levels": [
+     "state",
+     "federal"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "People hold a view about the practice itself, whatever its results. 'Consideration of race' is the phrase both sides and the courts use, where 'affirmative action' and 'racial preferences' each lean one way.",
+  "loses": "",
+  "confidence": "medium",
+  "question": "The Supreme Court ended this in college admissions in 2023, so offices can now move it mainly in hiring, contracts and enforcement. Is there still enough here for an office to decide?",
+  "status": "proposed"
+ },
+ {
+  "id": "diversity-programs",
+  "current": null,
+  "kind": "action",
+  "agreement": "contested",
+  "ends": [
+   "People who think these programs sort people by group, cost money and press staff and students to agree with them.",
+   "People who think these programs help workplaces and colleges recruit widely and treat everyone fairly."
+  ],
+  "checks": {
+   "condition": false,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [
+   "condition: A program is something an institution runs. It is kept because people support or oppose these programs by name."
+  ],
+  "verdict": "keep",
+  "pattern": "kept-action",
+  "proposal": [
+   {
+    "id": "diversity-programs",
+    "name": "Diversity programs in workplaces, colleges and government",
+    "poles": [
+     "Fewer",
+     "More"
+    ],
+    "agreement": "contested",
+    "topics": [
+     "rights",
+     "jobs",
+     "college"
+    ],
+    "levels": [
+     "state",
+     "federal"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "Supporters do not describe diversity programs as weighing race, so race-consideration cannot state their end fairly. 'Diversity programs' avoids the acronym, which has become one side's label.",
+  "loses": "",
+  "confidence": "medium",
+  "question": "I expect some people to favor these programs and oppose weighing race in admissions, but did not look it up. If most would rank the two as one concern, which should stay?",
+  "status": "proposed"
+ },
+ {
+  "id": "home-values",
+  "current": null,
+  "kind": "outcome",
+  "agreement": "shared",
+  "ends": [
+   "Almost no one. Renters and would-be buyers want housing to cost less against incomes, which housing-cost already asks.",
+   "Homeowners, for whom the house is most of their savings, who want its value to hold or rise."
+  ],
+  "checks": {
+   "condition": true,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [],
+  "verdict": "keep",
+  "pattern": "none",
+  "proposal": [
+   {
+    "id": "home-values",
+    "name": "Value of homes people already own",
+    "poles": [
+     "Lower",
+     "Higher"
+    ],
+    "agreement": "shared",
+    "topics": [
+     "housing",
+     "cost"
+    ],
+    "levels": [
+     "local",
+     "state"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "Owners reject the premise of housing-cost and had no dimension. This states their wish in their own words, and with housing-cost it forms a mirror pair, which the method allows.",
+  "loses": "",
+  "confidence": "medium",
+  "question": "A person can now choose lower housing costs and higher home values together. Is that an honest picture of a real tension, or does it count one market twice?",
+  "status": "proposed"
+ },
+ {
+  "id": "public-carry",
+  "current": null,
+  "kind": "experience",
+  "agreement": "contested",
+  "ends": [
+   "People who think more guns carried in streets, shops and transit make everyday disputes deadlier.",
+   "Gun owners who want to carry for self-defense without permits, fees or long lists of places they cannot go."
+  ],
+  "checks": {
+   "condition": true,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [],
+  "verdict": "keep",
+  "pattern": "none",
+  "proposal": [
+   {
+    "id": "public-carry",
+    "name": "Carrying a firearm in public",
+    "poles": [
+     "Harder",
+     "Easier"
+    ],
+    "after": "to carry a firearm in public",
+    "agreement": "contested",
+    "topics": [
+     "guns",
+     "rights",
+     "safety"
+    ],
+    "levels": [
+     "state"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "Carrying was folded into firearm-access, yet a person can want buying left alone and carrying made harder. Each side says the access sentence as its own, so it takes the same form as firearm-access.",
+  "loses": "",
+  "confidence": "high",
+  "question": "",
+  "status": "proposed"
+ },
+ {
+  "id": "private-school-money",
+  "current": null,
+  "kind": "input",
+  "agreement": "contested",
+  "ends": [
+   "People who think public money should stay in public schools and should not pay for private or religious ones.",
+   "Parents who want the money for their child's schooling to follow the child to a private school they choose."
+  ],
+  "checks": {
+   "condition": false,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [
+   "condition: It names money. People argue about the amount itself, including whether there should be any, so it is kept as an input."
+  ],
+  "verdict": "keep",
+  "pattern": "kept-input",
+  "proposal": [
+   {
+    "id": "private-school-money",
+    "name": "Public money for private school tuition",
+    "poles": [
+     "Less",
+     "More"
+    ],
+    "agreement": "contested",
+    "topics": [
+     "schools",
+     "spending",
+     "families"
+    ],
+    "levels": [
+     "state"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "school-choice gives opponents of this spending no end they would choose. The wording says what is paid for without 'vouchers', 'scholarships' or 'choice', which each belong to one side.",
+  "loses": "",
+  "confidence": "medium",
+  "question": "Charter schools are left out because many people favor charters and oppose paying private tuition. The method's other answer is to merge into school-choice and school-funding; is the money itself the dispute?",
+  "status": "proposed"
+ },
+ {
+  "id": "paid-leave",
+  "current": null,
+  "kind": "experience",
+  "agreement": "shared",
+  "ends": [
+   "Almost no one. Employers and others who oppose requiring it mostly object to who pays, not to workers having it.",
+   "Workers who cannot afford to stay home when sick or after a birth, and people who want new parents to have time with a baby."
+  ],
+  "checks": {
+   "condition": true,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [],
+  "verdict": "keep",
+  "pattern": "none",
+  "proposal": [
+   {
+    "id": "paid-leave",
+    "name": "Paid time off for illness or a new child",
+    "poles": [
+     "Less",
+     "More"
+    ],
+    "agreement": "shared",
+    "topics": [
+     "jobs",
+     "families",
+     "health"
+    ],
+    "levels": [
+     "state",
+     "federal"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "It names what a worker has, not a mandate or an insurance fund, so any route to it counts as movement. No existing dimension covers it.",
+  "loses": "",
+  "confidence": "high",
+  "question": "As worded it is shared, so the dispute over requiring employers to provide it has no place. Is that acceptable, as with other shared conditions?",
+  "status": "proposed"
+ },
+ {
+  "id": "vaccine-opt-out",
+  "current": null,
+  "kind": "experience",
+  "agreement": "contested",
+  "ends": [
+   "People who want nearly every child and health worker vaccinated, so that outbreaks do not reach those who cannot be protected.",
+   "People who think a parent or adult should decide what goes into their own or their child's body, for reasons of health, faith or belief."
+  ],
+  "checks": {
+   "condition": true,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [],
+  "verdict": "keep",
+  "pattern": "none",
+  "proposal": [
+   {
+    "id": "vaccine-opt-out",
+    "name": "Opting out of required vaccines",
+    "poles": [
+     "Harder",
+     "Easier"
+    ],
+    "after": "to opt out of required vaccines",
+    "agreement": "contested",
+    "topics": [
+     "health",
+     "rights",
+     "schools",
+     "families"
+    ],
+    "levels": [
+     "state",
+     "federal"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "The live dispute is who may decline a required vaccine and on what grounds, and each side says the access sentence as its own. 'Required' and 'opting out' avoid 'mandate' and 'loophole'.",
+  "loses": "",
+  "confidence": "medium",
+  "question": "Masks and closures are left out as a separate and now quieter dispute. Would people who want no vaccine requirements at all read 'easier to opt out' as their end?",
+  "status": "proposed"
+ },
+ {
+  "id": "insurance-premiums",
+  "current": null,
+  "kind": "experience",
+  "agreement": "shared",
+  "ends": [
+   "People who buy their own plan or pay a share at work and see the monthly bill rise faster than their pay.",
+   "Almost no one."
+  ],
+  "checks": {
+   "condition": true,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [],
+  "verdict": "keep",
+  "pattern": "none",
+  "proposal": [
+   {
+    "id": "insurance-premiums",
+    "name": "Monthly cost of health insurance",
+    "poles": [
+     "Lower",
+     "Higher"
+    ],
+    "agreement": "shared",
+    "topics": [
+     "health",
+     "cost"
+    ],
+    "levels": [
+     "state",
+     "federal"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "health-costs says 'out-of-pocket', which leaves out the monthly bill, and the two often move in opposite directions because cheaper plans carry higher deductibles. 'Monthly cost' is plainer than 'premiums'.",
+  "loses": "",
+  "confidence": "medium",
+  "question": "The other answer is to widen health-costs to 'What households pay for health care and insurance' and add nothing. Would a person rank these two as one concern?",
+  "status": "proposed"
+ },
+ {
+  "id": "gas-prices",
+  "current": null,
+  "kind": "outcome",
+  "agreement": "shared",
+  "ends": [
+   "Drivers, above all people with long commutes, rural households and those who drive for work.",
+   "Almost no one. Some people want fuel taxed more for the climate or for roads, but few would ask for a higher price as such."
+  ],
+  "checks": {
+   "condition": true,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [],
+  "verdict": "keep",
+  "pattern": "none",
+  "proposal": [
+   {
+    "id": "gas-prices",
+    "name": "Gasoline prices",
+    "poles": [
+     "Lower",
+     "Higher"
+    ],
+    "agreement": "shared",
+    "topics": [
+     "cost",
+     "energy",
+     "transport"
+    ],
+    "levels": [
+     "state",
+     "federal"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "Gasoline is argued by name in most elections and is outside energy-bills, which covers the home. States move it through fuel taxes and blend rules, and federal offices through drilling, reserves and taxes.",
+  "loses": "",
+  "confidence": "medium",
+  "question": "It overlaps inflation, since gasoline is one everyday price. Should it stand alone, as drug-prices and energy-bills do, or should energy-bills be widened to include fuel?",
+  "status": "proposed"
+ },
+ {
+  "id": "school-safety",
+  "current": null,
+  "kind": "outcome",
+  "agreement": "shared",
+  "ends": [
+   "Parents, students and teachers who want schools where children are safe and lessons are not interrupted.",
+   "Almost no one."
+  ],
+  "checks": {
+   "condition": true,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [],
+  "verdict": "keep",
+  "pattern": "none",
+  "proposal": [
+   {
+    "id": "school-safety",
+    "name": "Violence, bullying and disruption in schools",
+    "poles": [
+     "Less",
+     "More"
+    ],
+    "agreement": "shared",
+    "topics": [
+     "schools",
+     "safety"
+    ],
+    "levels": [
+     "local",
+     "state"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "It names the outcome both sides of the discipline argument want, and no dimension covers what happens inside schools. Suspensions were not used, because that count falls both when behavior improves and when rules are eased.",
+  "loses": "",
+  "confidence": "medium",
+  "question": "The dispute over stricter discipline, police in schools and alternatives to suspension leaves no trace here. Does it need a contested dimension of its own?",
+  "status": "proposed"
+ },
+ {
+  "id": "pregnancy-support",
+  "current": null,
+  "kind": "experience",
+  "agreement": "shared",
+  "ends": [
+   "Almost no one. Some object to public money for particular pregnancy centers, which is a dispute about who gives the help.",
+   "People who oppose abortion and want no woman to feel she cannot afford to give birth, and others who want every pregnant woman supported whatever she decides."
+  ],
+  "checks": {
+   "condition": true,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [],
+  "verdict": "keep",
+  "pattern": "none",
+  "proposal": [
+   {
+    "id": "pregnancy-support",
+    "name": "Help for women continuing an unplanned pregnancy",
+    "poles": [
+     "Less",
+     "More"
+    ],
+    "agreement": "shared",
+    "topics": [
+     "repro",
+     "families",
+     "health"
+    ],
+    "levels": [
+     "state",
+     "federal"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "It names what a woman can count on, in medical bills, housing and supplies, without saying who provides it. 'Continuing' was chosen over 'choosing life', and over 'carrying to term', which a young reader may not know.",
+  "loses": "",
+  "confidence": "medium",
+  "question": "It sits close to family-support, which covers money for families raising a child. Is help during pregnancy and at birth distinct enough, and should 'unplanned' stay?",
+  "status": "proposed"
+ },
+ {
+  "id": "court-changes",
+  "current": null,
+  "kind": "structure",
+  "agreement": "contested",
+  "ends": [
+   "People who think the Court works as designed and that changing its size or its terms would make it a tool of whichever party holds power.",
+   "People who think the Court is out of step or too political and want term limits for justices, more seats, or both."
+  ],
+  "checks": {
+   "condition": false,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [
+   "condition: The number of seats and the length of a justice's term are rules about who decides. Neither side's reason can be counted."
+  ],
+  "verdict": "keep",
+  "pattern": "kept-structure",
+  "proposal": [
+   {
+    "id": "court-changes",
+    "name": "Changes to the Supreme Court’s size and justices’ terms",
+    "poles": [
+     "Fewer",
+     "More"
+    ],
+    "agreement": "contested",
+    "topics": [
+     "power",
+     "justice"
+    ],
+    "levels": [
+     "federal"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "Each side answers 'why' with the Court itself: one wants it left as it is, the other wants it rebuilt. 'Changes' avoids both 'reform' and 'packing', which each belong to one side.",
+  "loses": "",
+  "confidence": "low",
+  "question": "Term limits draw wider support than added seats, so some people would answer the two parts differently; the alternative is one dimension for each. Who sits on the Court has no wording fair to both sides and is left out.",
+  "status": "proposed"
+ },
+ {
+  "id": "child-online-harm",
+  "current": null,
+  "kind": "outcome",
+  "agreement": "shared",
+  "ends": [
+   "Parents and most other adults, who want children kept from explicit material, from strangers who would exploit them, from bullying and from feeds built to hold them.",
+   "Almost no one."
+  ],
+  "checks": {
+   "condition": true,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [],
+  "verdict": "keep",
+  "pattern": "none",
+  "proposal": [
+   {
+    "id": "child-online-harm",
+    "name": "Harm to children online",
+    "poles": [
+     "Less",
+     "More"
+    ],
+    "agreement": "shared",
+    "topics": [
+     "families",
+     "tech",
+     "safety"
+    ],
+    "levels": [
+     "state",
+     "federal"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "People who want age checks and people who fear them both say they want children safer, so the agreed thing is the harm. The dispute about age checks and limits on platforms sits in speech-limits and data-collection.",
+  "loses": "",
+  "confidence": "medium",
+  "question": "The contested alternative is 'Getting on social media as a child: harder / easier'. It was not proposed because almost no one says 'easier'; should it sit beside this one anyway? Harm online has no single count.",
+  "status": "proposed"
+ },
+ {
+  "id": "election-trust",
+  "current": null,
+  "kind": "outcome",
+  "agreement": "shared",
+  "ends": [
+   "Almost no one.",
+   "People in every party who want the count to be right and the losing side able to believe it, whether their own worry is fraud or a refusal to accept the result."
+  ],
+  "checks": {
+   "condition": true,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [],
+  "verdict": "keep",
+  "pattern": "none",
+  "proposal": [
+   {
+    "id": "election-trust",
+    "name": "Voters who trust that election results are accurate",
+    "poles": [
+     "Fewer",
+     "More"
+    ],
+    "agreement": "shared",
+    "topics": [
+     "voting",
+     "integrity"
+    ],
+    "levels": [
+     "state",
+     "federal"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "Both sides of the dispute say this is what they want, and surveys count it. Words such as 'fraud', 'denial' and 'secure' were left out because each belongs to one side.",
+  "loses": "",
+  "confidence": "medium",
+  "question": "Trust can rise without counts becoming more accurate, and it can rise through more checking or through fewer challenges. Is that close enough to one thing? It also sits near eligibility-checks and the proposed ineligible-votes.",
+  "status": "proposed"
+ },
+ {
+  "id": "political-violence",
+  "current": null,
+  "kind": "outcome",
+  "agreement": "shared",
+  "ends": [
+   "People in every party who want those who hold office, run for it or run elections to be able to do so without fear for themselves and their families.",
+   "Almost no one."
+  ],
+  "checks": {
+   "condition": true,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [],
+  "verdict": "keep",
+  "pattern": "none",
+  "proposal": [
+   {
+    "id": "political-violence",
+    "name": "Threats and attacks against officials, candidates and election workers",
+    "poles": [
+     "Fewer",
+     "More"
+    ],
+    "agreement": "shared",
+    "topics": [
+     "safety",
+     "voting"
+    ],
+    "levels": [
+     "state",
+     "federal"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "It can be counted and nobody defends it. Naming who is targeted, and not who does it, keeps the wording from pointing at either party.",
+  "loses": "",
+  "confidence": "medium",
+  "question": "Should it widen to 'Political violence and threats', which would also cover attacks on activists and protesters but is a less plain phrase?",
+  "status": "proposed"
+ },
+ {
+  "id": "official-self-dealing",
+  "current": null,
+  "kind": "outcome",
+  "agreement": "shared",
+  "ends": [
+   "People in every party who think officials should not trade stocks on what they learn in office, steer public money to themselves or family, or take gifts from those they oversee.",
+   "Almost no one."
+  ],
+  "checks": {
+   "condition": true,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [],
+  "verdict": "keep",
+  "pattern": "none",
+  "proposal": [
+   {
+    "id": "official-self-dealing",
+    "name": "Officials who profit personally from public office",
+    "poles": [
+     "Fewer",
+     "More"
+    ],
+    "agreement": "shared",
+    "topics": [
+     "integrity"
+    ],
+    "levels": [
+     "local",
+     "state",
+     "federal"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "donor-influence covers money that flows to officials from outside; this covers what officials gain for themselves. 'Profit personally' was chosen over 'corruption', which each side keeps for the other.",
+  "loses": "",
+  "confidence": "high",
+  "question": "",
+  "status": "proposed"
+ },
+ {
+  "id": "electoral-college",
+  "current": null,
+  "kind": "structure",
+  "agreement": "contested",
+  "ends": [
+   "People who want the candidate with the most votes nationwide to win, so that a vote counts the same in every state.",
+   "People who want the president chosen state by state, so that a candidate has to win support across many states and not only where most people live."
+  ],
+  "checks": {
+   "condition": false,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [
+   "condition: How the president is chosen is a rule about who decides. Each side wants the rule itself, and no outcome beneath it can be counted."
+  ],
+  "verdict": "keep",
+  "pattern": "kept-structure",
+  "proposal": [
+   {
+    "id": "electoral-college",
+    "name": "Role of the Electoral College in choosing the president",
+    "poles": [
+     "Smaller",
+     "Larger"
+    ],
+    "agreement": "contested",
+    "topics": [
+     "voting",
+     "power"
+    ],
+    "levels": [
+     "state",
+     "federal"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "No condition is fair to both sides, so the structure is kept by the name both sides use. Naming the national popular vote would state one side's remedy, and any phrase about small states would state the other side's reason.",
+  "loses": "",
+  "confidence": "medium",
+  "question": "Defenders want the Electoral College kept, not enlarged, so 'larger' overstates their end. Would 'Weaker / Stronger' be closer?",
+  "status": "proposed"
+ },
+ {
+  "id": "asylum-access",
+  "current": null,
+  "kind": "experience",
+  "agreement": "contested",
+  "ends": [
+   "People who think asylum is claimed by many who would not otherwise be let in, and who want a higher bar to ask for it and fewer claims granted.",
+   "People who think someone fleeing danger should be able to ask for protection and get a fair hearing, however and wherever they arrive."
+  ],
+  "checks": {
+   "condition": true,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [],
+  "verdict": "keep",
+  "pattern": "none",
+  "proposal": [
+   {
+    "id": "asylum-access",
+    "name": "Getting asylum in the United States",
+    "poles": [
+     "Harder",
+     "Easier"
+    ],
+    "after": "to get asylum in the United States",
+    "agreement": "contested",
+    "topics": [
+     "immigration",
+     "rights"
+    ],
+    "levels": [
+     "federal"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "Each side says the access sentence as its own, so the dispute lives here. It takes the same form as immigrating-legally and stays apart from it because many people want opposite ends of the two.",
+  "loses": "",
+  "confidence": "high",
+  "question": "",
+  "status": "proposed"
+ },
+ {
+  "id": "unauthorized-residents",
+  "current": null,
+  "kind": "outcome",
+  "agreement": "shared",
+  "ends": [
+   "People who want fewer because those here without authorization should leave or be removed, and people who want fewer because long-settled residents should be given legal status.",
+   "Almost no one."
+  ],
+  "checks": {
+   "condition": true,
+   "single": false,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": false,
+   "level": true
+  },
+  "problems": [
+   "single: The count falls when people are removed and also when they are given legal status, two worlds the same person would feel oppositely about.",
+   "distinct: Each way the count can fall already has a dimension: deportations, legal-status and border-crossings."
+  ],
+  "verdict": "drop",
+  "pattern": "none",
+  "proposal": [
+   {
+    "id": "unauthorized-residents",
+    "name": "People living in the United States without authorization",
+    "poles": [
+     "Fewer",
+     "More"
+    ],
+    "agreement": "shared",
+    "topics": [
+     "immigration"
+    ],
+    "levels": [
+     "federal"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "A bare count puts people who want opposite things under one end, the fault the method found in 'Abortions: fewer / more'. Those who want removal have deportations and border-crossings; those who want legal status have legal-status.",
+  "loses": "A person who wants the total to fall and does not mind how has no single place, and the total itself is named nowhere in the catalogue.",
+  "confidence": "medium",
+  "question": "Hiring of unauthorized workers, a separate gap, would give a place to people who want the total to fall without more deportations. Should that be the candidate instead?",
+  "status": "proposed"
+ },
+ {
+  "id": "israel-support",
+  "current": null,
+  "kind": "action",
+  "agreement": "contested",
+  "ends": [
+   "People who want the US to cut or stop weapons and backing for Israel, most often because of Palestinian deaths and conditions in Gaza and the West Bank, or because they see it as another country's fight.",
+   "People who see Israel as a close ally facing enemies that want to destroy it, and want the US to stand behind it with weapons and diplomacy."
+  ],
+  "checks": {
+   "condition": false,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [
+   "condition: Support is something the government gives. What each side protects, Israeli security or Palestinian lives, is not a single count both would accept."
+  ],
+  "verdict": "keep",
+  "pattern": "kept-action",
+  "proposal": [
+   {
+    "id": "israel-support",
+    "name": "US support for Israel",
+    "poles": [
+     "Less",
+     "More"
+    ],
+    "agreement": "contested",
+    "topics": [
+     "war",
+     "alliances"
+    ],
+    "levels": [
+     "international"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "People are for or against this by name, as with tariffs and deportations. 'Support' covers weapons, money and votes at the United Nations, and neither end carries a judgment of the war.",
+  "loses": "",
+  "confidence": "medium",
+  "question": "People whose concern is Palestinians get only the 'less' end and nothing that names what they are for. Narrowing to 'US military aid to Israel' would be easier to count but would leave out diplomatic backing.",
+  "status": "proposed"
+ },
+ {
+  "id": "great-power-war",
+  "current": null,
+  "kind": "outcome",
+  "agreement": "shared",
+  "ends": [
+   "People who fear a war between nuclear-armed countries above all else, whether they think strength or restraint is what prevents it.",
+   "Almost no one."
+  ],
+  "checks": {
+   "condition": true,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [],
+  "verdict": "keep",
+  "pattern": "none",
+  "proposal": [
+   {
+    "id": "great-power-war",
+    "name": "Risk of war with China or Russia",
+    "poles": [
+     "Lower",
+     "Higher"
+    ],
+    "agreement": "shared",
+    "topics": [
+     "war",
+     "security"
+    ],
+    "levels": [
+     "international"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "Hawks and doves both answer 'why' with avoiding this war and differ on the route, which military-spending, alliance-commitment and overseas-conflicts carry. It is worded like terror-risk so the two read alike.",
+  "loses": "",
+  "confidence": "medium",
+  "question": "Naming China and Russia leaves out Iran and North Korea; 'Risk of a major war involving the United States' is wider but vaguer. Risk has no agreed measure, as with terror-risk.",
+  "status": "proposed"
+ },
+ {
+  "id": "military-readiness",
+  "current": null,
+  "kind": "outcome",
+  "agreement": "shared",
+  "ends": [
+   "Almost no one.",
+   "People who want forces that are fully staffed, trained and equipped to deter a war or win one, including some who think that can be had without spending more."
+  ],
+  "checks": {
+   "condition": true,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [],
+  "verdict": "keep",
+  "pattern": "none",
+  "proposal": [
+   {
+    "id": "military-readiness",
+    "name": "Readiness of the US military",
+    "poles": [
+     "Lower",
+     "Higher"
+    ],
+    "agreement": "shared",
+    "topics": [
+     "defense",
+     "security"
+    ],
+    "levels": [
+     "federal",
+     "international"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "Readiness is what military spending is meant to buy, and it can move on its own through recruiting, training and stocks of ships and munitions. 'Strength' was left out because 'stronger' invites a larger force, which is the contested part.",
+  "loses": "",
+  "confidence": "medium",
+  "question": "It sits beneath military-spending, so a person who wants both may rank one concern twice. People who want a smaller military have no end here and must use military-spending or overseas-conflicts; is that enough?",
+  "status": "proposed"
+ },
+ {
+  "id": "troops-in-cities",
+  "current": null,
+  "kind": "action",
+  "agreement": "contested",
+  "ends": [
+   "People who think soldiers should not be used on American streets and that keeping order belongs to local police who answer to local voters.",
+   "People who think some cities have lost control of crime or unrest, or are blocking federal officers, and want troops there to restore order."
+  ],
+  "checks": {
+   "condition": false,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [
+   "condition: Sending troops is a government act. One side protects order and the other protects civilian and local control, which cannot be counted."
+  ],
+  "verdict": "keep",
+  "pattern": "kept-action",
+  "proposal": [
+   {
+    "id": "troops-in-cities",
+    "name": "Military and National Guard troops deployed in US cities",
+    "poles": [
+     "Fewer",
+     "More"
+    ],
+    "agreement": "contested",
+    "topics": [
+     "power",
+     "safety",
+     "defense"
+    ],
+    "levels": [
+     "state",
+     "federal"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "The deployment itself is what people support or oppose by name, so no condition is fair to both. 'Deployed in' was chosen over 'sent into' and 'policing', each of which one side would hear as a verdict.",
+  "loses": "",
+  "confidence": "medium",
+  "question": "As worded it also counts the Guard helping after storms and fires, which nobody disputes. Adding 'for law enforcement' would exclude that but makes the name longer than nine words; which matters more?",
+  "status": "proposed"
+ },
+ {
+  "id": "automation-job-loss",
+  "current": null,
+  "kind": "outcome",
+  "agreement": "shared",
+  "ends": [
+   "Workers who fear their job, or their children's, will be done by software or machines, and people who want that change slowed or cushioned.",
+   "Almost no one."
+  ],
+  "checks": {
+   "condition": true,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [],
+  "verdict": "keep",
+  "pattern": "none",
+  "proposal": [
+   {
+    "id": "automation-job-loss",
+    "name": "Jobs lost to artificial intelligence and automation",
+    "poles": [
+     "Fewer",
+     "More"
+    ],
+    "agreement": "shared",
+    "topics": [
+     "jobs",
+     "tech"
+    ],
+    "levels": [
+     "state",
+     "federal"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "It names what people fear without naming a remedy. People who want faster use of AI do not ask for more lost jobs, so the item is shared and their case sits in ai-guardrails.",
+  "loses": "",
+  "confidence": "medium",
+  "question": "If ai-guardrails is split into 'harm to people from AI' and 'US lead in AI', lost jobs are one of those harms; should this stay separate? Tying a lost job to AI is hard, which weakens the count.",
+  "status": "proposed"
+ },
+ {
+  "id": "scam-losses",
+  "current": null,
+  "kind": "outcome",
+  "agreement": "shared",
+  "ends": [
+   "Almost everyone, and above all older people and their families, who want fewer fake calls, texts and websites taking people's savings.",
+   "Almost no one."
+  ],
+  "checks": {
+   "condition": true,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [],
+  "verdict": "keep",
+  "pattern": "none",
+  "proposal": [
+   {
+    "id": "scam-losses",
+    "name": "People who lose money to scams",
+    "poles": [
+     "Fewer",
+     "More"
+    ],
+    "agreement": "shared",
+    "topics": [
+     "tech",
+     "safety",
+     "aging"
+    ],
+    "levels": [
+     "state",
+     "federal"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "Scams are the part of this concern that is counted and that nobody defends. 'Online' was left out because the same schemes arrive by phone and text.",
+  "loses": "",
+  "confidence": "high",
+  "question": "Harassment online is left without a dimension. 'Harassment and threats online: less / more' could be added, though deciding what counts as harassment leans on speech-limits.",
+  "status": "proposed"
+ },
+ {
+  "id": "online-falsehoods",
+  "current": null,
+  "kind": "outcome",
+  "agreement": "shared",
+  "ends": [
+   "People in both parties who think lies spread online are damaging health, elections and trust, though each has different lies in mind.",
+   "Almost no one."
+  ],
+  "checks": {
+   "condition": true,
+   "single": false,
+   "fair": true,
+   "plain": true,
+   "grain": false,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [
+   "single: 'Less' could mean one side's claims taken down or the other's, two worlds the same person would feel oppositely about.",
+   "grain: No count of false information exists that both sides would accept, so nobody could tell in four years whether it had moved."
+  ],
+  "verdict": "drop",
+  "pattern": "none",
+  "proposal": [
+   {
+    "id": "online-falsehoods",
+    "name": "False information spread online",
+    "poles": [
+     "Less",
+     "More"
+    ],
+    "agreement": "shared",
+    "topics": [
+     "speech",
+     "tech"
+    ],
+    "levels": [
+     "federal"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "What counts as false is the dispute itself, so the same end means opposite things to the two sides. People who want platforms to act have speech-limits, more; people who fear that have speech-limits, fewer.",
+  "loses": "People worried about falsehoods online must choose 'more limits on what people can say online', which is not how they would put it.",
+  "confidence": "medium",
+  "question": "The alternative is a mirror pair: keep speech-limits in one side's words and add this in the other's, accepting that it cannot be measured. That choice is the owner's.",
+  "status": "proposed"
+ },
+ {
+  "id": "global-hunger",
+  "current": null,
+  "kind": "outcome",
+  "agreement": "shared",
+  "ends": [
+   "People moved by famine and destitution abroad, on grounds of faith or conscience, or because they think desperate places breed war and migration.",
+   "Almost no one."
+  ],
+  "checks": {
+   "condition": true,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [],
+  "verdict": "keep",
+  "pattern": "none",
+  "proposal": [
+   {
+    "id": "global-hunger",
+    "name": "Hunger and extreme poverty worldwide",
+    "poles": [
+     "Less",
+     "More"
+    ],
+    "agreement": "shared",
+    "topics": [
+     "aid"
+    ],
+    "levels": [
+     "international"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "It names the outcome where foreign-aid names the means, as preventable-deaths does for disease. People who would keep the money at home do not want more hunger; they rank this low and choose foreign-aid, less.",
+  "loses": "",
+  "confidence": "medium",
+  "question": "With foreign-aid and preventable-deaths this makes three places for one broad concern. Would widening preventable-deaths to 'Deaths from hunger and preventable disease worldwide' serve better?",
+  "status": "proposed"
+ },
+ {
+  "id": "foreign-ownership",
+  "current": null,
+  "kind": "outcome",
+  "agreement": "shared",
+  "ends": [
+   "People who worry that farmland, homes and important companies are passing to buyers abroad, above all to governments that are rivals, and want them kept in American hands.",
+   "Almost no one. People who welcome money from abroad for the jobs it brings would say 'investment', not 'ownership'."
+  ],
+  "checks": {
+   "condition": true,
+   "single": true,
+   "fair": true,
+   "plain": true,
+   "grain": true,
+   "distinct": true,
+   "level": true
+  },
+  "problems": [],
+  "verdict": "keep",
+  "pattern": "none",
+  "proposal": [
+   {
+    "id": "foreign-ownership",
+    "name": "Foreign ownership of US land and companies",
+    "poles": [
+     "Less",
+     "More"
+    ],
+    "agreement": "shared",
+    "topics": [
+     "security",
+     "rural",
+     "business"
+    ],
+    "levels": [
+     "state",
+     "federal"
+    ]
+   }
+  ],
+  "lands": [
+   "New.",
+   "New."
+  ],
+  "reason": "It names the share held from abroad, which can be counted without reading a law. It differs from rival-dependence, which is about goods bought from rivals and not about who owns what is here.",
+  "loses": "",
+  "confidence": "low",
+  "question": "'Ownership' is the worried side's word and 'investment' the welcoming side's, and no single name serves both. Narrowing to 'US land and companies owned by rival powers' would be shared without that doubt; which is wanted?",
+  "status": "proposed"
+ }
+]

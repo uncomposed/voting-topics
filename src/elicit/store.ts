@@ -73,7 +73,7 @@ interface Actions {
   /** Choose an end of a dimension. Choosing the same end again clears it. Applies at every level the dimension is tagged with. */
   pick: (dimensionId: string, pole: Pole) => void;
   unpick: (dimensionId: string) => void;
-  addDimension: (input: { name: string; poles: [string, string]; topics: string[]; newTopic?: string; levels: Level[]; pole: Pole }) => void;
+  addDimension: (input: { name: string; poles: [string, string]; topics: string[]; newTopic?: string; levels: Level[]; pole: Pole; asWritten?: boolean }) => void;
   beginCompare: (level: Level) => void;
   answerCompare: (level: Level, best: string, worst: string) => void;
   undoCompare: (level: Level) => void;
@@ -134,7 +134,7 @@ export const useProfile = create<Store>((set, get) => {
 
     unpick: remove,
 
-    addDimension: ({ name, poles, topics, newTopic, levels, pole }) => commit((profile) => {
+    addDimension: ({ name, poles, topics, newTopic, levels, pole, asWritten }) => commit((profile) => {
       const topicIds = [...topics];
       let customTopics = profile.customTopics;
       const label = newTopic?.trim();
@@ -148,7 +148,7 @@ export const useProfile = create<Store>((set, get) => {
         }
       }
       const id = uniqueId(`my-${slug(name)}`, new Set([...DIMENSIONS, ...profile.customDimensions].map((item) => item.id)));
-      const dimension: Dimension = { id, name: name.trim(), poles, topics: [...new Set(topicIds)], levels };
+      const dimension: Dimension = { id, name: name.trim(), poles, topics: [...new Set(topicIds)], levels, ...(asWritten ? { asWritten: true, common: 1 as Pole } : {}) };
       return {
         customTopics,
         customDimensions: [...profile.customDimensions, dimension],

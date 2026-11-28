@@ -64,9 +64,9 @@ describe('best-worst comparison', () => {
     expect(roundsFor(2)).toBe(1);
     expect(estimateScreens(3)).toBe(1);
     expect(estimateScreens(4)).toBe(2);
-    expect(estimateScreens(6)).toBe(9);
-    expect(estimateScreens(12)).toBe(12);
-    expect(estimateScreens(20)).toBe(17);
+    expect(estimateScreens(6)).toBe(6);
+    expect(estimateScreens(12)).toBe(13);
+    expect(estimateScreens(20)).toBe(21);
   });
 
   it('shows every direction in the first round, never twice in one set', () => {
@@ -89,18 +89,41 @@ describe('best-worst comparison', () => {
     }
   });
 
-  it('puts a consistent person’s top three in the right order, and gets the rest nearly right', () => {
-    for (const n of [5, 6, 8, 12, 20]) {
+  it('gives a consistent person their exact order for up to nine directions, however the first round is shuffled', () => {
+    for (const n of [5, 6, 7, 8, 9]) {
       const truth = Array.from({ length: n }, (_, index) => `d${index}`);
-      let exactTopThree = 0;
       for (let seed = 1; seed <= 40; seed += 1) {
         const { order, screens } = simulate(truth, seeded(seed * 7 + n));
-        expect(order[0], `top of n=${n} seed=${seed}`).toBe(truth[0]);
-        if (order.slice(0, 3).join() === truth.slice(0, 3).join()) exactTopThree += 1;
-        expect(agreement(truth, order), `n=${n} seed=${seed}`).toBeGreaterThanOrEqual(0.85);
-        expect(screens, `screens for n=${n}`).toBeLessThanOrEqual(estimateScreens(n));
+        expect(order, `n=${n} seed=${seed}`).toEqual(truth);
+        expect(screens, `screens for n=${n}`).toBeLessThanOrEqual(estimateScreens(n) + 4);
       }
-      expect(exactTopThree, `exact top three for n=${n}`).toBeGreaterThanOrEqual(n <= 8 ? 40 : 38);
+    }
+  });
+
+  it('gets the top three of a longer list exactly right, nearly always the top five, and the rest nearly right', () => {
+    for (const n of [12, 20]) {
+      const truth = Array.from({ length: n }, (_, index) => `d${index}`);
+      let screensTotal = 0;
+      let exactTopFive = 0;
+      for (let seed = 1; seed <= 40; seed += 1) {
+        const { order, screens } = simulate(truth, seeded(seed * 7 + n));
+        expect(order.slice(0, 3), `top three of n=${n} seed=${seed}`).toEqual(truth.slice(0, 3));
+        if (order.slice(0, 5).join() === truth.slice(0, 5).join()) exactTopFive += 1;
+        expect(agreement(truth, order), `n=${n} seed=${seed}`).toBeGreaterThanOrEqual(0.85);
+        screensTotal += screens;
+      }
+      expect(exactTopFive, `exact top five for n=${n}`).toBeGreaterThanOrEqual(36);
+      expect(Math.abs(screensTotal / 40 - estimateScreens(n)), `average screens for n=${n}`).toBeLessThan(3);
+    }
+  });
+
+  it('never shows a direction twice in one round of sets, and never leaves a set of one', () => {
+    for (const n of [5, 9, 13, 17]) {
+      const ids = Array.from({ length: n }, (_, index) => `d${index}`);
+      const first = planRound(ids, [], 1, seeded(n));
+      expect(first.flat()).toHaveLength(n);
+      expect(Math.min(...first.map((set) => set.length))).toBeGreaterThanOrEqual(2);
+      expect(Math.max(...first.map((set) => set.length)) - Math.min(...first.map((set) => set.length))).toBeLessThanOrEqual(1);
     }
   });
 
@@ -226,7 +249,8 @@ describe('profile store', () => {
     expect(text).toContain('1. Lower state income and sales taxes');
     expect(text).toContain('Not ranked yet:\n- Easier to get an abortion');
     expect(text).toContain('Keep more of my own choices: Lower state income and sales taxes; Easier to get an abortion');
-    expect(text).toContain('Decided by: Governor');
+    expect(text).toContain('1. Lower state income and sales taxes (Governor, State legislators, Statewide ballot measures)');
+    expect(text).toContain('The offices in brackets usually have a say over that direction.');
   });
 });
 

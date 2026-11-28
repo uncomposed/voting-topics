@@ -1,4 +1,4 @@
-import { afterPole, type Dimension, type Pole } from '../model';
+import { parts, type Dimension, type Pole } from '../model';
 
 /** The two ends of a dimension, drawn as a line with a ballot oval at each end. */
 export function Axis({ dimension, pole, onPick }: { dimension: Dimension; pole: Pole | undefined; onPick: (pole: Pole) => void }) {
@@ -21,6 +21,20 @@ export function Axis({ dimension, pole, onPick }: { dimension: Dimension; pole: 
   );
 }
 
+/** A dimension nearly everyone wants moved the same way: one mark that says "this matters to me". */
+export function OneEnd({ dimension, picked, onPick }: { dimension: Dimension; picked: boolean; onPick: (pole: Pole) => void }) {
+  const pole = dimension.common ?? 0;
+  const [lead, rest] = parts(dimension, pole);
+  return (
+    <div className="one-end" role="group" aria-label={dimension.name}>
+      <button type="button" className="end" aria-pressed={picked} onClick={() => onPick(pole)}>
+        <span className="oval" aria-hidden="true" />
+        <span className="end-label">{lead && <><strong>{lead}</strong>{' '}</>}{rest}</span>
+      </button>
+    </div>
+  );
+}
+
 /** Small mark that says which end was chosen, used wherever a direction is listed. */
 export function Heading({ pole }: { pole: Pole }) {
   return (
@@ -32,11 +46,12 @@ export function Heading({ pole }: { pole: Pole }) {
 }
 
 /** A direction written out: the chosen end in ink, then what it applies to. */
-export function Direction({ dimension, pole }: { dimension: Dimension; pole: Pole }) {
+export function Direction({ dimension, pole, arrow = true }: { dimension: Dimension; pole: Pole; arrow?: boolean }) {
+  const [lead, rest] = parts(dimension, pole);
   return (
     <span className="direction">
-      <Heading pole={pole} />
-      <span><strong>{dimension.poles[pole]}</strong> {afterPole(dimension)}</span>
+      {arrow && !dimension.asWritten && <Heading pole={pole} />}
+      <span>{lead && <><strong>{lead}</strong>{' '}</>}{rest}</span>
     </span>
   );
 }

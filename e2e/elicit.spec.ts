@@ -1,14 +1,15 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
+/** The button for one end. Where nearly everyone wants the same end the row is a single mark named by the whole phrase. */
 const end = (page: Page, dimension: string, pole: string) =>
-  page.getByRole('group', { name: dimension, exact: true }).getByRole('button', { name: pole, exact: true });
+  page.getByRole('group', { name: dimension, exact: true }).getByRole('button', { name: new RegExp(`^${pole}\\b`, 'u') });
 
 async function chooseLocal(page: Page, picks: Array<[topic: string, dimension: string, pole: string]>) {
   await page.goto('/#/local/choose');
   for (const [topic, dimension, pole] of picks) {
-    const chip = page.getByRole('group', { name: 'Things you care about' }).getByRole('button', { name: topic, exact: true });
-    if (await chip.getAttribute('aria-pressed') !== 'true') await chip.click();
+    const chip = page.getByRole('group', { name: 'Things you care about' }).locator('button.topic', { hasText: topic });
+    if (await chip.getAttribute('aria-expanded') !== 'true') await chip.click();
     const button = end(page, dimension, pole);
     if (await button.getAttribute('aria-pressed') !== 'true') await button.click();
   }
@@ -45,8 +46,9 @@ const PRIORITY = ['violent crime', 'rent and home prices', 'student achievement'
 test('a person can go from nothing to a ranked local stack and keep it', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Which way should things move?' })).toBeVisible();
-  await page.getByRole('button', { name: 'Lower', exact: true }).click();
-  await page.getByRole('link', { name: 'Keep going with local' }).click();
+  await page.getByRole('button', { name: 'More', exact: true }).click();
+  await expect(page.getByText('That was only a try and isn’t saved.')).toBeVisible();
+  await page.getByRole('link', { name: 'Start with local' }).click();
   await expect(page.getByRole('heading', { name: /What do you care about in your city/u })).toBeVisible();
 
   await chooseLocal(page, LOCAL);
@@ -59,7 +61,9 @@ test('a person can go from nothing to a ranked local stack and keep it', async (
   await expect(rows).toHaveCount(6);
   await expect(rows.nth(0)).toContainText('Less violent crime');
   await expect(rows.nth(1)).toContainText('Lower rent and home prices compared with incomes');
-  await expect(page.getByText('School board')).toBeVisible();
+  await expect(rows.filter({ hasText: 'Higher student achievement' })).toContainText('School board');
+  await expect(rows.filter({ hasText: 'Less violent crime' })).toContainText('Sheriff');
+  await expect(rows.filter({ hasText: 'Less violent crime' })).not.toContainText('School board');
 
   await page.getByRole('button', { name: 'Move up: Lower Rent and home prices compared with incomes' }).click();
   await expect(rows.nth(0)).toContainText('Lower rent and home prices');
@@ -74,6 +78,51 @@ test('a person can go from nothing to a ranked local stack and keep it', async (
   await expect(page.getByRole('link', { name: /Federal.*Not started/u })).toBeVisible();
 });
 
+test('where nearly everyone wants the same end it is one mark, and the opposite stays one step away', async ({ page }) => {
+  await page.goto('/#/local/choose');
+  await page.getByRole('group', { name: 'Things you care about' }).getByRole('button', { name: 'Housing', exact: true }).click();
+  const row = page.locator('li.axis', { hasText: 'rent and home prices compared with incomes' });
+  await expect(row.getByRole('button', { name: 'Higher', exact: true })).toHaveCount(0);
+  await row.getByRole('button', { name: 'Lower rent and home prices compared with incomes' }).click();
+  await expect(page.getByRole('heading', { name: '1 chosen at local' })).toBeVisible();
+
+  await row.getByRole('button', { name: 'Show both ends of Rent and home prices compared with incomes' }).click();
+  await expect(end(page, 'Rent and home prices compared with incomes', 'Lower')).toHaveAttribute('aria-pressed', 'true');
+  await end(page, 'Rent and home prices compared with incomes', 'Higher').click();
+  await page.reload();
+  await expect(end(page, 'Rent and home prices compared with incomes', 'Higher')).toHaveAttribute('aria-pressed', 'true');
+
+});
+
+test('search finds things in a person’s own words, at whatever level decides them', async ({ page }) => {
+  await page.goto('/#/local/choose');
+  await page.getByRole('searchbox').fill('voter ID');
+  const match = page.locator('li.axis', { hasText: 'votes cast by people ineligible to vote' });
+  await expect(match).toContainText('Decided at state and federal');
+  await match.getByRole('button', { name: /^Fewer votes cast/u }).click();
+  await expect(page.getByRole('heading', { name: '0 chosen at local' })).toBeVisible();
+  await page.goto('/');
+  await expect(page.locator('a.level-row', { hasText: /State.*1 chosen/u })).toBeVisible();
+
+  await page.goto('/#/local/choose');
+  await page.getByRole('searchbox').fill('bus');
+  await expect(page.locator('li.axis', { hasText: 'Bus and train service' })).toBeVisible();
+  await expect(page.locator('li.axis', { hasText: 'businesses' })).toHaveCount(0);
+  await page.getByRole('searchbox').fill('zzzz');
+  await expect(page.getByText('Nothing matches “zzzz” at any level.')).toBeVisible();
+});
+
+test('a tapped topic opens its list right under it, in view', async ({ page }) => {
+  await page.goto('/#/local/choose');
+  const chip = page.locator('#topic-schools');
+  await chip.click();
+  await expect(chip).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#panel-schools li.axis').first()).toBeInViewport();
+  await expect(chip).toBeInViewport();
+  await page.goto('/#/state/choose');
+  await expect(page.locator('button.topic[aria-expanded="true"]')).toHaveCount(0);
+});
+
 test('a direction added later waits to be placed instead of disturbing the stack', async ({ page }) => {
   await chooseLocal(page, LOCAL.slice(0, 3));
   await page.getByRole('link', { name: 'Sort out what matters most' }).click();
@@ -81,11 +130,21 @@ test('a direction added later waits to be placed instead of disturbing the stack
   await expect(page.locator('ol.stack > li')).toHaveCount(3);
 
   await page.goto('/#/local/choose');
-  await page.getByRole('button', { name: 'Add something that isn’t listed' }).or(page.getByText('Add something that isn’t listed')).first().click();
-  await page.getByLabel('What could move?').fill('Street trees on my block');
-  await page.getByLabel('One end').fill('Fewer');
+  await page.getByText('Add something in your own words').click();
+  await expect(page.getByRole('button', { name: 'Add to my directions' })).toBeDisabled();
+  await page.getByLabel('It starts with').selectOption('More');
+  await page.getByLabel('The rest of the sentence').fill('street trees on my block');
+  await expect(page.getByText('Your list will say: More street trees on my block')).toBeVisible();
   await page.getByRole('button', { name: 'Add to my directions' }).click();
   await expect(page.getByRole('heading', { name: '4 chosen at local' })).toBeVisible();
+  await page.getByLabel('It starts with').selectOption('own');
+  await page.getByLabel('The rest of the sentence').fill('Keep the county hospital open');
+  await page.getByRole('button', { name: 'Add to my directions' }).click();
+  await expect(page.locator('.tally-list')).toContainText('Keep the county hospital open');
+  await expect(page.locator('.tally-list')).not.toContainText('This keep the county hospital open');
+  await page.getByRole('group', { name: 'Keep the county hospital open' }).getByRole('button').click();
+  await expect(page.getByRole('heading', { name: '4 chosen at local' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Things you added' })).toBeVisible();
 
   await page.goto('/#/local/stack');
   await expect(page.locator('ol.stack > li')).toHaveCount(3);
@@ -119,13 +178,19 @@ test('one direction counts at each of its levels, and each level ranks it on its
   await expect(page.locator('ol.stack > li').nth(0)).toContainText('Lower rent and home prices');
   await expect(page.locator('ol.stack > li')).toHaveCount(2);
   await expect(page.getByText('Easier to get an abortion')).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Remove: Lower rent and home prices' }).click();
+  await expect(page.locator('ol.stack > li')).toHaveCount(1);
+  await expect(page.getByRole('status').filter({ hasText: 'here and at state' })).toBeVisible();
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await expect(page.locator('ol.stack > li').nth(0)).toContainText('Lower rent and home prices');
 });
 
 test('a direction can be tagged into a synergy while choosing, and the tag follows it', async ({ page }) => {
   await chooseLocal(page, LOCAL.slice(0, 2));
   await page.getByLabel('Synergies for Homes built each year').click();
   const homes = page.locator('li.axis', { hasText: 'Homes built each year' });
-  await homes.getByLabel('Name what this works toward, with other directions').fill('Room for everyone');
+  await homes.getByLabel('Name what this works toward').fill('Room for everyone');
   await homes.getByRole('button', { name: 'Add', exact: true }).click();
   await expect(homes.locator('summary .tag-synergy')).toHaveText('Room for everyone');
 

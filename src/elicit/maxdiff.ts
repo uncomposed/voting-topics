@@ -4,40 +4,29 @@ import type { CompareState, Judgment } from './model';
  * Best-worst scaling ("MaxDiff"). The person sees a small set of directions and
  * marks the one that matters most and the one that matters least. Each answer
  * implies several pairwise results, which a Bradley-Terry fit turns into one
- * strength per direction. Later rounds put directions with similar strength in
- * the same set, which is where another answer tells us the most.
+ * strength per direction. The second round puts directions with similar strength
+ * in the same set, which is where another answer tells us the most. After that,
+ * any two neighbours the answers have not ordered are asked about directly.
  */
 
 export const SET_SIZE = 4;
 
 export type Rng = () => number;
 
-/** Round 3 only revisits the upper part of the list: the top of a stack is what people act on. */
-const UPPER_MIN = 8;
-/** After that, up to this many one-tap questions settle neighbours near the top that were never compared. */
-const TIE_BREAKS = 3;
-const TIE_BREAK_DEPTH = 6;
-
-/** How many rounds a full comparison takes for `n` directions. */
+/** How many rounds a full comparison can take for `n` directions: two rounds of sets, then one pair at a time. */
 export function roundsFor(n: number): number {
   if (n <= 1) return 0;
   if (n <= 3) return 1;
   if (n === 4) return 2;
-  return 3 + TIE_BREAKS;
+  return 2 + 2 * n;
 }
 
-function upperPart(n: number): number {
-  return Math.min(n, Math.max(UPPER_MIN, Math.ceil(n / 2) + 2));
-}
-
-/** Most screens a full comparison can take, shown before the person starts. */
+/** About how many screens a full comparison takes, shown before the person starts. */
 export function estimateScreens(n: number): number {
   if (n <= 1) return 0;
   if (n <= 3) return 1;
   if (n === 4) return 2;
-  const perRound = Math.ceil(n / SET_SIZE);
-  const third = 1 + Math.ceil((upperPart(n) - 2) / SET_SIZE);
-  return perRound * 2 + third + TIE_BREAKS;
+  return n <= 8 ? n : n + 1;
 }
 
 function shuffle<T>(list: T[], rng: Rng): T[] {
@@ -50,25 +39,21 @@ function shuffle<T>(list: T[], rng: Rng): T[] {
 }
 
 /**
- * Split an ordered list into sets of `size`. With an offset, the first few
- * items form their own small set so the top of the list is always compared
- * directly. A single leftover item borrows its neighbours instead of sitting alone.
+ * Split a list into the fewest sets of at most `size`, as even as possible, so that
+ * no direction appears twice in a round and no set is a leftover of one.
  */
-function chunk(list: string[], size: number, offset: number): string[][] {
+function chunk(list: string[], size: number): string[][] {
   if (list.length <= size) return [list];
+  const count = Math.ceil(list.length / size);
+  const base = Math.floor(list.length / count);
+  const extra = list.length % count;
   const sets: string[][] = [];
-  if (offset >= 2) sets.push(list.slice(0, offset));
-  for (let start = offset; start < list.length; start += size) {
-    const set = list.slice(start, start + size);
-    sets.push(set.length >= 2 ? set : list.slice(list.length - size));
+  for (let index = 0, start = 0; index < count; index += 1) {
+    const length = base + (index < extra ? 1 : 0);
+    sets.push(list.slice(start, start + length));
+    start += length;
   }
-  const seen = new Set<string>();
-  return sets.filter((set) => {
-    const key = [...set].sort().join('|');
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
+  return sets;
 }
 
 /** Pairwise wins implied by the answers: best beats everything shown, everything shown beats worst. */
@@ -101,44 +86,47 @@ export function scores(ids: string[], judgments: Judgment[]): Record<string, num
   return Object.fromEntries(ids.map((id) => [id, Math.log(strength.get(id) ?? 1)]));
 }
 
-/**
- * Most important first. The fitted strengths decide the order; then any two
- * neighbours the person ranked the other way round, when shown together, are
- * swapped, so the stack never contradicts a direct answer about adjacent rows.
- * Ties keep the order of `ids`.
- */
-export function rank(ids: string[], judgments: Judgment[]): string[] {
-  const score = scores(ids, judgments);
-  const order = ids
-    .map((id, index) => ({ id, index }))
-    .sort((a, b) => score[b.id] - score[a.id] || a.index - b.index)
-    .map((entry) => entry.id);
+/** Who the person put above whom, directly, counting answers that were later reversed against each other. */
+function above(ids: string[], judgments: Judgment[]): Map<string, Set<string>> {
+  const known = new Set(ids);
   const net = new Map<string, number>();
   for (const [winner, loser] of pairwise(judgments)) {
+    if (!known.has(winner) || !known.has(loser)) continue;
     net.set(`${winner}>${loser}`, (net.get(`${winner}>${loser}`) ?? 0) + 1);
     net.set(`${loser}>${winner}`, (net.get(`${loser}>${winner}`) ?? 0) - 1);
   }
-  // Bounded, because contradictory answers could otherwise swap forever.
-  for (let pass = 0; pass < order.length; pass += 1) {
-    let swapped = false;
-    for (let index = 0; index + 1 < order.length; index += 1) {
-      if ((net.get(`${order[index + 1]}>${order[index]}`) ?? 0) > 0) {
-        [order[index], order[index + 1]] = [order[index + 1], order[index]];
-        swapped = true;
-      }
-    }
-    if (!swapped) break;
+  const beats = new Map(ids.map((id) => [id, new Set<string>()]));
+  for (const [key, value] of net) {
+    if (value <= 0) continue;
+    const [winner, loser] = key.split('>');
+    beats.get(winner)!.add(loser);
+  }
+  return beats;
+}
+
+/**
+ * Most important first. No direction is placed above one the person put over it,
+ * directly or through other directions. Where the answers leave two directions
+ * unordered, the fitted strengths decide. If answers contradict each other in a
+ * circle, the strongest of the circle goes first. Ties keep the order of `ids`.
+ */
+export function rank(ids: string[], judgments: Judgment[]): string[] {
+  const score = scores(ids, judgments);
+  const beats = above(ids, judgments);
+  const remaining = ids
+    .map((id, index) => ({ id, index }))
+    .sort((a, b) => score[b.id] - score[a.id] || a.index - b.index)
+    .map((entry) => entry.id);
+  const order: string[] = [];
+  while (remaining.length) {
+    const free = remaining.findIndex((id) => !remaining.some((other) => other !== id && beats.get(other)!.has(id)));
+    order.push(...remaining.splice(free === -1 ? 0 : free, 1));
   }
   return order;
 }
 
-/** Whether the answers so far already settle these two, directly or through other directions. */
-function settled(a: string, b: string, judgments: Judgment[]): boolean {
-  const beats = new Map<string, Set<string>>();
-  for (const [winner, loser] of pairwise(judgments)) {
-    if (!beats.has(winner)) beats.set(winner, new Set());
-    beats.get(winner)!.add(loser);
-  }
+/** Whether the answers so far already order these two, directly or through other directions. */
+function settled(a: string, b: string, beats: Map<string, Set<string>>): boolean {
   const reaches = (from: string, to: string) => {
     const seen = new Set([from]);
     const stack = [from];
@@ -154,27 +142,45 @@ function settled(a: string, b: string, judgments: Judgment[]): boolean {
 }
 
 /**
+ * How far down the list every neighbour is asked about. A short list is settled
+ * completely. A long one would take dozens of screens, so only its top is: the
+ * top of a stack is what people act on.
+ */
+export const SETTLE_ALL_UP_TO = 9;
+export const SETTLED_TOP = 8;
+export function settledDepth(n: number): number {
+  return n <= SETTLE_ALL_UP_TO ? n : SETTLED_TOP;
+}
+
+/** Neighbours in the settled part of the current order whose order is still a guess, highest first. */
+function guesses(ids: string[], judgments: Judgment[]): Array<[string, string]> {
+  const ranked = rank(ids, judgments);
+  const beats = above(ids, judgments);
+  const out: Array<[string, string]> = [];
+  for (let index = 0; index + 1 < ranked.length && index < settledDepth(ranked.length); index += 1) {
+    if (!settled(ranked[index], ranked[index + 1], beats)) out.push([ranked[index], ranked[index + 1]]);
+  }
+  return out;
+}
+
+/**
  * The sets for one round.
  *   1   everything once, at random
  *   2   everything again, grouped with its neighbours in the ranking so far
- *   3   the upper part, regrouped across the round-2 boundaries
- *   4+  one pair at a time: the highest two neighbours whose order is still a guess
- * Sets the person has already answered are not asked again.
+ *   3+  one pair at a time: the highest two neighbours whose order is still a guess
+ * It ends when no neighbours in the settled part are a guess, so a person who
+ * answers consistently gets the same order there however the first round was shuffled.
  */
 export function planRound(ids: string[], judgments: Judgment[], round: number, rng: Rng): string[][] {
   if (ids.length < 2) return [];
-  if (round === 1) return chunk(shuffle(ids, rng), SET_SIZE, 0);
-  const ranked = rank(ids, judgments);
-  if (ids.length === 4) return [ranked.slice(1, 3)];
-  if (round > 3) {
-    for (let index = 0; index + 1 < Math.min(ranked.length, TIE_BREAK_DEPTH); index += 1) {
-      if (!settled(ranked[index], ranked[index + 1], judgments)) return [[ranked[index], ranked[index + 1]]];
-    }
-    return [];
+  if (round === 1) return chunk(shuffle(ids, rng), SET_SIZE);
+  if (round === 2 && ids.length > SET_SIZE) {
+    const asked = new Set(judgments.map((judgment) => [...judgment.items].sort().join('|')));
+    const sets = chunk(rank(ids, judgments), SET_SIZE).filter((set) => !asked.has([...set].sort().join('|')));
+    if (sets.length) return sets;
   }
-  const sets = round === 2 ? chunk(ranked, SET_SIZE, 0) : chunk(ranked.slice(0, upperPart(ids.length)), SET_SIZE, SET_SIZE / 2);
-  const asked = new Set(judgments.map((judgment) => [...judgment.items].sort().join('|')));
-  return sets.filter((set) => !asked.has([...set].sort().join('|')));
+  const [next] = guesses(ids, judgments);
+  return next ? [next] : [];
 }
 
 export function startCompare(ids: string[], rng: Rng = Math.random): CompareState | null {
@@ -210,7 +216,13 @@ export function isFinished(state: CompareState): boolean {
 /** Screens answered and a best guess at the total, for the progress line. */
 export function progress(state: CompareState): { done: number; total: number } {
   const done = state.judgments.length;
-  const estimate = estimateScreens(state.ids.length);
-  const total = state.round >= state.totalRounds ? done + state.queue.length : Math.max(estimate, done + state.queue.length + 1);
-  return { done, total };
+  const n = state.ids.length;
+  const queued = state.queue.length;
+  const pairsAhead = Math.max(1, estimateScreens(n) - 2 * Math.ceil(n / SET_SIZE));
+  let ahead = queued;
+  if (n === SET_SIZE && state.round === 1) ahead = queued + 1;
+  else if (n > SET_SIZE && state.round === 1) ahead = queued + Math.ceil(n / SET_SIZE) + pairsAhead;
+  else if (n > SET_SIZE && state.round === 2) ahead = queued + pairsAhead;
+  else if (n > SET_SIZE) ahead = Math.max(queued, guesses(state.ids, state.judgments).length);
+  return { done, total: done + ahead };
 }

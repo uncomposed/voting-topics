@@ -2,9 +2,9 @@
 
 Generated from `catalogue/databook.json` by `npm run databook`. Edit the JSON, not this page. The method is in `catalogue/METHOD.md`, and what the records show when read together is in `catalogue/SET-REVIEW.md`.
 
-131 records. Verdicts: keep 95 · retag 17 · reword 7 · split 5 · reframe 4 · merge 3.
+168 records. Verdicts: keep 165 · drop 2 · retag 1.
 
-Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agreement: shared 73 · contested 58. Status: proposed 126 · accepted 5.
+Kinds: outcome 91 · experience 37 · action 21 · input 12 · structure 7. Agreement: shared 97 · contested 71. Status: proposed 95 · provisional 68 · accepted 5.
 
 ## At a glance
 
@@ -12,13 +12,15 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 |---|---|---|---|---|
 | [housing-cost](#housing-cost) | Rent and home prices compared with incomes: lower / higher | keep | — | proposed |
 | [homes-built](#homes-built) | Homes built each year: fewer / more | keep | — | proposed |
-| [infill](#infill) | New building in existing neighborhoods: less / more | retag | levels: local → local, state | proposed |
+| [infill](#infill) | New building in existing neighborhoods: less / more | keep | — | provisional |
 | [unsheltered](#unsheltered) | People living without shelter: fewer / more | keep | — | proposed |
 | [evictions](#evictions) | Renters forced to move: fewer / more | keep | — | proposed |
-| [camping-enforcement](#camping-enforcement) | Enforcement against camping in public places: less / more | split (two-outcomes) | Tents and camps in parks and on sidewalks: fewer / more; People fined or jailed for sleeping outside: fewer / more | proposed |
+| [public-camps](#public-camps) | Tents and camps in parks and on sidewalks: fewer / more | keep | — | provisional |
+| [camping-penalties](#camping-penalties) | People fined or jailed for camping in public: fewer / more | keep | — | provisional |
+| [home-values](#home-values) | Value of homes people already own: lower / higher | keep | — | provisional |
 | [property-tax](#property-tax) | Property tax bills: lower / higher | keep | — | proposed |
-| [local-spending](#local-spending) | Local government spending on services: less / more | keep (kept-input) | — | proposed |
-| [utility-bills](#utility-bills) | Water, trash and power bills: lower / higher | reword (wording) | Water and trash bills: lower / higher | proposed |
+| [local-spending](#local-spending) | Local government spending: less / more | keep (kept-input) | — | provisional |
+| [utility-bills](#utility-bills) | Water and trash bills: lower / higher | retag | levels: local, state → local | proposed |
 | [local-business](#local-business) | Local businesses opening and surviving: fewer / more | keep | — | proposed |
 | [permit-time](#permit-time) | Time and cost to get a permit: less / more | keep | — | proposed |
 | [library-rec](#library-rec) | Library, park and recreation hours: fewer / more | keep | — | proposed |
@@ -28,18 +30,22 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 | [police-harm](#police-harm) | People hurt or killed in police encounters: fewer / more | keep | — | proposed |
 | [response-time](#response-time) | Wait for police, fire and ambulance: shorter / longer | keep | — | proposed |
 | [pretrial-jail](#pretrial-jail) | People held in jail before trial: fewer / more | keep | — | proposed |
-| [prison-population](#prison-population) | People in prison: fewer / more | retag | levels: state, federal → local, state, federal | proposed |
-| [sentence-length](#sentence-length) | Time served for serious crimes: less / more | retag | levels: state, federal → local, state, federal | proposed |
+| [prison-population](#prison-population) | People in prison: fewer / more | keep | — | provisional |
+| [sentence-length](#sentence-length) | Time served for serious crimes: less / more | keep | — | provisional |
 | [reoffending](#reoffending) | People who commit new crimes after release: fewer / more | keep | — | proposed |
-| [gun-harm](#gun-harm) | Deaths and injuries from firearms: fewer / more | retag | levels: state, federal → local, state, federal | proposed |
+| [gun-harm](#gun-harm) | Deaths and injuries from firearms: fewer / more | keep | — | provisional |
 | [firearm-access](#firearm-access) | Getting a firearm: harder / easier | keep | — | accepted |
+| [death-penalty](#death-penalty) | Use of the death penalty: less / more | keep (kept-action) | — | provisional |
+| [marijuana-access](#marijuana-access) | Getting marijuana legally: harder / easier | keep | — | provisional |
+| [public-carry](#public-carry) | Carrying a firearm in public: harder / easier | keep | — | provisional |
+| [scam-losses](#scam-losses) | People who lose money to scams: fewer / more | keep | — | provisional |
 | [car-free-trips](#car-free-trips) | Trips that are practical without a car: fewer / more | keep | — | proposed |
 | [traffic-time](#traffic-time) | Time spent in traffic: less / more | keep | — | proposed |
 | [transit-service](#transit-service) | Bus and train service: less / more | keep | — | proposed |
-| [road-condition](#road-condition) | Roads and bridges in poor repair: fewer / more | retag | levels: local, state → local, state, federal | proposed |
+| [road-condition](#road-condition) | Roads and bridges in poor repair: fewer / more | keep | — | provisional |
 | [traffic-deaths](#traffic-deaths) | Deaths and serious injuries on the roads: fewer / more | keep | — | proposed |
 | [student-achievement](#student-achievement) | Student achievement in reading and math: lower / higher | keep | — | proposed |
-| [parent-say](#parent-say) | Say parents have over what their children are taught: less / more | keep (kept-structure) | — | proposed |
+| [parent-say](#parent-say) | Say parents have over what their children are taught: less / more | keep | — | provisional |
 | [school-funding](#school-funding) | Funding per student in public schools: lower / higher | keep (kept-input) | — | proposed |
 | [teacher-pay](#teacher-pay) | Pay for teachers: lower / higher | keep (kept-input) | — | proposed |
 | [school-choice](#school-choice) | Choice of schools open to a family: narrower / wider | keep | — | proposed |
@@ -48,99 +54,130 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 | [family-support](#family-support) | Financial help for families raising children: less / more | keep (kept-input) | — | proposed |
 | [college-cost](#college-cost) | Cost of college and job training: lower / higher | keep | — | proposed |
 | [student-debt](#student-debt) | Student debt people carry: less / more | keep | — | proposed |
+| [school-safety](#school-safety) | Violence, bullying and disruption in schools: less / more | keep | — | provisional |
+| [private-school-money](#private-school-money) | Public money for private school tuition: less / more | keep (kept-input) | — | provisional |
+| [transgender-sports](#transgender-sports) | Joining girls' and women's teams as a transgender athlete: harder / easier | keep | — | provisional |
+| [child-online-harm](#child-online-harm) | Harm to children online: less / more | keep | — | provisional |
 | [uninsured](#uninsured) | People without health coverage: fewer / more | keep | — | proposed |
 | [health-costs](#health-costs) | Out-of-pocket cost of health care: lower / higher | keep | — | proposed |
-| [drug-prices](#drug-prices) | Prices for prescription drugs: lower / higher | retag | levels: federal → state, federal | proposed |
+| [drug-prices](#drug-prices) | Prices for prescription drugs: lower / higher | keep | — | provisional |
 | [public-coverage](#public-coverage) | Government role in providing health coverage: smaller / larger | keep (kept-action) | — | proposed |
-| [rural-care](#rural-care) | Distance to a hospital or clinic in rural areas: shorter / longer | retag | levels: state, federal → local, state, federal | proposed |
+| [rural-care](#rural-care) | Distance to a hospital or clinic in rural areas: shorter / longer | keep | — | provisional |
 | [overdoses](#overdoses) | Overdose deaths: fewer / more | keep | — | proposed |
-| [mental-care](#mental-care) | Mental health and addiction treatment within reach: less / more | retag | levels: local, state → local, state, federal | proposed |
+| [mental-care](#mental-care) | Mental health and addiction treatment within reach: less / more | keep | — | provisional |
 | [abortion-access](#abortion-access) | Getting an abortion: harder / easier | keep | — | accepted |
 | [unintended-pregnancies](#unintended-pregnancies) | Unintended pregnancies: fewer / more | keep | — | accepted |
 | [maternal-deaths](#maternal-deaths) | Deaths in pregnancy and childbirth: fewer / more | keep | — | proposed |
+| [minor-transition-treatment](#minor-transition-treatment) | Getting gender transition treatment before age 18: harder / easier | keep | — | provisional |
+| [vaccine-opt-out](#vaccine-opt-out) | Opting out of required vaccines: harder / easier | keep | — | provisional |
+| [pregnancy-support](#pregnancy-support) | Help for women continuing an unplanned pregnancy: less / more | keep | — | provisional |
 | [air-pollution](#air-pollution) | Air pollution where people live: less / more | keep | — | proposed |
 | [water-contaminants](#water-contaminants) | Contaminants in drinking water: fewer / more | keep | — | proposed |
 | [green-space](#green-space) | Parks and green space: less / more | keep | — | proposed |
 | [protected-land](#protected-land) | Land and water protected from development: less / more | keep | — | proposed |
-| [water-supply](#water-supply) | Risk of water shortages for farms and towns: lower / higher | retag | levels: state → local, state, federal | proposed |
+| [water-supply](#water-supply) | Risk of water shortages for farms and towns: lower / higher | keep | — | provisional |
 | [disaster-readiness](#disaster-readiness) | Readiness for floods, fires, heat and storms: lower / higher | keep | — | proposed |
 | [emissions](#emissions) | Greenhouse gas emissions: lower / higher | keep | — | proposed |
-| [clean-power](#clean-power) | Electricity from low-carbon sources: less / more | merge (outcome-beneath) | into emissions | proposed |
+| [wind-solar](#wind-solar) | Electricity from wind and solar: less / more | keep | — | provisional |
 | [oil-gas](#oil-gas) | Oil and gas produced in the United States: less / more | keep | — | proposed |
 | [energy-bills](#energy-bills) | Household energy bills: lower / higher | keep | — | proposed |
-| [grid-outages](#grid-outages) | Power outages: fewer / more | retag | levels: state → state, federal | proposed |
+| [grid-outages](#grid-outages) | Power outages: fewer / more | keep | — | provisional |
 | [low-pay](#low-pay) | Pay for the lowest-paid workers: lower / higher | keep | — | proposed |
-| [worker-power](#worker-power) | Bargaining power workers have with employers: less / more | reword (wording) | Labor unions: weaker / stronger | proposed |
-| [licensing](#licensing) | Licenses and rules needed to work or run a business: fewer / more | reframe (access) | Starting a trade or opening a business: harder / easier | proposed |
+| [worker-power](#worker-power) | Labor unions: weaker / stronger | keep | — | provisional |
+| [licensing](#licensing) | Kinds of work and business that take a license: fewer / more | keep (kept-action) | — | provisional |
 | [state-taxes](#state-taxes) | State income and sales taxes: lower / higher | keep | — | proposed |
-| [state-spending](#state-spending) | State spending on public services: less / more | keep (kept-input) | — | proposed |
-| [safety-net](#safety-net) | Help for people who are out of work or cannot work: less / more | split (access) | Getting help while out of work: harder / easier; Getting help when unable to work: harder / easier | proposed |
+| [state-spending](#state-spending) | State government spending: less / more | keep (kept-input) | — | provisional |
+| [help-out-of-work](#help-out-of-work) | Getting help while out of work: harder / easier | keep | — | provisional |
+| [help-unable-to-work](#help-unable-to-work) | Getting help when unable to work: harder / easier | keep | — | provisional |
 | [household-taxes](#household-taxes) | Federal taxes on most households: lower / higher | keep | — | proposed |
 | [top-taxes](#top-taxes) | Federal taxes on the highest incomes and largest companies: lower / higher | keep | — | proposed |
-| [federal-spending](#federal-spending) | Federal spending overall: less / more | keep (kept-input) | — | proposed |
+| [federal-spending](#federal-spending) | Federal government spending: less / more | keep (kept-input) | — | provisional |
 | [national-debt](#national-debt) | Growth of the national debt: slower / faster | keep | — | proposed |
 | [inflation](#inflation) | Rise in everyday prices: slower / faster | keep | — | proposed |
 | [unemployment](#unemployment) | Unemployment: lower / higher | keep | — | proposed |
 | [wealth-gap](#wealth-gap) | Gap between the richest households and everyone else: narrower / wider | keep | — | proposed |
 | [manufacturing](#manufacturing) | Manufacturing done in the United States: less / more | keep | — | proposed |
-| [business-rules](#business-rules) | Health, safety and environmental rules on businesses: fewer / more | split (two-outcomes) | Time and cost for businesses to follow government rules: less / more; Injuries and illnesses from unsafe workplaces and products: fewer / more | proposed |
+| [business-rules](#business-rules) | Health, safety and environmental rules on businesses: fewer / more | keep (kept-action) | — | provisional |
 | [market-power](#market-power) | Market power of the largest companies: less / more | keep | — | proposed |
 | [retirement-income](#retirement-income) | Retirement income people can count on: less / more | keep | — | proposed |
 | [elder-care](#elder-care) | Long-term care that older people can afford: less / more | keep | — | proposed |
-| [farm-support](#farm-support) | Public support for farmers: less / more | reframe (outcome-beneath) | Farms going out of business: fewer / more | proposed |
+| [farm-support](#farm-support) | Government payments to farmers: smaller / larger | keep (kept-input) | — | provisional |
 | [rural-broadband](#rural-broadband) | Rural homes with fast internet: fewer / more | keep | — | proposed |
 | [veteran-wait](#veteran-wait) | Wait for veterans’ health care and benefits: shorter / longer | keep | — | proposed |
-| [veteran-homelessness](#veteran-homelessness) | Veterans without stable housing: fewer / more | retag | levels: state, federal → local, state, federal | proposed |
+| [veteran-homelessness](#veteran-homelessness) | Veterans without stable housing: fewer / more | keep | — | provisional |
 | [veteran-suicide](#veteran-suicide) | Veterans lost to suicide: fewer / more | keep | — | proposed |
 | [research-funding](#research-funding) | Public funding for scientific research: less / more | keep (kept-input) | — | proposed |
+| [poverty](#poverty) | People living in poverty: fewer / more | keep | — | provisional |
+| [paid-leave](#paid-leave) | Paid time off for illness or a new child: less / more | keep | — | provisional |
+| [automation-job-loss](#automation-job-loss) | Jobs lost to artificial intelligence and automation: fewer / more | keep | — | provisional |
+| [race-consideration](#race-consideration) | Consideration of race in admissions and hiring: less / more | keep | — | provisional |
+| [diversity-programs](#diversity-programs) | Diversity programs in workplaces, colleges and government: fewer / more | keep | — | provisional |
 | [legal-immigration](#legal-immigration) | Legal immigration: less / more | keep | — | accepted |
 | [immigrating-legally](#immigrating-legally) | Immigrating legally: harder / easier | keep | — | accepted |
 | [border-crossings](#border-crossings) | Unauthorized border crossings: fewer / more | keep | — | proposed |
-| [legal-status](#legal-status) | Paths to legal status for long-settled residents: narrower / wider | reword (wording) | Getting legal status after years here without authorization: harder / easier | proposed |
+| [legal-status](#legal-status) | Getting legal status after years here without authorization: harder / easier | keep | — | provisional |
 | [deportations](#deportations) | Deportations of people living here without authorization: fewer / more | keep (kept-action) | — | proposed |
 | [immigration-wait](#immigration-wait) | Wait for immigration and asylum decisions: shorter / longer | keep | — | proposed |
 | [ice-cooperation](#ice-cooperation) | Cooperation between local police and immigration agents: less / more | keep (kept-action) | — | proposed |
 | [refugees](#refugees) | Refugees admitted to the United States: fewer / more | keep | — | proposed |
-| [open-government](#open-government) | Local decisions made in public view: fewer / more | retag | levels: local → local, state | proposed |
+| [asylum-access](#asylum-access) | Getting asylum in the United States: harder / easier | keep | — | provisional |
+| [open-government](#open-government) | Government decisions made in public view: fewer / more | keep | — | provisional |
 | [local-control](#local-control) | Decisions left to local communities rather than the state: fewer / more | keep (kept-structure) | — | proposed |
-| [state-control](#state-control) | Decisions left to states rather than Washington: fewer / more | reword (kept-structure) | Decisions left to states rather than the federal government: fewer / more | proposed |
+| [state-control](#state-control) | Decisions left to states rather than the federal government: fewer / more | keep (kept-structure) | — | provisional |
 | [presidential-power](#presidential-power) | Presidential power relative to Congress and the courts: less / more | keep (kept-structure) | — | proposed |
-| [voting-ease](#voting-ease) | Steps it takes to register and vote: fewer / more | retag | levels: state → state, federal | proposed |
-| [eligibility-checks](#eligibility-checks) | Checks on voter eligibility: fewer / more | reframe (two-outcomes) | Votes cast by people ineligible to vote: fewer / more | proposed |
+| [voting-ease](#voting-ease) | Steps it takes to register and vote: fewer / more | keep | — | provisional |
+| [ineligible-votes](#ineligible-votes) | Votes cast by people ineligible to vote: fewer / more | keep | — | provisional |
 | [gerrymandering](#gerrymandering) | Election districts drawn to favor one party: fewer / more | keep | — | proposed |
 | [election-standards](#election-standards) | National standards for how states run elections: fewer / more | keep (kept-structure) | — | proposed |
 | [donor-influence](#donor-influence) | Influence of large donors and lobbyists: less / more | keep | — | proposed |
 | [discrimination](#discrimination) | Discrimination in jobs, housing and services: less / more | keep | — | proposed |
-| [religious-room](#religious-room) | Room for religious practice and conscience in public life: less / more | reword (wording) | Getting a religious exemption from laws and rules: harder / easier | proposed |
-| [church-state](#church-state) | Separation between government and religion: less / more | retag | levels: state, federal → local, state, federal | proposed |
-| [speech-limits](#speech-limits) | Limits on what people can say online: fewer / more | retag (kept-action) | levels: federal → state, federal | proposed |
+| [religious-exemption](#religious-exemption) | Getting a religious exemption from laws and rules: harder / easier | keep | — | provisional |
+| [public-religion](#public-religion) | Religion in public schools and government: less / more | keep | — | provisional |
+| [speech-limits](#speech-limits) | Limits on what people can say online: fewer / more | keep (kept-action) | — | provisional |
 | [protest-limits](#protest-limits) | Limits on protest in public places: fewer / more | keep (kept-action) | — | proposed |
 | [school-material-limits](#school-material-limits) | Limits on what schools and libraries can teach or shelve: fewer / more | keep (kept-action) | — | proposed |
 | [data-collection](#data-collection) | Personal data collected by companies and government: less / more | keep | — | proposed |
-| [surveillance](#surveillance) | Government surveillance of people in the United States: less / more | retag | levels: federal → local, state, federal | proposed |
-| [ai-guardrails](#ai-guardrails) | Guardrails on artificial intelligence: fewer / more | split (two-outcomes) | Harm to people from artificial intelligence: less / more; US lead over other countries in artificial intelligence: smaller / larger | proposed |
+| [surveillance](#surveillance) | Government surveillance of people in the United States: less / more | keep | — | provisional |
+| [ai-guardrails](#ai-guardrails) | Rules on artificial intelligence: fewer / more | keep (kept-action) | — | provisional |
+| [election-trust](#election-trust) | Voters who trust that election results are accurate: fewer / more | keep | — | provisional |
+| [political-violence](#political-violence) | Threats and attacks against officials, candidates and election workers: fewer / more | keep | — | provisional |
+| [official-self-dealing](#official-self-dealing) | Officials who profit personally from public office: fewer / more | keep | — | provisional |
+| [electoral-college](#electoral-college) | Role of the Electoral College in choosing the president: smaller / larger | keep (kept-structure) | — | provisional |
+| [troops-in-cities](#troops-in-cities) | Military and National Guard troops deployed in US cities: fewer / more | keep (kept-action) | — | provisional |
 | [overseas-conflicts](#overseas-conflicts) | US military involvement in overseas conflicts: less / more | keep (kept-action) | — | proposed |
-| [war-powers](#war-powers) | Say Congress has before the US uses military force: less / more | reword (kept-structure) | Say Congress has before the US uses military force: less / more | proposed |
+| [war-powers](#war-powers) | Say Congress has before the US uses military force: less / more | keep (kept-structure) | — | provisional |
 | [military-spending](#military-spending) | Military spending: lower / higher | keep (kept-input) | — | proposed |
 | [alliance-commitment](#alliance-commitment) | Commitment to alliances such as NATO: weaker / stronger | keep (kept-action) | — | proposed |
 | [ally-burden](#ally-burden) | Share of defense costs carried by allies: smaller / larger | keep | — | proposed |
 | [invasion-aid](#invasion-aid) | Military aid to countries defending against invasion: less / more | keep (kept-input) | — | proposed |
 | [arms-sales](#arms-sales) | Weapons sold to other countries: fewer / more | keep | — | proposed |
 | [nuclear-weapons](#nuclear-weapons) | Nuclear weapons in the world: fewer / more | keep | — | proposed |
-| [tariffs](#tariffs) | Tariffs on imported goods: lower / higher | merge (two-outcomes) | into manufacturing | proposed |
-| [trade-deals](#trade-deals) | Trade agreements that open foreign markets: fewer / more | reframe (two-outcomes) | American goods and crops sold abroad: fewer / more | proposed |
+| [tariffs](#tariffs) | Tariffs on imported goods: lower / higher | keep (kept-action) | — | provisional |
+| [exports](#exports) | American goods and crops sold abroad: fewer / more | keep | — | provisional |
 | [rival-dependence](#rival-dependence) | Dependence on rival powers for critical goods: less / more | keep | — | proposed |
 | [china-cooperation](#china-cooperation) | Cooperation with China: less / more | keep (kept-action) | — | proposed |
 | [sanctions](#sanctions) | Use of economic sanctions: less / more | keep (kept-action) | — | proposed |
-| [institutions](#institutions) | US participation in international institutions: less / more | reword (kept-action) | US participation in the United Nations and similar bodies: less / more | proposed |
-| [climate-agreements](#climate-agreements) | US commitment to international climate agreements: weaker / stronger | merge (outcome-beneath) | into emissions | proposed |
+| [institutions](#institutions) | US participation in the United Nations and similar bodies: less / more | keep (kept-action) | — | provisional |
 | [foreign-aid](#foreign-aid) | Aid for health, food and disaster relief abroad: less / more | keep (kept-input) | — | proposed |
-| [rights-pressure](#rights-pressure) | Pressure on governments that abuse human rights: less / more | keep (kept-action) | — | proposed |
+| [rights-pressure](#rights-pressure) | Pressure on other governments over human rights: less / more | keep (kept-action) | — | provisional |
 | [preventable-deaths](#preventable-deaths) | Deaths from preventable disease worldwide: fewer / more | keep | — | proposed |
-| [pandemic-readiness](#pandemic-readiness) | Readiness for the next pandemic: lower / higher | retag | levels: federal, international → state, federal, international | proposed |
-| [cyber-defense](#cyber-defense) | Defenses against cyberattacks and foreign election interference: weaker / stronger | split | Defenses against cyberattacks: weaker / stronger; Foreign interference in US elections: less / more | proposed |
+| [pandemic-readiness](#pandemic-readiness) | Readiness for the next pandemic: lower / higher | keep | — | provisional |
+| [cyber-defense](#cyber-defense) | Defenses against cyberattacks: weaker / stronger | keep | — | provisional |
+| [election-interference](#election-interference) | Foreign interference in US elections: less / more | keep | — | provisional |
 | [drug-trafficking](#drug-trafficking) | Drugs trafficked into the United States: fewer / more | keep | — | proposed |
 | [terror-risk](#terror-risk) | Risk of terrorist attacks on Americans: lower / higher | keep | — | proposed |
+| [israel-support](#israel-support) | US support for Israel: less / more | keep (kept-action) | — | provisional |
+| [great-power-war](#great-power-war) | Risk of war with China or Russia: lower / higher | keep | — | provisional |
+| [military-readiness](#military-readiness) | Readiness of the US military: lower / higher | keep | — | provisional |
+| [hard-drug-penalties](#hard-drug-penalties) | not in the catalogue | keep (kept-action) | Criminal penalties for possessing hard drugs: lower / higher | proposed |
+| [school-gender-identity](#school-gender-identity) | not in the catalogue | keep (kept-action) | Schools going by gender identity for names and restrooms: fewer / more | proposed |
+| [insurance-premiums](#insurance-premiums) | not in the catalogue | keep | Monthly cost of health insurance: lower / higher | proposed |
+| [gas-prices](#gas-prices) | not in the catalogue | keep | Gasoline prices: lower / higher | proposed |
+| [court-changes](#court-changes) | not in the catalogue | keep (kept-structure) | Changes to the Supreme Court’s size and justices’ terms: fewer / more | proposed |
+| [unauthorized-residents](#unauthorized-residents) | not in the catalogue | drop | People living in the United States without authorization: fewer / more | proposed |
+| [online-falsehoods](#online-falsehoods) | not in the catalogue | drop | False information spread online: less / more | proposed |
+| [global-hunger](#global-hunger) | not in the catalogue | keep | Hunger and extreme poverty worldwide: less / more | proposed |
+| [foreign-ownership](#foreign-ownership) | not in the catalogue | keep | Foreign ownership of US land and companies: less / more | proposed |
 
 ## Records
 
@@ -174,19 +211,20 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 
 ### infill
 
-**Now:** New building in existing neighborhoods: less / more — local — Housing, Getting around
+**Now:** New building in existing neighborhoods: less / more — local, state — Housing, Getting around
 
-**Kind:** outcome. **Agreement:** contested. **Confidence:** medium. **Status:** proposed.
+**Kind:** outcome. **Agreement:** contested. **Confidence:** medium. **Status:** provisional.
 
 - Less: Residents who want their street to stay as it is and worry about parking, traffic, crowding or being priced out.
 - More: People who want more homes and shops close to jobs and transit, in places that already have streets and services.
 
-**Checks failed:** level
-- level: State legislatures now set rules for what may be built in existing neighborhoods, so state offices can move it and the state tag is missing.
+**Checks failed:** none
 
-**Verdict:** retag. Each side answers 'why' with the neighborhood itself, so the dispute lives here and the wording stays. Only the missing state tag changes.
+**Verdict:** keep. Each side answers 'why' with the neighborhood itself, so the dispute lives here and the wording stays. Only the missing state tag changes.
 
-**Proposed `infill`:** New building in existing neighborhoods: less / more — contested — local, state — Housing, Getting around
+**Was:** The same wording, tagged local.
+
+**Changed without the owner’s decision:** Level tags changed to local, state on 28 Nov 2026, as the first reader proposed. The owner has not decided.
 
 ### unsheltered
 
@@ -216,30 +254,58 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 
 **Question for the owner:** Small landlords who want it to be quicker to remove a tenant who does not pay have no dimension, and I am unsure how common that concern is among voters. Is it a candidate?
 
-### camping-enforcement
+### public-camps
 
-**Now:** Enforcement against camping in public places: less / more — local — Homelessness, Crime and safety
+**Now:** Tents and camps in parks and on sidewalks: fewer / more — local, state — Homelessness, Crime and safety
 
-**Kind:** action. **Agreement:** contested. **Confidence:** low. **Status:** proposed.
+**Kind:** outcome. **Agreement:** shared. **Confidence:** medium. **Status:** provisional.
 
-- Less: People who think fining or jailing someone with nowhere to go is cruel and makes it harder for them to get housed.
-- More: Residents and shop owners who want parks and sidewalks clear, safe and usable by everyone.
+- Fewer: Nearly everyone: residents and businesses who want parks and sidewalks usable, and people who do not want anyone to have to live in a tent.
+- More: Almost no one.
 
-**Checks failed:** condition, level
-- condition: Enforcement is something government does. What people live with is camps in public places, and people being punished for sleeping outside.
-- level: Several states have passed statewide camping rules, so state offices can move it and the state tag is missing.
+**Checks failed:** none
 
-**Verdict:** split (two-outcomes). Asked why, one side names usable parks and sidewalks and the other names people not being punished for having nowhere to go, so each protects a different outcome. Access fails because no one wants camping made easier as an end.
+**Verdict:** keep. It can be counted and names no cause, route or group of people. Fewer tents could come from housing or from clearing, but the catalogue names both of those beside it (unsheltered, camping-penalties), so what is left here is the state of public places, and ranking carries the dispute.
 
-**Proposed `public-camps`:** Tents and camps in parks and on sidewalks: fewer / more — shared — local, state — Homelessness, Crime and safety
+**Was:** `camping-enforcement` — Enforcement against camping in public places: less / more (local). The first reader proposed: split to “Tents and camps in parks and on sidewalks: fewer / more”; “People fined or jailed for sleeping outside: fewer / more”.
 
-**Proposed `camping-penalties`:** People fined or jailed for sleeping outside: fewer / more — shared — local, state — Homelessness, Police and courts
+**Changed without the owner’s decision:** Changed on the assistant's judgment on 28 Nov 2026 and read by a second assessor. The owner has not decided.
 
-**Where people land:** Less: camping-penalties, fewer. More: public-camps, fewer.
+### camping-penalties
 
-**Loses:** The yes-or-no question people vote on in camping measures leaves the catalogue. Someone who wants the rules enforced as a matter of order has only the outcome to choose.
+**Now:** People fined or jailed for camping in public: fewer / more — local, state — Homelessness, Police and courts
 
-**Question for the owner:** METHOD.md step 4 uses this as its example of one shared outcome, which would mean merging into unsheltered. I split because moving a camp satisfies one side without housing anyone; should it merge instead?
+**Kind:** outcome. **Agreement:** shared. **Confidence:** low. **Status:** provisional.
+
+- Fewer: People who think nobody should be punished for having nowhere to sleep, and that fines and jail make it harder to get housed.
+- More: Almost no one.
+
+**Checks failed:** none
+
+**Verdict:** keep. It is a count of people something is done to, in plain words, and the other half of the pair with public-camps. The wording passes every check. My doubt is about the common flag, not the words; see the question.
+
+**Question for the owner:** common: my own call is contested, not shared. People who want camping bans enforced would, I think, choose "More", as with people in prison and deportations, which carry no flag. This record says shared only because the check refuses a record that differs from the catalogue flag. I did not look up numbers.
+
+**Was:** `camping-enforcement` — Enforcement against camping in public places: less / more (local). The first reader proposed: split to “Tents and camps in parks and on sidewalks: fewer / more”; “People fined or jailed for sleeping outside: fewer / more”.
+
+**Changed without the owner’s decision:** Changed on the assistant's judgment on 28 Nov 2026 and read by a second assessor. The owner has not decided.
+
+### home-values
+
+**Now:** Value of homes people already own: lower / higher — local, state — Housing, Cost of living
+
+**Kind:** outcome. **Agreement:** shared. **Confidence:** medium. **Status:** provisional.
+
+- Lower: Almost no one.
+- Higher: Homeowners, who count on the home as their savings and want it to hold or gain value.
+
+**Checks failed:** none
+
+**Verdict:** keep. It gives owners the side of the housing dispute that housing-cost states for buyers and renters, in owners' words. The two are a mirror pair, so it passes distinct, and the ranking between them carries the disagreement.
+
+**Question for the owner:** Renters and would-be buyers who want prices to fall may choose 'Lower' even in these words; I judge too few, but am not sure. If testing shows they do, the common flag should go. Is 'Cost of living' the right topic for a higher value?
+
+**Changed without the owner’s decision:** Added on 28 Nov 2026 from a gap the first run reported. Drafted by one assessor and read by a second. The owner has not decided.
 
 ### property-tax
 
@@ -256,41 +322,43 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 
 ### local-spending
 
-**Now:** Local government spending on services: less / more — local — Government spending, Taxes
+**Now:** Local government spending: less / more — local — Government spending, Taxes
 
-**Kind:** input. **Agreement:** contested. **Confidence:** medium. **Status:** proposed.
+**Kind:** input. **Agreement:** contested. **Confidence:** medium. **Status:** provisional.
 
-- Less: People who think local government spends too much or wastes it and want a leaner budget.
-- More: People who want better-funded local services and accept that they cost more.
+- Less: People who think city, county and school government costs too much and wastes money, who want smaller budgets and expect lower taxes to follow.
+- More: People who think city, county and school services are underfunded and want more put into them, though many would call it investment before they called it spending.
 
 **Checks failed:** condition
-- condition: Spending is money put in, not how things turn out.
+- condition: Spending is money put in. The amount is what people argue about, so it is kept as an input.
 
-**Verdict:** keep (kept-input). The size of the local budget is itself what the two sides disagree about. No single outcome sits beneath it, because the money buys many different services.
+**Verdict:** keep (kept-input). The size of the budget is argued over for itself at this level, so it is kept as an input. 'Spending' is the plain word for it. It is the word of the Less side more than of the More side, but no neutral word is plainer.
 
-**Question for the owner:** 'On services' may lean toward the 'more' end, since people who want less would say they are cutting waste, not services. Would 'Local government spending' be fairer?
+**Was:** `local-spending` — Local government spending on services: less / more (local). The first reader proposed: keep.
+
+**Changed without the owner’s decision:** Changed on the assistant's judgment on 28 Nov 2026 and read by a second assessor. The owner has not decided.
 
 ### utility-bills
 
-**Now:** Water, trash and power bills: lower / higher — local, state — Cost of living, Energy
+**Now:** Water and trash bills: lower / higher — local, state — Cost of living, Energy
 
-**Kind:** experience. **Agreement:** shared. **Confidence:** low. **Status:** proposed.
+**Kind:** experience. **Agreement:** shared. **Confidence:** medium. **Status:** proposed.
 
-- Lower: Nearly every household that pays these bills, most of all those on low or fixed incomes.
+- Lower: Nearly every household that pays these bills, who want them to take less of the monthly budget.
 - Higher: Almost no one.
 
-**Checks failed:** distinct
-- distinct: Power bills are already named by energy-bills, so a person shown both at state level ranks the same bill twice.
+**Checks failed:** level
+- level: Water and trash rates are set by city councils, county boards and local districts. State elections are not argued over them, and state regulators of private water companies are not a listed office.
 
-**Verdict:** reword (wording). It is a shared condition. Merging would leave water and trash bills with nowhere to go, so the smallest change is to take out the part energy-bills already names.
+**Verdict:** retag. The wording is a plain shared condition and no longer overlaps energy-bills. Two tags are left over from the wider wording: the energy topic, which water and trash are not, and the state level, where no listed office commonly sets these rates.
 
-**Proposed `utility-bills`:** Water and trash bills: lower / higher — shared — local, state — Cost of living
+**Proposed `utility-bills`:** Water and trash bills: lower / higher — shared — local — Cost of living
 
-**Where people land:** Lower: utility-bills, lower, for water and trash; energy-bills, lower, for power. Higher: utility-bills, higher.
+**Question for the owner:** The energy topic is plainly wrong. The state level is closer: keep it if you count state utility commissions that approve private water companies' rates.
 
-**Loses:** Power bills leave the local list, although many towns own their electric utility and energy-bills is not tagged local.
+**Was:** `utility-bills` — Water, trash and power bills: lower / higher (local, state). The first reader proposed: reword to “Water and trash bills: lower / higher”.
 
-**Question for the owner:** Should power stay here because councils set rates in towns that own their utility, or should energy-bills gain the local tag instead? Keeping it as it is was the other defensible answer.
+**Note:** Changed on the assistant's judgment on 28 Nov 2026 and read by a second assessor. The owner has not decided.
 
 ### local-business
 
@@ -417,39 +485,41 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 
 ### prison-population
 
-**Now:** People in prison: fewer / more — state, federal — Police and courts, Government spending
+**Now:** People in prison: fewer / more — local, state, federal — Police and courts, Government spending
 
-**Kind:** outcome. **Agreement:** contested. **Confidence:** low. **Status:** proposed.
+**Kind:** outcome. **Agreement:** contested. **Confidence:** low. **Status:** provisional.
 
 - Fewer: People who think the country locks up too many, at too high a cost to families and budgets.
 - More: People who think too many offenders avoid prison and that locking them up keeps others safe.
 
-**Checks failed:** level
-- level: District attorneys decide who is charged with crimes that carry prison, so a local office can move it and the local tag is missing.
+**Checks failed:** none
 
-**Verdict:** retag. It is a countable condition and the wording passes. Only the local tag is missing, because elections for district attorney turn on exactly this.
-
-**Proposed `prison-population`:** People in prison: fewer / more — contested — local, state, federal — Police and courts, Government spending
+**Verdict:** keep. It is a countable condition and the wording passes. Only the local tag is missing, because elections for district attorney turn on exactly this.
 
 **Question for the owner:** I am unsure how many voters would choose 'more people in prison' as a want. Also, as with 'Abortions', the count cannot tell fewer prisoners because of less crime from fewer because of leniency; does it need rewording?
 
+**Was:** The same wording, tagged state, federal.
+
+**Changed without the owner’s decision:** Level tags changed to local, state, federal on 28 Nov 2026, as the first reader proposed. The owner has not decided.
+
 ### sentence-length
 
-**Now:** Time served for serious crimes: less / more — state, federal — Police and courts, Crime and safety
+**Now:** Time served for serious crimes: less / more — local, state, federal — Police and courts, Crime and safety
 
-**Kind:** outcome. **Agreement:** contested. **Confidence:** low. **Status:** proposed.
+**Kind:** outcome. **Agreement:** contested. **Confidence:** low. **Status:** provisional.
 
 - Less: People who think very long sentences make no one safer and that people who have changed should get out sooner.
 - More: People who think those who commit serious crimes get out too soon.
 
-**Checks failed:** level
-- level: District attorneys choose charges, plea offers and sentence add-ons, so a local office can move it and the local tag is missing.
+**Checks failed:** none
 
-**Verdict:** retag. It is a countable condition, and 'serious' keeps it to one thing by leaving lesser crimes to prison-population. Only the local tag is missing.
-
-**Proposed `sentence-length`:** Time served for serious crimes: less / more — contested — local, state, federal — Police and courts, Crime and safety
+**Verdict:** keep. It is a countable condition, and 'serious' keeps it to one thing by leaving lesser crimes to prison-population. Only the local tag is missing.
 
 **Question for the owner:** I am unsure a sizeable group wants less time served once the wording says 'serious crimes'. If not, this is shared and the word 'serious' has decided the answer.
+
+**Was:** The same wording, tagged state, federal.
+
+**Changed without the owner’s decision:** Level tags changed to local, state, federal on 28 Nov 2026, as the first reader proposed. The owner has not decided.
 
 ### reoffending
 
@@ -468,23 +538,22 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 
 ### gun-harm
 
-**Now:** Deaths and injuries from firearms: fewer / more — state, federal — Guns, Crime and safety
+**Now:** Deaths and injuries from firearms: fewer / more — local, state, federal — Guns, Crime and safety
 
-**Kind:** outcome. **Agreement:** shared. **Confidence:** medium. **Status:** proposed.
+**Kind:** outcome. **Agreement:** shared. **Confidence:** medium. **Status:** provisional.
 
 - Fewer: Nearly everyone, on both sides of the argument about guns.
 - More: Almost no one.
 
-**Checks failed:** level
-- level: Mayors, sheriffs and district attorneys move shootings in their own cities and counties, so the local tag is missing.
+**Checks failed:** none
 
-**Verdict:** retag. It is a countable outcome almost everyone wants lower. Only the local tag is missing, because city and county offices move shootings without touching gun law.
-
-**Proposed `gun-harm`:** Deaths and injuries from firearms: fewer / more — shared — local, state, federal — Guns, Crime and safety
+**Verdict:** keep. It is a countable outcome almost everyone wants lower. Only the local tag is missing, because city and county offices move shootings without touching gun law.
 
 **Question for the owner:** Should this count suicides? In 2024 about 62% of US gun deaths were suicides and 35% homicides, so “gun violence” as most people hear it names the smaller part. Gun owners may also read “from firearms” as blaming the tool.
 
-**Owner’s decision:** Owner asked for deaths due to gun violence to be assessed; this dimension already covers it.
+**Was:** The same wording, tagged state, federal.
+
+**Changed without the owner’s decision:** Level tags changed to local, state, federal on 28 Nov 2026, as the first reader proposed. The owner has not decided.
 
 **Evidence:** https://www.pewresearch.org/chart/suicides-accounted-for-around-6-in-10-u-s-gun-deaths-in-2024/
 
@@ -504,6 +573,69 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 **Question for the owner:** Carrying a gun in public was folded into getting one, yet it is argued over in its own right in many states and has no dimension. Is it a candidate?
 
 **Owner’s decision:** Owner agreed to “Getting a firearm: harder / easier”.
+
+### death-penalty
+
+**Now:** Use of the death penalty: less / more — state, federal — Police and courts, Rights and equal treatment, Crime and safety
+
+**Kind:** action. **Agreement:** contested. **Confidence:** medium. **Status:** provisional.
+
+- Less: People who think the state should not kill, or who fear executing an innocent person, and want it used rarely or ended.
+- More: People who think the worst murderers deserve it and want it kept, brought back or carried out more often.
+
+**Checks failed:** condition
+- condition: Sentencing people to death and executing them is something government does.
+
+**Verdict:** keep (kept-action). An action, but one that people want or oppose by name. Asked why, each side answers with the penalty itself, and what they protect cannot be counted side by side. Both ends read the way their supporters speak.
+
+**Question for the owner:** Kept as an action argued over by name. The other course is two-outcomes, but I find no countable outcome for either side. Separately, district attorneys decide whether to seek it and some of their elections turn on it: should local be tagged?
+
+**Changed without the owner’s decision:** Added on 28 Nov 2026 from a gap the first run reported. Drafted by one assessor and read by a second. The owner has not decided.
+
+### marijuana-access
+
+**Now:** Getting marijuana legally: harder / easier — local, state, federal — Addiction and mental health, Police and courts, Rights and equal treatment
+
+**Kind:** experience. **Agreement:** contested. **Confidence:** medium. **Status:** provisional.
+
+- Harder: People who think legal marijuana has spread too far and worry about teenage use, addiction and impaired driving.
+- Easier: People who use it, or think adults should be free to, and want legal shops or medical supply within reach.
+
+**Checks failed:** none
+
+**Verdict:** keep. The access itself is what each side wants moved, and each would say its sentence as its own. "Legally" keeps the question off the illegal market. States decide, cities and local measures decide on shops, and federal law still bars it.
+
+**Changed without the owner’s decision:** Added on 28 Nov 2026 from a gap the first run reported. Drafted by one assessor and read by a second. The owner has not decided.
+
+### public-carry
+
+**Now:** Carrying a firearm in public: harder / easier — state — Guns, Rights and equal treatment, Crime and safety
+
+**Kind:** experience. **Agreement:** contested. **Confidence:** high. **Status:** provisional.
+
+- Harder: People who feel less safe with more guns in shops, streets and crowds, and want carrying to take a permit and training.
+- Easier: Gun owners who want to protect themselves away from home without permits, fees and waiting.
+
+**Checks failed:** none
+
+**Verdict:** keep. Each side says its sentence as its own, and carrying is a different thing from getting: many people accept ownership and differ on carrying. It fills the gap the firearm-access record named. States set carry rules.
+
+**Changed without the owner’s decision:** Added on 28 Nov 2026 from a gap the first run reported. Drafted by one assessor and read by a second. The owner has not decided.
+
+### scam-losses
+
+**Now:** People who lose money to scams: fewer / more — state, federal — Technology and privacy, Crime and safety, Aging and retirement
+
+**Kind:** outcome. **Agreement:** shared. **Confidence:** high. **Status:** provisional.
+
+- Fewer: Nearly everyone, older people and their families most of all, who want people kept from being cheated out of their money.
+- More: Almost no one.
+
+**Checks failed:** none
+
+**Verdict:** keep. A count of people, plainly worded, with no law or route in it. Scams reach people by phone and screen and are not what property-crime brings to mind. State attorneys general and Congress act on it directly.
+
+**Changed without the owner’s decision:** Added on 28 Nov 2026 from a gap the first run reported. Drafted by one assessor and read by a second. The owner has not decided.
 
 ### car-free-trips
 
@@ -550,19 +682,20 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 
 ### road-condition
 
-**Now:** Roads and bridges in poor repair: fewer / more — local, state — Getting around, Government spending
+**Now:** Roads and bridges in poor repair: fewer / more — local, state, federal — Getting around, Government spending
 
-**Kind:** outcome. **Agreement:** shared. **Confidence:** medium. **Status:** proposed.
+**Kind:** outcome. **Agreement:** shared. **Confidence:** medium. **Status:** provisional.
 
 - Fewer: Nearly everyone who drives, rides or depends on deliveries.
 - More: Almost no one.
 
-**Checks failed:** level
-- level: Federal highway and bridge money pays for much of the repair work, so Congress and the president can move it and the federal tag is missing.
+**Checks failed:** none
 
-**Verdict:** retag. It is a countable outcome almost everyone wants lower. Only the federal tag is missing.
+**Verdict:** keep. It is a countable outcome almost everyone wants lower. Only the federal tag is missing.
 
-**Proposed `road-condition`:** Roads and bridges in poor repair: fewer / more — shared — local, state, federal — Getting around, Government spending
+**Was:** The same wording, tagged local, state.
+
+**Changed without the owner’s decision:** Level tags changed to local, state, federal on 28 Nov 2026, as the first reader proposed. The owner has not decided.
 
 ### traffic-deaths
 
@@ -594,17 +727,20 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 
 **Now:** Say parents have over what their children are taught: less / more — local, state — Schools, Families and children, Who holds power
 
-**Kind:** structure. **Agreement:** contested. **Confidence:** medium. **Status:** proposed.
+**Kind:** experience. **Agreement:** contested. **Confidence:** low. **Status:** provisional.
 
-- Less: People who want teachers and elected school boards to settle lessons, so that one family's objection does not narrow what every child learns.
-- More: Parents who want to see what is taught and to refuse or change lessons for their own children, most often on sex, gender, race and religion.
+- Less: People who think trained teachers should decide what is taught, and that pressure from some parents is narrowing what every child learns.
+- More: Parents and others who think families, not school staff, should have the last word on what children are taught about values, history and sex.
 
-**Checks failed:** condition
-- condition: It names who decides what is taught, parents or school staff, which is a question of who holds a power.
+**Checks failed:** none
 
-**Verdict:** keep (kept-structure). Each side answers 'why' with the say itself: whose call it is. Neither end uses a loaded word, so the structure is kept as worded.
+**Verdict:** keep. It names how much say a person has, not a law, and reads plainly after either end word. The "more" side says it in exactly these words. The "less" side exists, but I chose between passing and failing fair, and passed it narrowly.
 
-**Question for the owner:** Would the first side accept 'less say for parents' as its own aim, or would it say 'teachers decide'? The item also sits close to school-material-limits; the two records should be read side by side.
+**Question for the owner:** "Their children" is the "more" side's framing: the "less" side objects to some parents deciding for everyone's children, and may not own "less say for parents over what their children are taught". Would "over what schools teach" be fairer? I am also unsure how many would pick "less" in these words.
+
+**Was:** `parent-say` — Say parents have over what their children are taught: less / more (local, state). The first reader proposed: keep.
+
+**Changed without the owner’s decision:** Changed on the assistant's judgment on 28 Nov 2026 and read by a second assessor. The owner has not decided.
 
 ### school-funding
 
@@ -723,6 +859,75 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 
 **Question for the owner:** Like the old 'Abortions' count, 'less debt' cannot tell cheaper college from debt cancelled at public cost, and people who oppose cancellation may hesitate to choose it. Does that dispute need its own place?
 
+### school-safety
+
+**Now:** Violence, bullying and disruption in schools: less / more — local, state — Schools, Crime and safety
+
+**Kind:** outcome. **Agreement:** shared. **Confidence:** high. **Status:** provisional.
+
+- Less: Parents, students and teachers of every view, who want school to be safe and lessons not broken up.
+- More: Almost no one.
+
+**Checks failed:** none
+
+**Verdict:** keep. Three things are listed but nobody would answer differently for any of them. It names what happens in school and leaves out the route, so people who favour stricter discipline and people who favour other approaches can both choose it.
+
+**Changed without the owner’s decision:** Added on 28 Nov 2026 from a gap the first run reported. Drafted by one assessor and read by a second. The owner has not decided.
+
+### private-school-money
+
+**Now:** Public money for private school tuition: less / more — state — Schools, Government spending, Families and children
+
+**Kind:** input. **Agreement:** contested. **Confidence:** medium. **Status:** provisional.
+
+- Less: People who think public money belongs in public schools and should not pay for private or religious ones.
+- More: Families who want help paying for a private or religious school, and people who think the money should follow the child.
+
+**Checks failed:** condition
+- condition: It names money put in, not what a family gets or how things turn out.
+
+**Verdict:** keep (kept-input). Money, but people argue over this money itself, by name and on principle, so it is kept as an input. It is accurate and plain. Supporters' own framing is carried by school-choice.
+
+**Question for the owner:** "Public money for private schools" is the phrase opponents use; supporters say 'school choice'. I pass it as fair because it is accurate and school-choice states the other side. Does the owner accept the two as a mirror pair?
+
+**Changed without the owner’s decision:** Added on 28 Nov 2026 from a gap the first run reported. Drafted by one assessor and read by a second. The owner has not decided.
+
+### transgender-sports
+
+**Now:** Joining girls' and women's teams as a transgender athlete: harder / easier — state, federal — Rights and equal treatment, Schools, College and training
+
+**Kind:** experience. **Agreement:** contested. **Confidence:** low. **Status:** provisional.
+
+- Harder: People who think it is unfair or unsafe for girls and women to compete against athletes who were born male.
+- Easier: People who think transgender girls and women should be able to play on the teams that match who they are. They would pick this end, but not in these words.
+
+**Checks failed:** none
+
+**Verdict:** keep. This is the wording the second reader proposed after the earlier one failed fair. Nobody has assessed this wording itself.
+
+**Question for the owner:** The count form may be deliberate, as with 'Legal immigration'. There people do say they want more; here I judge no one says 'more transgender athletes'. Does the owner agree? Opponents may prefer 'kept off' to 'harder'.
+
+**Was:** `transgender-sports` — Transgender athletes on girls' and women's sports teams: fewer / more (state, federal)
+
+**Changed without the owner’s decision:** The second reader's reword was applied on the assistant's judgment on 28 Nov 2026. The owner has not decided.
+
+### child-online-harm
+
+**Now:** Harm to children online: less / more — state, federal — Families and children, Technology and privacy, Crime and safety
+
+**Kind:** outcome. **Agreement:** shared. **Confidence:** medium. **Status:** provisional.
+
+- Less: Parents and nearly everyone else, who want children kept from predators, bullying and material and apps that hurt them.
+- More: Almost no one.
+
+**Checks failed:** none
+
+**Verdict:** keep. It names what happens to children, not a law about platforms or age checks, and names no route. Asked why, people answer with the harm itself. State legislatures and Congress both act on it directly and candidates argue over it.
+
+**Question for the owner:** People agree on less harm but not on what counts as harm (predators and bullying, or also time on feeds, or certain content). The wording leaves that open. Is that acceptable for a shared mark?
+
+**Changed without the owner’s decision:** Added on 28 Nov 2026 from a gap the first run reported. Drafted by one assessor and read by a second. The owner has not decided.
+
 ### uninsured
 
 **Now:** People without health coverage: fewer / more — state, federal — Health care
@@ -753,21 +958,22 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 
 ### drug-prices
 
-**Now:** Prices for prescription drugs: lower / higher — federal — Health care, Cost of living, Aging and retirement
+**Now:** Prices for prescription drugs: lower / higher — state, federal — Health care, Cost of living, Aging and retirement
 
-**Kind:** outcome. **Agreement:** shared. **Confidence:** medium. **Status:** proposed.
+**Kind:** outcome. **Agreement:** shared. **Confidence:** medium. **Status:** provisional.
 
 - Lower: Nearly everyone who fills prescriptions, older people most of all, who want medicines to cost less.
 - Higher: Almost no one.
 
-**Checks failed:** level
-- level: State offices can move it too, through caps on what patients pay, drug price boards and what the state itself pays for medicines, and state is not tagged.
+**Checks failed:** none
 
-**Verdict:** retag. The wording passes every other check; only the level tags are short. Governors and legislatures act on drug prices directly, so the item belongs in a state list as well.
-
-**Proposed `drug-prices`:** Prices for prescription drugs: lower / higher — shared — state, federal — Health care, Cost of living, Aging and retirement
+**Verdict:** keep. The wording passes every other check; only the level tags are short. Governors and legislatures act on drug prices directly, so the item belongs in a state list as well.
 
 **Question for the owner:** Are the state levers strong enough to count as able to move it? If the level check means only the main lever-holder, this stays federal and the verdict becomes keep.
+
+**Was:** The same wording, tagged federal.
+
+**Changed without the owner’s decision:** Level tags changed to state, federal on 28 Nov 2026, as the first reader proposed. The owner has not decided.
 
 ### public-coverage
 
@@ -787,21 +993,22 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 
 ### rural-care
 
-**Now:** Distance to a hospital or clinic in rural areas: shorter / longer — state, federal — Farming and rural life, Health care
+**Now:** Distance to a hospital or clinic in rural areas: shorter / longer — local, state, federal — Farming and rural life, Health care
 
-**Kind:** outcome. **Agreement:** shared. **Confidence:** medium. **Status:** proposed.
+**Kind:** outcome. **Agreement:** shared. **Confidence:** medium. **Status:** provisional.
 
 - Shorter: People in small towns and on farms who want emergency and everyday care close to home.
 - Longer: Almost no one.
 
-**Checks failed:** level
-- level: County commissions and local ballot measures own and fund many rural hospitals and ambulance services, and local is not tagged.
+**Checks failed:** none
 
-**Verdict:** retag. The wording passes every other check; only the level tags are short. Counties often decide whether a rural hospital stays open, so the item belongs in a local list as well.
-
-**Proposed `rural-care`:** Distance to a hospital or clinic in rural areas: shorter / longer — shared — local, state, federal — Farming and rural life, Health care
+**Verdict:** keep. The wording passes every other check; only the level tags are short. Counties often decide whether a rural hospital stays open, so the item belongs in a local list as well.
 
 **Question for the owner:** Only some counties own a hospital or can raise a levy for one. Is that enough to tag local?
+
+**Was:** The same wording, tagged state, federal.
+
+**Changed without the owner’s decision:** Level tags changed to local, state, federal on 28 Nov 2026, as the first reader proposed. The owner has not decided.
 
 ### overdoses
 
@@ -818,19 +1025,20 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 
 ### mental-care
 
-**Now:** Mental health and addiction treatment within reach: less / more — local, state — Addiction and mental health, Health care, Homelessness
+**Now:** Mental health and addiction treatment within reach: less / more — local, state, federal — Addiction and mental health, Health care, Homelessness
 
-**Kind:** experience. **Agreement:** shared. **Confidence:** high. **Status:** proposed.
+**Kind:** experience. **Agreement:** shared. **Confidence:** high. **Status:** provisional.
 
 - Less: Almost no one.
 - More: People who need treatment and their families, who want it close by, affordable and without a long wait.
 
-**Checks failed:** level
-- level: Federal offices set what Medicaid and Medicare pay for treatment and the rule that insurers cover it like other care, and federal is not tagged.
+**Checks failed:** none
 
-**Verdict:** retag. The wording passes every other check; only the level tags are short. Federal health programmes are the largest payer for this treatment, so the item belongs in the federal list as well.
+**Verdict:** keep. The wording passes every other check; only the level tags are short. Federal health programmes are the largest payer for this treatment, so the item belongs in the federal list as well.
 
-**Proposed `mental-care`:** Mental health and addiction treatment within reach: less / more — shared — local, state, federal — Addiction and mental health, Health care, Homelessness
+**Was:** The same wording, tagged local, state.
+
+**Changed without the owner’s decision:** Level tags changed to local, state, federal on 28 Nov 2026, as the first reader proposed. The owner has not decided.
 
 ### abortion-access
 
@@ -876,6 +1084,53 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 **Checks failed:** none
 
 **Verdict:** keep. It is a count of deaths in plain words, and it names no cause or route. Every check passes.
+
+### minor-transition-treatment
+
+**Now:** Getting gender transition treatment before age 18: harder / easier — state, federal — Health care, Rights and equal treatment, Families and children
+
+**Kind:** experience. **Agreement:** contested. **Confidence:** medium. **Status:** provisional.
+
+- Harder: People who think children are too young for changes that may be permanent and should wait until they are adults.
+- Easier: Transgender young people, their parents and supporters, who want families and doctors to decide without the state in the way.
+
+**Checks failed:** none
+
+**Verdict:** keep. Each side answers 'why' with the access itself. "Gender transition treatment" sits between one side's "gender-affirming care" and the other's harsher terms, and "before age 18" avoids both "children" and "youth".
+
+**Changed without the owner’s decision:** Added on 28 Nov 2026 from a gap the first run reported. Drafted by one assessor and read by a second. The owner has not decided.
+
+### vaccine-opt-out
+
+**Now:** Opting out of required vaccines: harder / easier — state, federal — Health care, Rights and equal treatment, Schools, Families and children
+
+**Kind:** experience. **Agreement:** contested. **Confidence:** medium. **Status:** provisional.
+
+- Harder: People who want children in school and people in shared settings vaccinated, and worry about outbreaks when many opt out.
+- Easier: People who think parents and adults should decide for themselves, on religious, medical or personal grounds.
+
+**Checks failed:** none
+
+**Verdict:** keep. Each side says its sentence as its own, and each protects a different thing, so the dispute lives at the access. "Opting out" is plainer than "exemptions" and belongs to neither side.
+
+**Changed without the owner’s decision:** Added on 28 Nov 2026 from a gap the first run reported. Drafted by one assessor and read by a second. The owner has not decided.
+
+### pregnancy-support
+
+**Now:** Help for women continuing an unplanned pregnancy: less / more — state, federal — Pregnancy and abortion, Families and children, Health care
+
+**Kind:** experience. **Agreement:** shared. **Confidence:** medium. **Status:** provisional.
+
+- Less: Almost no one.
+- More: People who oppose abortion and want mothers supported, and people who back abortion rights and want no woman left in hardship whichever way she decides.
+
+**Checks failed:** none
+
+**Verdict:** keep. Named as what a woman gets, not as a programme, and it does not say who gives the help or how. Both sides of the abortion dispute can choose it for their own reasons, and it is not a way of stating either end of abortion-access.
+
+**Question for the owner:** "Help" is left open. People who would cut public aid may read it as government money and choose 'Less', as they can for family-support, which has no common flag. I judge that few would here. Does the owner want the two treated alike?
+
+**Changed without the owner’s decision:** Added on 28 Nov 2026 from a gap the first run reported. Drafted by one assessor and read by a second. The owner has not decided.
 
 ### air-pollution
 
@@ -933,21 +1188,22 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 
 ### water-supply
 
-**Now:** Risk of water shortages for farms and towns: lower / higher — state — Farming and rural life, Air, water and land, Disaster readiness
+**Now:** Risk of water shortages for farms and towns: lower / higher — local, state, federal — Farming and rural life, Air, water and land, Disaster readiness
 
-**Kind:** outcome. **Agreement:** shared. **Confidence:** medium. **Status:** proposed.
+**Kind:** outcome. **Agreement:** shared. **Confidence:** medium. **Status:** provisional.
 
 - Lower: Farmers, ranchers and town residents in dry regions who want to be able to count on water.
 - Higher: Almost no one.
 
-**Checks failed:** level
-- level: Federal offices run the large western dams and river systems, and city and county offices run local water systems, yet only state is tagged.
+**Checks failed:** none
 
-**Verdict:** retag. The wording passes every other check; only the level tags are short. Water is stored, shared out and delivered by all three levels, so the item belongs in each list.
-
-**Proposed `water-supply`:** Risk of water shortages for farms and towns: lower / higher — shared — local, state, federal — Farming and rural life, Air, water and land, Disaster readiness
+**Verdict:** keep. The wording passes every other check; only the level tags are short. Water is stored, shared out and delivered by all three levels, so the item belongs in each list.
 
 **Question for the owner:** Many local water districts have their own elected boards, which are not in the list of local offices. Tag local anyway, or only state and federal?
+
+**Was:** The same wording, tagged state.
+
+**Changed without the owner’s decision:** Level tags changed to local, state, federal on 28 Nov 2026, as the first reader proposed. The owner has not decided.
 
 ### disaster-readiness
 
@@ -977,25 +1233,22 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 
 **Verdict:** keep. It is a measured amount. People who doubt climate policy do not want emissions higher; they rank other things above it, which the ranking step carries.
 
-### clean-power
+### wind-solar
 
-**Now:** Electricity from low-carbon sources: less / more — state, federal — Energy, Climate
+**Now:** Electricity from wind and solar: less / more — state, federal — Energy, Climate
 
-**Kind:** outcome. **Agreement:** shared. **Confidence:** low. **Status:** proposed.
+**Kind:** outcome. **Agreement:** contested. **Confidence:** medium. **Status:** provisional.
 
-- Less: Almost no one wants less of it as such. People who oppose wind and solar farms want cheaper, steadier power or more coal and gas, and many of them favor nuclear, which is low-carbon.
-- More: People worried about climate change and dirty air, who want more power from wind, sun, water and nuclear plants.
+- Less: People who see wind and solar as unreliable, propped up with public money and hard on the landscape, and who want power from gas, coal or nuclear instead.
+- More: People who want cleaner power and lower emissions, and people who see wind and solar as the cheapest new power and a source of jobs.
 
-**Checks failed:** distinct
-- distinct: 'Low-carbon' defines the item by its effect on emissions, and emissions already names that end, which both sides share.
+**Checks failed:** none
 
-**Verdict:** merge (outcome-beneath) into `emissions`. Supporters answer 'why' with lower emissions and cleaner air, which have their own dimensions, so ranking this beside them counts one concern twice. The other side's wishes sit in oil-gas, energy-bills and grid-outages.
+**Verdict:** keep. It is a share of electricity that can be counted, and both ends are wanted by name. It is partly a means to lower emissions and lower bills, but not purely: each side also wants or opposes these sources for themselves.
 
-**Where people land:** Less: oil-gas, more, or energy-bills, lower, for the few who chose it. More: emissions, lower.
+**Was:** `clean-power` — Electricity from low-carbon sources: less / more (state, federal). The first reader proposed: merge into `emissions`.
 
-**Loses:** The dispute about which power plants to build leaves the catalogue, along with the words 'clean energy' that people look for. Someone who wants wind, solar or nuclear for jobs or independence has no direct place.
-
-**Question for the owner:** I am unsure how many people want less wind and solar as such. If that group is sizeable, the item should stay, perhaps as 'Electricity from wind and solar: less / more', which would be contested.
+**Changed without the owner’s decision:** Changed on the assistant's judgment on 28 Nov 2026 and read by a second assessor. The owner has not decided.
 
 ### oil-gas
 
@@ -1027,21 +1280,22 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 
 ### grid-outages
 
-**Now:** Power outages: fewer / more — state — Energy, Disaster readiness
+**Now:** Power outages: fewer / more — state, federal — Energy, Disaster readiness
 
-**Kind:** outcome. **Agreement:** shared. **Confidence:** medium. **Status:** proposed.
+**Kind:** outcome. **Agreement:** shared. **Confidence:** medium. **Status:** provisional.
 
 - Fewer: Nearly everyone, above all people who depend on power for heat, cooling or medical equipment.
 - More: Almost no one.
 
-**Checks failed:** level
-- level: Federal offices set the reliability rules for the long-distance grid and pay for part of its upkeep, and federal is not tagged.
+**Checks failed:** none
 
-**Verdict:** retag. The wording passes every other check; only the level tags are short. The other energy dimensions carry the federal level for the same powers, so this one should too.
-
-**Proposed `grid-outages`:** Power outages: fewer / more — shared — state, federal — Energy, Disaster readiness
+**Verdict:** keep. The wording passes every other check; only the level tags are short. The other energy dimensions carry the federal level for the same powers, so this one should too.
 
 **Question for the owner:** Cities that own their electric utility can move it too. Should local be tagged, as it is for power bills in utility-bills?
+
+**Was:** The same wording, tagged state.
+
+**Changed without the owner’s decision:** Level tags changed to state, federal on 28 Nov 2026, as the first reader proposed. The owner has not decided.
 
 ### low-pay
 
@@ -1058,48 +1312,40 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 
 ### worker-power
 
-**Now:** Bargaining power workers have with employers: less / more — state, federal — Jobs and pay, Economic fairness
+**Now:** Labor unions: weaker / stronger — state, federal — Jobs and pay, Economic fairness
 
-**Kind:** experience. **Agreement:** contested. **Confidence:** low. **Status:** proposed.
+**Kind:** outcome. **Agreement:** contested. **Confidence:** high. **Status:** provisional.
 
-- Less: Employers and people who think unions raise costs and take away a worker’s own choice; they would say they want weaker unions, not less power for workers.
-- More: Union members and other workers who want more leverage over pay, hours and conditions.
+- Weaker: People who think unions raise costs, protect poor workers and take dues from people who did not choose to join, and want them to have less hold over workplaces and government.
+- Stronger: Union members and people who think workers get better pay and treatment when they bargain together, and want unions to have more members and more leverage.
 
-**Checks failed:** fair
-- fair: "Bargaining power workers have" is the labor side’s way of putting it. The people at the other end oppose union power and would not say they want workers to have less.
+**Checks failed:** none
 
-**Verdict:** reword (wording). The dispute people actually have is about unions, and both sides would accept weaker and stronger unions as a statement of what they want. The current wording gives only one side’s view of the same thing.
+**Verdict:** keep. How strong unions are is a state of the world, not a law, and each side says its end in these words. Asked why, each side answers with the unions themselves, so the disagreement lives here.
 
-**Proposed `worker-power`:** Labor unions: weaker / stronger — contested — state, federal — Jobs and pay, Economic fairness
+**Was:** `worker-power` — Bargaining power workers have with employers: less / more (state, federal). The first reader proposed: reword to “Labor unions: weaker / stronger”.
 
-**Where people land:** Less: worker-power, weaker. More: worker-power, stronger.
-
-**Loses:** Bargaining power that does not run through a union, such as freedom to change jobs, no longer has a place.
-
-**Question for the owner:** Is the less end really chosen by a sizeable group, and is it about unions as I assume? If unions is right, should the id change because the meaning has narrowed?
+**Changed without the owner’s decision:** Changed on the assistant's judgment on 28 Nov 2026 and read by a second assessor. The owner has not decided.
 
 ### licensing
 
-**Now:** Licenses and rules needed to work or run a business: fewer / more — state — Business and regulation, Jobs and pay
+**Now:** Kinds of work and business that take a license: fewer / more — state — Business and regulation, Jobs and pay
 
-**Kind:** action. **Agreement:** contested. **Confidence:** low. **Status:** proposed.
+**Kind:** action. **Agreement:** contested. **Confidence:** low. **Status:** provisional.
 
-- Fewer: Tradespeople, small-business owners and people who moved states and had to qualify again, who want less standing between them and earning a living.
-- More: People who want anyone doing skilled or risky work checked first, and established trades guarding their standards; I am unsure many would choose this as a want.
+- Fewer: People kept out of a trade by fees, courses and exams, small business owners, and people who think many licenses protect insiders more than customers.
+- More: People in licensed trades who see the license as a standard, and people who want those who do risky work vetted first. Under this wording, also people who want businesses held to more rules in general.
 
-**Checks failed:** condition, level
-- condition: Licenses and rules are law. What people live with is how hard it is to start working in a trade or open a business.
-- level: Cities and counties issue business licenses, so local is missing.
+**Checks failed:** condition
+- condition: Licenses and rules are laws. They are kept because the things each side protects cannot both be counted.
 
-**Verdict:** reframe (access). The licenses limit something people do, so the access pattern applies as it did for firearms. The id changes because fewer licenses was the first end and harder is now the first end.
+**Verdict:** keep (kept-action). This is the wording the second reader proposed after the earlier one failed plain and distinct. Nobody has assessed this wording itself.
 
-**Proposed `trade-entry`:** Starting a trade or opening a business: harder / easier — contested — local, state — Business and regulation, Jobs and pay — written out as “Harder to start a trade or open a business”
+**Question for the owner:** I am unsure a sizeable group would choose 'More' once 'rules' is gone; if not, this is shared toward 'Fewer'. The other route is two outcomes. And if you read 'licenses needed to work' as an experience, as with steps to vote, the pattern is 'wording'.
 
-**Where people land:** Fewer: trade-entry, easier. More: trade-entry, harder.
+**Was:** `licensing` — Licenses and rules needed to work or run a business: fewer / more (state). Before that: Licenses and rules needed to work or run a business: fewer / more (state)
 
-**Loses:** The word licenses, which people search for. Rules for running a business once it is open are left to business-rules.
-
-**Question for the owner:** Is harder a real want here, or is this shared? It also sits close to permit-time and local-business, so you may prefer to narrow it to trades only, at state level.
+**Changed without the owner’s decision:** The second reader's reword was applied on the assistant's judgment on 28 Nov 2026. The owner has not decided.
 
 ### state-taxes
 
@@ -1118,44 +1364,55 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 
 ### state-spending
 
-**Now:** State spending on public services: less / more — state — Government spending, Taxes
+**Now:** State government spending: less / more — state — Government spending, Taxes
 
-**Kind:** input. **Agreement:** contested. **Confidence:** high. **Status:** proposed.
+**Kind:** input. **Agreement:** contested. **Confidence:** medium. **Status:** provisional.
 
-- Less: People who think state government costs too much and wastes money.
-- More: People who want schools, roads, colleges and health programs better funded.
+- Less: People who think state government costs too much and wastes money, who want smaller budgets and expect lower taxes to follow.
+- More: People who think state services are underfunded and want more put into them, though many would call it investment before they called it spending.
 
 **Checks failed:** condition
-- condition: Spending is money put in, not how things turn out.
+- condition: Spending is money put in. The amount is what people argue about, so it is kept as an input.
 
-**Verdict:** keep (kept-input). The size of the state budget is itself what the two sides disagree about, so the amount is kept. No single outcome sits beneath a whole budget.
+**Verdict:** keep (kept-input). The size of the budget is argued over for itself at this level, so it is kept as an input. 'Spending' is the plain word for it. It is the word of the Less side more than of the More side, but no neutral word is plainer.
 
-**Question for the owner:** The three budget dimensions are worded three ways: local "on services", state "on public services", federal "overall". Do you want one form?
+**Was:** `state-spending` — State spending on public services: less / more (state). The first reader proposed: keep.
 
-### safety-net
+**Changed without the owner’s decision:** Changed on the assistant's judgment on 28 Nov 2026 and read by a second assessor. The owner has not decided.
 
-**Now:** Help for people who are out of work or cannot work: less / more — state, federal — Economic fairness, Government spending, Cost of living
+### help-out-of-work
 
-**Kind:** action. **Agreement:** contested. **Confidence:** medium. **Status:** proposed.
+**Now:** Getting help while out of work: harder / easier — state, federal — Economic fairness, Government spending, Jobs and pay
 
-- Less: People who think those able to work should have to, and that aid makes it easier not to; most of them would still help people who cannot work.
-- More: People who think nobody should fall into hardship because they lost a job or cannot hold one.
+**Kind:** experience. **Agreement:** contested. **Confidence:** medium. **Status:** provisional.
 
-**Checks failed:** condition, single
-- condition: Help here means benefit programs. What people live with is how hard that help is to get.
-- single: Out of work and cannot work are different groups. Many people want less for the first and more for the second.
+- Harder: People who think benefits are too easy to get and stay on, and want aid tied to working or looking for work.
+- Easier: People who think losing a job should not mean losing food, a home or a doctor, and that help is too hard to get and too quick to end.
 
-**Verdict:** split (access). Single fails, and split comes before the action patterns. Each half is named as access because the help is something people get; the dispute stays whole in the out-of-work half.
+**Checks failed:** none
 
-**Proposed `help-out-of-work`:** Getting help while out of work: harder / easier — contested — state, federal — Economic fairness, Government spending, Cost of living, Jobs and pay — written out as “Harder to get help while out of work”
+**Verdict:** keep. It names what a person can get, not a programme, and each side answers why with the access itself. Splitting it from help-unable-to-work removes the part where people answer differently. "Harder" is sayable, though less comfortably than "Easier".
 
-**Proposed `help-unable-to-work`:** Getting help when unable to work: harder / easier — shared — state, federal — Economic fairness, Government spending, Cost of living, Health care — written out as “Harder to get help when unable to work”
+**Was:** `safety-net` — Help for people who are out of work or cannot work: less / more (state, federal). The first reader proposed: split to “Getting help while out of work: harder / easier”; “Getting help when unable to work: harder / easier”.
 
-**Where people land:** Less: help-out-of-work, harder; on help-unable-to-work they choose for themselves, and many will choose easier. More: help-out-of-work, easier, and help-unable-to-work, easier.
+**Changed without the owner’s decision:** Changed on the assistant's judgment on 28 Nov 2026 and read by a second assessor. The owner has not decided.
 
-**Loses:** How much help a person gets is folded into how hard it is to get. Food and housing aid for people who are working has no clear place.
+### help-unable-to-work
 
-**Question for the owner:** The unable-to-work half looks shared to me, which the flattening guard allows only under two other patterns. Do enough people want disability help harder to get that it should be contested?
+**Now:** Getting help when unable to work: harder / easier — state, federal — Economic fairness, Government spending, Health care
+
+**Kind:** experience. **Agreement:** shared. **Confidence:** medium. **Status:** provisional.
+
+- Harder: Almost no one.
+- Easier: Nearly everyone, who think a person who cannot work through disability or illness should get support without long waits and repeated denials.
+
+**Checks failed:** none
+
+**Verdict:** keep. As worded almost no one wants it harder for a person who cannot work, and no cause or route is named. People who doubt that many claimants are unable to work would place them under help-out-of-work, so they have somewhere to go.
+
+**Was:** `safety-net` — Help for people who are out of work or cannot work: less / more (state, federal). The first reader proposed: split to “Getting help while out of work: harder / easier”; “Getting help when unable to work: harder / easier”.
+
+**Changed without the owner’s decision:** Changed on the assistant's judgment on 28 Nov 2026 and read by a second assessor. The owner has not decided.
 
 ### household-taxes
 
@@ -1185,17 +1442,23 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 
 ### federal-spending
 
-**Now:** Federal spending overall: less / more — federal — Government spending
+**Now:** Federal government spending: less / more — federal — Government spending
 
-**Kind:** input. **Agreement:** contested. **Confidence:** high. **Status:** proposed.
+**Kind:** input. **Agreement:** contested. **Confidence:** medium. **Status:** provisional.
 
-- Less: People who think the federal government is too big and spends too much.
-- More: People who want a government that does more and accept that it costs more; fewer of them would put it as more spending overall.
+- Less: People who think the federal government is too big, wastes money and borrows too much, who want a smaller budget.
+- More: People who want the federal government to do more on health, child care, defense or public works, though most would name the purpose before they said 'more spending'.
 
 **Checks failed:** condition
-- condition: Spending is money put in, not how things turn out.
+- condition: Spending is money put in. The amount is what people argue about, so it is kept as an input.
 
-**Verdict:** keep (kept-input). The size of the federal budget is itself the disagreement, which is the case the method names for keeping an input.
+**Verdict:** keep (kept-input). The size of the federal budget is argued over for itself, so it is kept as an input. It differs from the national debt, which a person can want slowed by taxing more. The More end is the thinner one in these words, but it has takers.
+
+**Question for the owner:** Local and state spending carry the topic 'taxes' and this one does not. Should the three match?
+
+**Was:** `federal-spending` — Federal spending overall: less / more (federal). The first reader proposed: keep.
+
+**Changed without the owner’s decision:** Changed on the assistant's judgment on 28 Nov 2026 and read by a second assessor. The owner has not decided.
 
 ### national-debt
 
@@ -1266,25 +1529,21 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 
 **Now:** Health, safety and environmental rules on businesses: fewer / more — state, federal — Business and regulation, Air, water and land
 
-**Kind:** action. **Agreement:** contested. **Confidence:** low. **Status:** proposed.
+**Kind:** action. **Agreement:** contested. **Confidence:** medium. **Status:** provisional.
 
-- Fewer: Business owners and people who think rules raise prices, cost jobs and tie up people who are doing no harm.
-- More: People who want workers, customers and neighbors better protected from unsafe conditions and pollution.
+- Fewer: Business owners and people who think these rules cost more than they deliver, who want less paperwork, lower costs and room to build and hire.
+- More: People who want workers, customers and neighbors better protected from injury, unsafe products and pollution.
 
 **Checks failed:** condition
-- condition: Rules are something government makes. What people live with is the burden of following them and the harm they are meant to prevent.
+- condition: Rules on businesses are laws. They are kept because regulation is argued over by name.
 
-**Verdict:** split (two-outcomes). Access fails because the more side does not want running a business to be harder. Each side names a different thing it protects, and the method puts two-outcomes before keeping the action.
+**Verdict:** keep (kept-action). Rules are an action and no access sentence fits. Regulation is argued over by name, so it is kept. The three kinds are how both sides name these rules. Its overlap with the licensing dimension comes from the words 'and rules' there, and is dealt with in that record.
 
-**Proposed `rule-burden`:** Time and cost for businesses to follow government rules: less / more — shared — state, federal — Business and regulation, Jobs and pay
+**Question for the owner:** The other route is two outcomes: harm to workers and customers beside what rules cost a business. Both can be counted, so it is a close call. Also, some people may want fewer environmental rules but not fewer safety rules; I am unsure how many.
 
-**Proposed `unsafe-work-products`:** Injuries and illnesses from unsafe workplaces and products: fewer / more — shared — state, federal — Business and regulation, Health care
+**Was:** Unchanged. The first reader proposed: split to “Time and cost for businesses to follow government rules: less / more”; “Injuries and illnesses from unsafe workplaces and products: fewer / more”.
 
-**Where people land:** Fewer: rule-burden, less. More: unsafe-work-products, fewer; for the environmental part, air-pollution, less, and water-contaminants, fewer.
-
-**Loses:** The dispute over whether there should be more or fewer rules leaves the catalogue; it shows only in how a person ranks burden against harm. The word regulation goes too.
-
-**Question for the owner:** For many people the amount of regulation is itself what they want or oppose. Would you sooner keep this as an action than turn a main left-right dispute into two shared outcomes?
+**Changed without the owner’s decision:** Kept by name on the assistant's judgment on 28 Nov 2026, against the first reader's proposal. The owner has not decided.
 
 ### market-power
 
@@ -1329,26 +1588,21 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 
 ### farm-support
 
-**Now:** Public support for farmers: less / more — federal — Farming and rural life, Government spending
+**Now:** Government payments to farmers: smaller / larger — federal — Farming and rural life, Government spending
 
-**Kind:** input. **Agreement:** contested. **Confidence:** low. **Status:** proposed.
+**Kind:** input. **Agreement:** contested. **Confidence:** medium. **Status:** provisional.
 
-- Less: People who see farm payments as handouts that mostly reach the biggest operations, and want less spent.
-- More: Farmers and rural communities who want a backstop against bad harvests and price swings.
+- Smaller: People who see the payments as handouts that mostly reach large operations, and people who want the federal budget cut, who want farming to stand on its own.
+- Larger: Farmers, farm towns and people who want family farms to survive bad years and trade fights, who want the support to be there and to be enough.
 
-**Checks failed:** condition, plain
-- condition: Support here is public money and programs, not how farms fare.
-- plain: "Public support" can be read as public approval of farmers, not money for them.
+**Checks failed:** condition
+- condition: Payments are money put in. The amount is what people argue about, so it is kept as an input.
 
-**Verdict:** reframe (outcome-beneath). Supporters want the money for what it buys, farms that survive bad years, and few people want more farms to fail. Opponents object to the cost and to who receives it, not to that outcome.
+**Verdict:** keep (kept-input). People argue about the amount itself, and its supporters want the money for farmers' own sake, so it is kept as an input. 'Payments' is the plain word and belongs to neither side, where 'subsidies' and 'support' each lean one way.
 
-**Proposed `farm-losses`:** Farms going out of business: fewer / more — shared — state, federal — Farming and rural life, Jobs and pay
+**Was:** `farm-support` — Public support for farmers: less / more (federal). The first reader proposed: reframe to “Farms going out of business: fewer / more”.
 
-**Where people land:** Less: federal-spending, less; the specific objection to farm payments has no place of its own. More: farm-losses, fewer.
-
-**Loses:** The dispute over whether farm payments are worth their cost, and who they reach, leaves the catalogue.
-
-**Question for the owner:** Is the size of farm payments itself the disagreement? If so, keep it as an input and reword it, for example "Government payments to farmers".
+**Changed without the owner’s decision:** Changed on the assistant's judgment on 28 Nov 2026 and read by a second assessor. The owner has not decided.
 
 ### rural-broadband
 
@@ -1378,19 +1632,20 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 
 ### veteran-homelessness
 
-**Now:** Veterans without stable housing: fewer / more — state, federal — Veterans, Homelessness
+**Now:** Veterans without stable housing: fewer / more — local, state, federal — Veterans, Homelessness
 
-**Kind:** outcome. **Agreement:** shared. **Confidence:** medium. **Status:** proposed.
+**Kind:** outcome. **Agreement:** shared. **Confidence:** medium. **Status:** provisional.
 
 - Fewer: Veterans, their families and most other people.
 - More: Almost no one.
 
-**Checks failed:** level
-- level: Cities and counties run shelters and housing programs that reach veterans, and unsheltered is tagged local, so local is missing here.
+**Checks failed:** none
 
-**Verdict:** retag. The wording passes; only the levels are incomplete. Local offices move this the same way they move unsheltered.
+**Verdict:** keep. The wording passes; only the levels are incomplete. Local offices move this the same way they move unsheltered.
 
-**Proposed `veteran-homelessness`:** Veterans without stable housing: fewer / more — shared — local, state, federal — Veterans, Homelessness
+**Was:** The same wording, tagged state, federal.
+
+**Changed without the owner’s decision:** Level tags changed to local, state, federal on 28 Nov 2026, as the first reader proposed. The owner has not decided.
 
 ### veteran-suicide
 
@@ -1420,6 +1675,85 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 **Verdict:** keep (kept-input). The outcome beneath it, discoveries and cures, cannot be judged in four years, and the less side objects to the spending itself, not to whether it works. So the amount is the disagreement.
 
 **Question for the owner:** Supporters do want the money for what it buys. Would you prefer an outcome such as "New medical treatments and discoveries", accepting that it is hard to measure and nearly everyone would choose more?
+
+### poverty
+
+**Now:** People living in poverty: fewer / more — state, federal — Economic fairness, Cost of living, Families and children
+
+**Kind:** outcome. **Agreement:** shared. **Confidence:** high. **Status:** provisional.
+
+- Fewer: Nearly everyone, whatever they think causes poverty or ends it: fewer people unable to cover food, rent and the basics.
+- More: Almost no one.
+
+**Checks failed:** none
+
+**Verdict:** keep. A count of people that needs no law to read. It names no cause and no route, so people who favour work, growth or direct help can all choose it. Low pay, unemployment and the wealth gap are different measures.
+
+**Changed without the owner’s decision:** Added on 28 Nov 2026 from a gap the first run reported. Drafted by one assessor and read by a second. The owner has not decided.
+
+### paid-leave
+
+**Now:** Paid time off for illness or a new child: less / more — state, federal — Jobs and pay, Families and children, Health care
+
+**Kind:** experience. **Agreement:** shared. **Confidence:** high. **Status:** provisional.
+
+- Less: Almost no one.
+- More: Workers and parents, who want to be able to stay home when sick or with a new baby without losing pay.
+
+**Checks failed:** none
+
+**Verdict:** keep. Named as what a worker gets, with no law or programme in it. The real dispute is over who pays and whether it is required, which is a dispute about the route; no sizeable group wants workers to have less.
+
+**Changed without the owner’s decision:** Added on 28 Nov 2026 from a gap the first run reported. Drafted by one assessor and read by a second. The owner has not decided.
+
+### automation-job-loss
+
+**Now:** Jobs lost to artificial intelligence and automation: fewer / more — state, federal — Jobs and pay, Technology and privacy
+
+**Kind:** outcome. **Agreement:** shared. **Confidence:** medium. **Status:** provisional.
+
+- Fewer: Workers and most others, who do not want people's livelihoods taken by software and machines.
+- More: Almost no one.
+
+**Checks failed:** none
+
+**Verdict:** keep. It names what happens to workers, not a rule on the technology; ai-guardrails carries the dispute about rules. It is narrower than unemployment and looks ahead, so a person worried about it is not ranking unemployment twice.
+
+**Question for the owner:** It counts jobs lost, not jobs lost and gained, so the plainest way to 'fewer' is less automation. People who welcome automation for growth and cheaper goods would not choose 'more'; they reject the premise, and their nearest place is ai-guardrails, fewer. Is that enough?
+
+**Changed without the owner’s decision:** Added on 28 Nov 2026 from a gap the first run reported. Drafted by one assessor and read by a second. The owner has not decided.
+
+### race-consideration
+
+**Now:** Consideration of race in admissions and hiring: less / more — state, federal — Rights and equal treatment, College and training, Jobs and pay, Economic fairness
+
+**Kind:** experience. **Agreement:** contested. **Confidence:** medium. **Status:** provisional.
+
+- Less: People who think race should play no part in who gets a place or a job, and that selection should be colour-blind.
+- More: People who think taking race into account opens doors for groups long shut out, and want colleges and employers free to do it.
+
+**Checks failed:** none
+
+**Verdict:** keep. It names a practice applicants run into, by colleges and employers as much as government, in the neutral words of the dispute rather than either side's label. The disagreement is over the practice itself.
+
+**Changed without the owner’s decision:** Added on 28 Nov 2026 from a gap the first run reported. Drafted by one assessor and read by a second. The owner has not decided.
+
+### diversity-programs
+
+**Now:** Diversity programs in workplaces, colleges and government: fewer / more — state, federal — Rights and equal treatment, Jobs and pay, College and training
+
+**Kind:** experience. **Agreement:** contested. **Confidence:** medium. **Status:** provisional.
+
+- Fewer: People who see these programs as divisive, unfair or a waste, and want them cut back or closed.
+- More: People who think they help everyone get a fair chance and feel welcome, and want them kept and extended.
+
+**Checks failed:** none
+
+**Verdict:** keep. Read as what people run into at work and college, mostly run by employers and colleges rather than by government, so it is a condition. "Diversity programs" is the plain form of a name both sides use, and people argue over the programs themselves.
+
+**Question for the owner:** "Programs" is an action word in the method, but most of these are not government's. I read it as an experience, like police presence. If the owner reads it as an action it is still kept, as kept-action.
+
+**Changed without the owner’s decision:** Added on 28 Nov 2026 from a gap the first run reported. Drafted by one assessor and read by a second. The owner has not decided.
 
 ### legal-immigration
 
@@ -1468,24 +1802,20 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 
 ### legal-status
 
-**Now:** Paths to legal status for long-settled residents: narrower / wider — federal — Immigration, Rights and equal treatment
+**Now:** Getting legal status after years here without authorization: harder / easier — federal — Immigration, Rights and equal treatment
 
-**Kind:** experience. **Agreement:** contested. **Confidence:** medium. **Status:** proposed.
+**Kind:** experience. **Agreement:** contested. **Confidence:** medium. **Status:** provisional.
 
-- Narrower: People who think those who came or stayed unlawfully should not be rewarded with papers.
-- Wider: People who think those who have lived, worked and raised families here for years should be able to become legal.
+- Harder: People who see legal status for those who came or stayed unlawfully as amnesty that rewards breaking the rules and invites more of it.
+- Easier: People who think those who have lived and worked here for years, or were brought as children, should be able to become legal residents.
 
-**Checks failed:** fair, plain
-- fair: "Long-settled residents" is the wider side’s way of naming people the other side would call illegal immigrants.
-- plain: It does not say who is meant; it could be read as legal residents seeking citizenship.
+**Checks failed:** none
 
-**Verdict:** reword (wording). It is an access dimension, so it takes the same form as the others, and it borrows "without authorization" from deportations so both sides can see who is meant. Each end keeps its meaning, so the id stays.
+**Verdict:** keep. It names what a person can or cannot get, with no bill in it, and each side would say its sentence as its own. "Without authorization" belongs to neither side. "After years here" names the case the dispute is about, though it is also the more sympathetic case.
 
-**Proposed `legal-status`:** Getting legal status after years here without authorization: harder / easier — contested — federal — Immigration, Rights and equal treatment — written out as “Harder to get legal status after years here without authorization”
+**Was:** `legal-status` — Paths to legal status for long-settled residents: narrower / wider (federal). The first reader proposed: reword to “Getting legal status after years here without authorization: harder / easier”.
 
-**Where people land:** Narrower: legal-status, harder. Wider: legal-status, easier.
-
-**Loses:** The familiar phrase "path to legal status", and the softer "long-settled residents".
+**Changed without the owner’s decision:** Changed on the assistant's judgment on 28 Nov 2026 and read by a second assessor. The owner has not decided.
 
 ### deportations
 
@@ -1543,23 +1873,39 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 
 **Verdict:** keep. Each side answers "why" with the admissions themselves. A person can want less immigration overall and more refugees, so it is distinct from legal-immigration.
 
+### asylum-access
+
+**Now:** Getting asylum in the United States: harder / easier — federal — Immigration, Rights and equal treatment
+
+**Kind:** experience. **Agreement:** contested. **Confidence:** medium. **Status:** provisional.
+
+- Harder: People who think asylum is used as a way in by many who do not qualify and want it to take more to get.
+- Easier: People who think those fleeing danger should be able to reach protection here without being turned away.
+
+**Checks failed:** none
+
+**Verdict:** keep. Both sides say the access sentence as their own, and the form matches the other access dimensions. It is beside refugees and immigrating-legally, not on top of them: a person can want more refugees resettled and asylum at the border harder.
+
+**Question for the owner:** Many voters do not separate asylum from refugees, and asylum is one way of immigrating legally. Someone may rank one concern across asylum-access, refugees and immigrating-legally. Is the three-way separation worth that?
+
+**Changed without the owner’s decision:** Added on 28 Nov 2026 from a gap the first run reported. Drafted by one assessor and read by a second. The owner has not decided.
+
 ### open-government
 
-**Now:** Local decisions made in public view: fewer / more — local — Money and honesty in politics, Who holds power
+**Now:** Government decisions made in public view: fewer / more — local, state, federal — Money and honesty in politics, Who holds power
 
-**Kind:** outcome. **Agreement:** shared. **Confidence:** medium. **Status:** proposed.
+**Kind:** outcome. **Agreement:** shared. **Confidence:** high. **Status:** provisional.
 
 - Fewer: Almost no one.
-- More: People who want to see how their council, county and school board reach decisions, so they can object in time and trust the result.
+- More: Nearly everyone: people who want to see how and why officials decide, and to know before a decision is final.
 
-**Checks failed:** level
-- level: State legislators write the open-meetings and public-records laws that bind local bodies, and the attorney general enforces them, so state is missing.
+**Checks failed:** none
 
-**Verdict:** retag. It is a countable condition that nearly everyone wants more of, and it names no route. The wording passes; only the level tag is short.
+**Verdict:** keep. It names what people can see of their government, with no law in it. Some defend closed sessions for security or frank negotiation, but they would not pick 'fewer' as a direction. It is argued over at every tagged level.
 
-**Proposed `open-government`:** Local decisions made in public view: fewer / more — shared — local, state — Money and honesty in politics, Who holds power
+**Was:** `open-government` — Local decisions made in public view: fewer / more (local). The first reader proposed: retag to “Local decisions made in public view: fewer / more”.
 
-**Question for the owner:** Openness of state and federal government has no dimension. Should the name become 'Government decisions made in public view' and carry all three levels, instead of only adding the state tag?
+**Changed without the owner’s decision:** Changed on the assistant's judgment on 28 Nov 2026 and read by a second assessor. The owner has not decided.
 
 ### local-control
 
@@ -1579,27 +1925,21 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 
 ### state-control
 
-**Now:** Decisions left to states rather than Washington: fewer / more — state, federal — Who holds power
+**Now:** Decisions left to states rather than the federal government: fewer / more — state, federal — Who holds power
 
-**Kind:** structure. **Agreement:** contested. **Confidence:** medium. **Status:** proposed.
+**Kind:** structure. **Agreement:** contested. **Confidence:** medium. **Status:** provisional.
 
-- Fewer: People who want rights and rules to be the same in every state, set for the whole country.
-- More: People who want each state to set its own course, closer to its own voters.
+- Fewer: People who want the same rights and rules everywhere in the country, so that what a person can do does not depend on which state they live in.
+- More: People who want decisions made closer to home and think states should be free to differ from Washington and from each other.
 
-**Checks failed:** condition, fair, plain
-- condition: It names which level of government holds a power, not something people live with.
-- fair: 'Washington' is the shorthand of the side that wants power moved to the states; the other side would say the federal government or the country as a whole.
-- plain: 'Washington' stands in for the federal government and is also the name of a state, in a sentence about states.
+**Checks failed:** condition
+- condition: It names which level of government holds a power, which is a structure.
 
-**Verdict:** reword (kept-structure). The structure is the thing in dispute, so it stays. Only the one word that leans and can be misread is replaced, which also matches 'the state' in local-control.
+**Verdict:** keep (kept-structure). Who decides is itself what the two sides argue about, and both ends read as something their supporters say. It is the plain form of the states' rights question and matches local-control.
 
-**Proposed `state-control`:** Decisions left to states rather than the federal government: fewer / more — contested — state, federal — Who holds power
+**Was:** `state-control` — Decisions left to states rather than Washington: fewer / more (state, federal). The first reader proposed: reword to “Decisions left to states rather than the federal government: fewer / more”.
 
-**Where people land:** Fewer: state-control, fewer. More: state-control, more.
-
-**Loses:** The short, familiar word 'Washington'. The name is two words longer.
-
-**Question for the owner:** 'Left to' may also lean toward the states; 'made by' would be flatter. Is that worth changing here and in local-control?
+**Changed without the owner’s decision:** Changed on the assistant's judgment on 28 Nov 2026 and read by a second assessor. The owner has not decided.
 
 ### presidential-power
 
@@ -1617,44 +1957,39 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 
 ### voting-ease
 
-**Now:** Steps it takes to register and vote: fewer / more — state — Voting and elections, Rights and equal treatment
+**Now:** Steps it takes to register and vote: fewer / more — state, federal — Voting and elections, Rights and equal treatment
 
-**Kind:** experience. **Agreement:** contested. **Confidence:** medium. **Status:** proposed.
+**Kind:** experience. **Agreement:** contested. **Confidence:** medium. **Status:** provisional.
 
 - Fewer: People who want every eligible citizen able to register and vote with little time, paperwork or travel.
 - More: People who think voting should take some effort, such as registering ahead and voting in person, as a sign of commitment and a guard on the count.
 
-**Checks failed:** level
-- level: Congress and the president can move this through federal law on registration and voting in federal elections, so federal is missing.
+**Checks failed:** none
 
-**Verdict:** retag. It names what a voter has to do, and each end can be said by its supporters, so the wording stays. Federal law already sets part of how people register and vote, so the level tag is the only change.
-
-**Proposed `voting-ease`:** Steps it takes to register and vote: fewer / more — contested — state, federal — Voting and elections, Rights and equal treatment
+**Verdict:** keep. It names what a voter has to do, and each end can be said by its supporters, so the wording stays. Federal law already sets part of how people register and vote, so the level tag is the only change.
 
 **Question for the owner:** The other access dimensions read 'Getting…' or a plain verb with harder / easier. Should this become 'Registering and voting: harder / easier' for parallel form, at the cost of a new id?
 
-### eligibility-checks
+**Was:** The same wording, tagged state.
 
-**Now:** Checks on voter eligibility: fewer / more — state — Voting and elections
+**Changed without the owner’s decision:** Level tags changed to state, federal on 28 Nov 2026, as the first reader proposed. The owner has not decided.
 
-**Kind:** action. **Agreement:** contested. **Confidence:** medium. **Status:** proposed.
+### ineligible-votes
 
-- Fewer: People who worry that checks turn away eligible voters who lack the papers or the time, and want fewer of them.
-- More: People who worry that ballots are cast by people not entitled to vote, and want identity and citizenship confirmed.
+**Now:** Votes cast by people ineligible to vote: fewer / more — state, federal — Voting and elections, Money and honesty in politics
 
-**Checks failed:** condition, level
-- condition: Checks are something election officials do. What people care about is who ends up voting.
-- level: Federal law can require or bar checks in federal elections, so federal is missing.
+**Kind:** outcome. **Agreement:** shared. **Confidence:** high. **Status:** provisional.
 
-**Verdict:** reframe (two-outcomes). Each side protects a different thing: eligible voters not being turned away, and ineligible votes not being counted. The first is already voting-ease, so only the second is proposed; 'harder to vote' was rejected because the more-checks side does not want that.
+- Fewer: Nearly everyone: people who want only eligible voters' ballots counted, including many who think the number is already very small.
+- More: Almost no one.
 
-**Proposed `ineligible-votes`:** Votes cast by people ineligible to vote: fewer / more — shared — state, federal — Voting and elections, Money and honesty in politics
+**Checks failed:** none
 
-**Where people land:** Fewer: voting-ease, fewer. More: ineligible-votes, fewer.
+**Verdict:** keep. It is a count, it names no cause and no remedy, and it states one side of the voting dispute in that side's own terms. With the steps it takes to vote it forms a mirror pair, and a person's ranking between the two carries the disagreement.
 
-**Loses:** The dispute over whether checks are the right route, and over how common ineligible voting is, leaves the catalogue. People looking for voter ID or 'checks' find no item by that name.
+**Was:** `eligibility-checks` — Checks on voter eligibility: fewer / more (state). The first reader proposed: reframe to “Votes cast by people ineligible to vote: fewer / more”.
 
-**Question for the owner:** The method asks for a split into both outcomes, but one side's outcome already has a home in voting-ease, which is contested. Should it also get its own shared item, such as 'Eligible voters turned away: fewer / more'?
+**Changed without the owner’s decision:** Changed on the assistant's judgment on 28 Nov 2026 and read by a second assessor. The owner has not decided.
 
 ### gerrymandering
 
@@ -1715,64 +2050,59 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 
 **Question for the owner:** Disputes over what counts, such as race-conscious hiring and admissions, have no dimension of their own. Cities also pass their own anti-discrimination rules; should local be tagged?
 
-### religious-room
+### religious-exemption
 
-**Now:** Room for religious practice and conscience in public life: less / more — state, federal — Religion and public life, Rights and equal treatment
+**Now:** Getting a religious exemption from laws and rules: harder / easier — state, federal — Religion and public life, Rights and equal treatment
 
-**Kind:** experience. **Agreement:** contested. **Confidence:** low. **Status:** proposed.
+**Kind:** experience. **Agreement:** contested. **Confidence:** medium. **Status:** provisional.
 
-- Less: People who think religious claims are used to refuse service or care, or to avoid rules others must follow, and want the same rules for everyone.
-- More: Religious people who want to live by their faith at work, at school and in business without being penalized for it.
+- Harder: People who think the same laws should apply to everyone and that exemptions let some people discriminate or skip rules that protect others.
+- Easier: Religious people and their allies who do not want anyone made to act against their faith by an employer, a school or the government.
 
-**Checks failed:** fair
-- fair: Supporters of the 'less' end would not say they want less room for conscience; they want the same rules to apply to everyone. 'Room for conscience' is the other side's phrase.
+**Checks failed:** none
 
-**Verdict:** reword (wording). Each side answers 'why' with the thing itself, so it stays contested at this level. Exemptions are where the two sides meet, and naming them lets both ends be said in their supporters' words and keeps the item apart from church-state.
+**Verdict:** keep. It names what a person can obtain, and "religious exemption" is the term both sides use. Each side answers why with the exemption itself. It overlaps vaccine-opt-out only where an exemption from a vaccine rule is religious, which is a part of each and not the whole of either.
 
-**Proposed `religious-exemption`:** Getting a religious exemption from laws and rules: harder / easier — contested — state, federal — Religion and public life, Rights and equal treatment — written out as “Harder to get a religious exemption from laws and rules”
+**Was:** `religious-room` — Room for religious practice and conscience in public life: less / more (state, federal). The first reader proposed: reword to “Getting a religious exemption from laws and rules: harder / easier”.
 
-**Where people land:** Less: religious-exemption, harder. If the wish was for less religion in public institutions: church-state, more. More: religious-exemption, easier. If the wish was for more religion in public institutions: church-state, less.
+**Changed without the owner’s decision:** Changed on the assistant's judgment on 28 Nov 2026 and read by a second assessor. The owner has not decided.
 
-**Loses:** The broad sense of religion being welcome or unwelcome in public life. Public prayer and displays now sit only under church-state, which is worded as 'separation'.
+### public-religion
 
-**Question for the owner:** The other reading is that almost no one wants 'less room', the item is shared, and it should be kept as the religious side's counterpart to church-state. Which is intended?
+**Now:** Religion in public schools and government: less / more — local, state, federal — Religion and public life, Who holds power, Schools
 
-### church-state
+**Kind:** experience. **Agreement:** contested. **Confidence:** medium. **Status:** provisional.
 
-**Now:** Separation between government and religion: less / more — state, federal — Religion and public life, Who holds power
+- Less: People who want public schools and government kept apart from religion, including members of minority faiths and people with none.
+- More: People who think faith has been pushed out of public life and want prayer, scripture and religious values to have a place in schools and government.
 
-**Kind:** experience. **Agreement:** contested. **Confidence:** medium. **Status:** proposed.
+**Checks failed:** none
 
-- Less: People who want prayer, religious teaching or symbols welcome in public schools and government, or public money open to religious schools.
-- More: People who want government and public schools to stay out of religion, so that no faith is favored or pressed on anyone.
+**Verdict:** keep. It names how much religion a person runs into in public institutions, without naming a law, and both ends are said in these words by their supporters. Schools and government move together for nearly everyone, so the list does not split.
 
-**Checks failed:** level
-- level: School boards and city councils decide on prayer, chaplains and religious displays in their own schools and meetings, so local is missing.
+**Was:** `church-state` — Separation between government and religion: less / more (state, federal). The first reader proposed: retag to “Separation between government and religion: less / more”.
 
-**Verdict:** retag. How much religion a person meets in public schools and government is a condition, and each side answers 'why' with the thing itself. The wording passes; only the local tag is missing.
-
-**Proposed `church-state`:** Separation between government and religion: less / more — contested — local, state, federal — Religion and public life, Who holds power
-
-**Question for the owner:** 'Separation' is one side's phrase, and many who want school prayer still say they support it. Would 'Religion in public schools and government: less / more' be fairer, at the cost of a new id? I also read this as an experience, not a structure.
+**Changed without the owner’s decision:** Changed on the assistant's judgment on 28 Nov 2026 and read by a second assessor. The owner has not decided.
 
 ### speech-limits
 
-**Now:** Limits on what people can say online: fewer / more — federal — Free expression, Technology and privacy
+**Now:** Limits on what people can say online: fewer / more — state, federal — Free expression, Technology and privacy
 
-**Kind:** action. **Agreement:** contested. **Confidence:** medium. **Status:** proposed.
+**Kind:** action. **Agreement:** contested. **Confidence:** medium. **Status:** provisional.
 
 - Fewer: People who fear being silenced or removed for their views and want open expression online.
 - More: People who want less abuse, hate and false information online and accept limits to get it.
 
-**Checks failed:** condition, level
+**Checks failed:** condition
 - condition: Limits are rules set by government or by platforms.
-- level: State legislators have passed laws on what platforms must carry or remove, and state attorneys general enforce them, so state is missing.
 
-**Verdict:** retag (kept-action). The limits are the thing in dispute. 'Harder to post' is not what the more-limits side asks for, two shared outcomes cannot be named without deciding which speech is harmful, and no outcome is shared by both sides.
-
-**Proposed `speech-limits`:** Limits on what people can say online: fewer / more — contested — state, federal — Free expression, Technology and privacy
+**Verdict:** keep (kept-action). The limits are the thing in dispute. 'Harder to post' is not what the more-limits side asks for, two shared outcomes cannot be named without deciding which speech is harmful, and no outcome is shared by both sides.
 
 **Question for the owner:** The name does not say whose limits, government's or platforms'; is that meant? Harassment online and children's safety online have no outcome dimension to sit beside this one.
+
+**Was:** The same wording, tagged federal.
+
+**Changed without the owner’s decision:** Level tags changed to state, federal on 28 Nov 2026, as the first reader proposed. The owner has not decided.
 
 ### protest-limits
 
@@ -1823,46 +2153,127 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 
 ### surveillance
 
-**Now:** Government surveillance of people in the United States: less / more — federal — Technology and privacy, Rights and equal treatment, National security
+**Now:** Government surveillance of people in the United States: less / more — local, state, federal — Technology and privacy, Rights and equal treatment, National security
 
-**Kind:** experience. **Agreement:** contested. **Confidence:** medium. **Status:** proposed.
+**Kind:** experience. **Agreement:** contested. **Confidence:** medium. **Status:** provisional.
 
 - Less: People on the left and the right who do not want government watching their calls, messages, movements or faces.
 - More: People who want police and security agencies able to watch more closely to stop attacks and solve crimes.
 
-**Checks failed:** level
-- level: City councils, sheriffs and state legislators decide on police cameras, plate readers and face recognition, so local and state are missing.
+**Checks failed:** none
 
-**Verdict:** retag. How closely people are watched is something they live with, in the way police presence is, and each end has supporters who would say it this way. The name covers all government, so the levels should too.
-
-**Proposed `surveillance`:** Government surveillance of people in the United States: less / more — contested — local, state, federal — Technology and privacy, Rights and equal treatment, National security
+**Verdict:** keep. How closely people are watched is something they live with, in the way police presence is, and each end has supporters who would say it this way. The name covers all government, so the levels should too.
 
 **Question for the owner:** If the item is meant to cover only federal security agencies, the name should say so instead of the levels widening; which is intended? I also read this as an experience, not an action.
 
+**Was:** The same wording, tagged federal.
+
+**Changed without the owner’s decision:** Level tags changed to local, state, federal on 28 Nov 2026, as the first reader proposed. The owner has not decided.
+
 ### ai-guardrails
 
-**Now:** Guardrails on artificial intelligence: fewer / more — state, federal — Technology and privacy, Business and regulation, Jobs and pay
+**Now:** Rules on artificial intelligence: fewer / more — state, federal — Technology and privacy, Business and regulation, Jobs and pay
 
-**Kind:** action. **Agreement:** contested. **Confidence:** low. **Status:** proposed.
+**Kind:** action. **Agreement:** contested. **Confidence:** medium. **Status:** provisional.
 
-- Fewer: People who think rules would slow useful progress and let other countries get ahead.
-- More: People worried about lost jobs, fakes, scams and unsafe systems, who want rules on those who build and use AI.
+- Fewer: People who think rules will slow useful technology, favor the biggest companies and hand the lead to China.
+- More: People who think artificial intelligence is moving faster than anyone can check and want limits on what companies can build and release.
 
-**Checks failed:** condition, fair
-- condition: Guardrails are rules that government sets.
-- fair: 'Guardrails' is the word of the side that wants more rules. It presupposes that the rules protect, so 'fewer guardrails' sounds reckless.
+**Checks failed:** condition
+- condition: Rules are laws; this names what government does, not what people live with.
 
-**Verdict:** split (two-outcomes). Each side protects a different thing: one the country's progress in AI, the other the people harmed by it. Rules on AI do not open or limit something ordinary people do or get, so the access form does not fit.
+**Verdict:** keep (kept-action). Regulating artificial intelligence is argued for and against by name, and the access form does not fit. What each side protects, harms avoided and progress kept, is too spread out to count as one outcome. "Rules" belongs to neither side.
 
-**Proposed `ai-harm`:** Harm to people from artificial intelligence: less / more — shared — state, federal — Technology and privacy, Jobs and pay
+**Question for the owner:** The method leaves this choice to you: kept as an action, or replaced by the outcomes each side protects (two-outcomes). Some already exist (automation-job-loss, child-online-harm, scam-losses). The "Fewer" side is real but, I believe, much the smaller.
 
-**Proposed `ai-lead`:** US lead over other countries in artificial intelligence: smaller / larger — shared — federal — Technology and privacy, Business and regulation, National security
+**Was:** `ai-guardrails` — Guardrails on artificial intelligence: fewer / more (state, federal). The first reader proposed: split to “Harm to people from artificial intelligence: less / more”; “US lead over other countries in artificial intelligence: smaller / larger”.
 
-**Where people land:** Fewer: ai-lead, larger. More: ai-harm, less.
+**Changed without the owner’s decision:** Changed on the assistant's judgment on 28 Nov 2026 and read by a second assessor. The owner has not decided.
 
-**Loses:** The dispute over whether rules are the route leaves the catalogue, and so does the search word 'regulation'. Someone who wants AI slowed for its own sake has no direct place.
+### election-trust
 
-**Question for the owner:** The smaller change is 'Rules on artificial intelligence: fewer / more' as a kept action. Is the split wanted here? I am also unsure that most ordinary voters want a larger US lead, which is what makes that item shared.
+**Now:** Voters who trust that election results are accurate: fewer / more — state, federal — Voting and elections, Money and honesty in politics
+
+**Kind:** outcome. **Agreement:** shared. **Confidence:** medium. **Status:** provisional.
+
+- Fewer: Almost no one.
+- More: Nearly everyone, both people who doubt recent results and people alarmed by that doubt, who want counts the losing side can accept.
+
+**Checks failed:** none
+
+**Verdict:** keep. A share of voters is countable and names no law or route. It is not ineligible-votes or election-interference seen again: trust can fall while both stay flat. States run elections and federal races are argued over the result, so both levels fit.
+
+**Question for the owner:** Trust can rise because elections became easier to check, or because doubt went quiet while a person still thinks the count is wrong. A voter who doubts results may read 'more voters who trust' as being told to stop asking. I passed `single` narrowly; the owner may prefer a wording about the results themselves.
+
+**Changed without the owner’s decision:** Added on 28 Nov 2026 from a gap the first run reported. Drafted by one assessor and read by a second. The owner has not decided.
+
+### political-violence
+
+**Now:** Threats and attacks against officials, candidates and election workers: fewer / more — state, federal — Crime and safety, Voting and elections
+
+**Kind:** outcome. **Agreement:** shared. **Confidence:** high. **Status:** provisional.
+
+- Fewer: Nearly everyone, who want people in public life and those who run elections to be able to do so without fear.
+- More: Almost no one.
+
+**Checks failed:** none
+
+**Verdict:** keep. A count of threats and attacks, with no law in it. The list of targets is long but no real share of people would answer differently for any part. It is not violent-crime again: the concern is fear driving people out of public life.
+
+**Question for the owner:** The name covers only officials, candidates and election workers. Violence against activists, commentators, protesters or party offices has no dimension; is that a gap worth a candidate, or should this name widen?
+
+**Changed without the owner’s decision:** Added on 28 Nov 2026 from a gap the first run reported. Drafted by one assessor and read by a second. The owner has not decided.
+
+### official-self-dealing
+
+**Now:** Officials who profit personally from public office: fewer / more — local, state, federal — Money and honesty in politics
+
+**Kind:** outcome. **Agreement:** shared. **Confidence:** high. **Status:** provisional.
+
+- Fewer: Nearly everyone, who want people in office to serve the public and not enrich themselves or their families.
+- More: Almost no one.
+
+**Checks failed:** none
+
+**Verdict:** keep. It names what officials do with office, not an ethics rule, and belongs to no party. It differs from donor-influence, which is about outsiders buying influence. Corruption is argued over in local, state and federal races alike.
+
+**Changed without the owner’s decision:** Added on 28 Nov 2026 from a gap the first run reported. Drafted by one assessor and read by a second. The owner has not decided.
+
+### electoral-college
+
+**Now:** Role of the Electoral College in choosing the president: smaller / larger — state, federal — Voting and elections, Who holds power
+
+**Kind:** structure. **Agreement:** contested. **Confidence:** medium. **Status:** provisional.
+
+- Smaller: People who want the candidate with the most votes nationwide to win, and think a vote should count the same in every state.
+- Larger: People who want to keep the Electoral College so that states, small ones included, each carry weight and campaigns cannot win on big cities alone.
+
+**Checks failed:** condition
+- condition: It names how the president is chosen, which is a structure.
+
+**Verdict:** keep (kept-structure). Each side answers 'why' with the arrangement itself, and people want or oppose it by name. State legislatures decide how electors are awarded and whether to join the popular-vote compact; Congress would start an amendment.
+
+**Question for the owner:** The Electoral College already decides the whole result, so its role cannot grow. People who pick 'Larger' mean 'keep it'. I passed `fair` because they would still pick that end against 'Smaller', but it is not how they would say it. Is a keep-it end acceptable here?
+
+**Changed without the owner’s decision:** Added on 28 Nov 2026 from a gap the first run reported. Drafted by one assessor and read by a second. The owner has not decided.
+
+### troops-in-cities
+
+**Now:** Military and National Guard troops deployed in US cities: fewer / more — state, federal — Who holds power, Crime and safety, Military and defense
+
+**Kind:** action. **Agreement:** contested. **Confidence:** medium. **Status:** provisional.
+
+- Fewer: People who think soldiers should not police Americans and see troops sent into cities as a threat to liberty and to state and local authority.
+- More: People who want troops sent where they think crime or unrest is out of hand, or to back up federal agents.
+
+**Checks failed:** condition
+- condition: A deployment is something a governor or the president orders.
+
+**Verdict:** keep (kept-action). People want or oppose the deployments by name. One side protects less crime, which is already a dimension; the other protects a line between soldiers and citizens that cannot be counted. Governors command the Guard and the president can take it over.
+
+**Question for the owner:** The other route is two-outcomes. Read as presence, like police-presence, it would be an experience and keep with no pattern. The name also does not say what the troops are for: Guard help after a storm counts under it though no one disputes that. Add the purpose, or leave it?
+
+**Changed without the owner’s decision:** Added on 28 Nov 2026 from a gap the first run reported. Drafted by one assessor and read by a second. The owner has not decided.
 
 ### overseas-conflicts
 
@@ -1884,24 +2295,21 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 
 **Now:** Say Congress has before the US uses military force: less / more — international, federal — War and peace, Who holds power
 
-**Kind:** structure. **Agreement:** contested. **Confidence:** medium. **Status:** proposed.
+**Kind:** structure. **Agreement:** contested. **Confidence:** medium. **Status:** provisional.
 
-- Less: People who want a president free to act fast against a threat without waiting for a vote in Congress.
-- More: People who want no war or strike without elected representatives voting on it first.
+- Less: People who want the president able to act quickly against a threat without waiting for a vote in Congress.
+- More: People who want no war started by one person, and want their representatives to vote before troops, ships or missiles are used.
 
-**Checks failed:** condition, plain
-- condition: It names who decides on the use of force, which is structure.
-- plain: "More say Congress has before the US uses military force" can be read as "more people say Congress has", so it does not read cleanly after the end word.
+**Checks failed:** condition
+- condition: It names which branch holds the power to use force, which is a structure.
 
-**Verdict:** reword (kept-structure). Who decides on force is the disagreement itself and both ends are fairly worded, so it stays a structure. Only the reading after the end word needs help, and an `after` supplies it without changing the name.
+**Verdict:** keep (kept-structure). Which branch decides on force is the thing argued about, so it is kept as structure. The wording reads plainly after either end word. It is narrower than presidential-power and reaches people whose concern is war, not the presidency.
 
-**Proposed `war-powers`:** Say Congress has before the US uses military force: less / more — contested — international, federal — War and peace, Who holds power — written out as “Less say for Congress before the US uses military force”
+**Question for the owner:** I am not sure how many ordinary voters would choose "Less say for Congress" in these words outside the party of whoever is president. If few, this is shared as worded.
 
-**Where people land:** Less: war-powers, less. More: war-powers, more.
+**Was:** `war-powers` — Say Congress has before the US uses military force: less / more (international, federal). The first reader proposed: reword to “Say Congress has before the US uses military force: less / more”.
 
-**Loses:** Nothing of substance. The direction would read 'say for Congress' while the heading still reads 'Say Congress has'.
-
-**Question for the owner:** parent-say uses the same 'Say parents have' form; should both get an `after`, or is the form acceptable as it stands? I am also unsure how many ordinary voters want less say for Congress as such.
+**Changed without the owner’s decision:** Changed on the assistant's judgment on 28 Nov 2026 and read by a second assessor. The owner has not decided.
 
 ### military-spending
 
@@ -1994,45 +2402,38 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 
 **Now:** Tariffs on imported goods: lower / higher — international, federal — Trade, Cost of living, Jobs and pay
 
-**Kind:** action. **Agreement:** contested. **Confidence:** low. **Status:** proposed.
+**Kind:** action. **Agreement:** contested. **Confidence:** medium. **Status:** provisional.
 
-- Lower: Shoppers, farmers and businesses who want imported goods cheaper and fear other countries hitting back at American exports.
-- Higher: People who want American factories and jobs protected from cheaper foreign goods, and other countries made to pay to sell here.
+- Lower: People who see tariffs as a tax that raises prices, hurts exporters and invites retaliation.
+- Higher: People who want American factories and workers protected from cheaper imports, and want leverage over other countries.
 
-**Checks failed:** condition, distinct
-- condition: A tariff is a tax the government sets, an action.
-- distinct: It is a means to two outcomes already in the catalogue: manufacturing done in the United States (manufacturing) and the rise in everyday prices (inflation).
+**Checks failed:** condition
+- condition: A tariff is a tax government sets on imports, so it is an action.
 
-**Verdict:** merge (two-outcomes) into `manufacturing`. Asked why, one side says prices and the other says American factories and jobs, so each protects a different outcome and both are already dimensions. A person's ranking between manufacturing and inflation carries the disagreement.
+**Verdict:** keep (kept-action). A tariff is a government action, but it is what people want or oppose by name, which the method gives as the case for keeping an action. The word is everyday by now and both ends read as their supporters would say them.
 
-**Where people land:** Lower: inflation, slower. Higher: manufacturing, more.
+**Question for the owner:** The other route is two outcomes: prices of imported goods, and manufacturing done in the United States, which the catalogue already has. Tariffs are argued over by name, so I kept the action. Is that right?
 
-**Loses:** The word 'tariffs', which people search for, and the dispute over the tool itself. People who want tariffs for revenue or as leverage over other countries have no exact place.
+**Was:** Unchanged. The first reader proposed: merge into `manufacturing`.
 
-**Question for the owner:** Many voters are now for or against tariffs by name; should this stay as a kept action even though both outcomes exist? The method has no verdict for a two-outcomes split whose outcomes are both already in the catalogue, so I used merge.
+**Changed without the owner’s decision:** Kept by name on the assistant's judgment on 28 Nov 2026, against the first reader's proposal. The owner has not decided.
 
-### trade-deals
+### exports
 
-**Now:** Trade agreements that open foreign markets: fewer / more — international — Trade, Farming and rural life, Jobs and pay
+**Now:** American goods and crops sold abroad: fewer / more — international — Trade, Farming and rural life, Jobs and pay
 
-**Kind:** action. **Agreement:** contested. **Confidence:** medium. **Status:** proposed.
+**Kind:** outcome. **Agreement:** shared. **Confidence:** high. **Status:** provisional.
 
-- Fewer: Workers and towns that lost jobs to imports and offshoring and think past deals sold them out.
-- More: Farmers, exporters and their workers who want more countries open to what America sells.
+- Fewer: Almost no one.
+- More: Nearly everyone: farmers, factory workers and people who want American producers to have buyers in other countries.
 
-**Checks failed:** condition, fair
-- condition: A trade agreement is a treaty, an action.
-- fair: "That open foreign markets" states only the benefit supporters claim. Opponents object to what the same deals open at home and would not accept this as a statement of their end.
+**Checks failed:** none
 
-**Verdict:** reframe (two-outcomes). Asked why, supporters say sales abroad and opponents say jobs kept at home, which are two different outcomes. Jobs at home is already the manufacturing dimension, so only the export outcome is new.
+**Verdict:** keep. It is a count of sales, it names no trade deal or tariff, and it is what happens between the United States and other countries. People differ on how to raise it, not on whether to. Goods and crops move together for nearly everyone, so the list does not split.
 
-**Proposed `exports`:** American goods and crops sold abroad: fewer / more — shared — international — Trade, Farming and rural life, Jobs and pay
+**Was:** `trade-deals` — Trade agreements that open foreign markets: fewer / more (international). The first reader proposed: reframe to “American goods and crops sold abroad: fewer / more”.
 
-**Where people land:** Fewer: manufacturing, more. More: exports, more.
-
-**Loses:** The dispute over trade agreements as a tool leaves the catalogue, including objections about sovereignty and how deals are enforced.
-
-**Question for the owner:** The method calls two-outcomes a split, but one outcome already exists, so I proposed one new dimension as a reframe. With tariffs also merged no contested trade dimension remains; is that acceptable?
+**Changed without the owner’s decision:** Changed on the assistant's judgment on 28 Nov 2026 and read by a second assessor. The owner has not decided.
 
 ### rival-dependence
 
@@ -2081,46 +2482,23 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 
 ### institutions
 
-**Now:** US participation in international institutions: less / more — international — Allies and diplomacy, Who holds power
+**Now:** US participation in the United Nations and similar bodies: less / more — international — Allies and diplomacy, Who holds power
 
-**Kind:** action. **Agreement:** contested. **Confidence:** medium. **Status:** proposed.
+**Kind:** action. **Agreement:** contested. **Confidence:** medium. **Status:** provisional.
 
-- Less: People who think bodies like the United Nations cost Americans money and tell the US what to do.
-- More: People who think the US gets more done and keeps its influence by having a seat at the table.
+- Less: People who think these bodies waste American money, work against American interests and should have no hold over decisions made here.
+- More: People who think the US gets more done, and keeps more influence, by working through bodies where countries settle things together.
 
-**Checks failed:** condition, plain
-- condition: Taking part in an international body is a treaty choice the government makes, an action.
-- plain: "International institutions" is a term from political science, and a fifteen-year-old would not know which bodies it means.
+**Checks failed:** condition
+- condition: Taking part in an international body is something government does.
 
-**Verdict:** reword (kept-action). Taking part or staying out is itself what the two sides want, and no access or outcome wording captures that, so it stays an action. Only the abstract term needs replacing with a body people know.
+**Verdict:** keep (kept-action). People are for or against taking part in the United Nations by name, and what each side protects, independence on one side and influence on the other, cannot be counted. The access form does not fit.
 
-**Proposed `institutions`:** US participation in the United Nations and similar bodies: less / more — contested — international — Allies and diplomacy, Who holds power
+**Question for the owner:** The method leaves this choice to you: kept as an action, or replaced by the two things the sides protect (two-outcomes). I do not think those can be counted, so I kept it.
 
-**Where people land:** Less: institutions, less. More: institutions, more.
+**Was:** `institutions` — US participation in international institutions: less / more (international). The first reader proposed: reword to “US participation in the United Nations and similar bodies: less / more”.
 
-**Loses:** Naming the United Nations may narrow what people picture. Trade, health and court bodies are covered only by 'similar bodies'.
-
-**Question for the owner:** The method gives no verdict for an action that is kept but fails a wording check; I used reword with the pattern kept-action. Is that right?
-
-### climate-agreements
-
-**Now:** US commitment to international climate agreements: weaker / stronger — international — Climate, Allies and diplomacy
-
-**Kind:** action. **Agreement:** contested. **Confidence:** medium. **Status:** proposed.
-
-- Weaker: People who think these agreements bind the US and raise energy costs while China and others keep polluting.
-- Stronger: People who think climate change can only be slowed if every country acts and the US keeps its word.
-
-**Checks failed:** condition, grain, distinct
-- condition: A commitment to an agreement is a treaty stance, an action.
-- grain: In practice this is staying in or leaving one agreement, the Paris Agreement.
-- distinct: It is a means to lower greenhouse gas emissions (emissions), an end both sides share, and a single case of institutions.
-
-**Verdict:** merge (outcome-beneath) into `emissions`. Supporters want the agreements for the emissions they cut, and opponents mostly argue that they do not cut them fairly or are not worth the cost. The outcome is already in the catalogue and is tagged international.
-
-**Where people land:** Weaker: energy-bills, lower, or institutions, less. Stronger: emissions, lower.
-
-**Loses:** The dispute over whether the US should be bound by climate treaties leaves the catalogue as a route, and survives only as a case of institutions.
+**Changed without the owner’s decision:** Changed on the assistant's judgment on 28 Nov 2026 and read by a second assessor. The owner has not decided.
 
 ### foreign-aid
 
@@ -2138,19 +2516,23 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 
 ### rights-pressure
 
-**Now:** Pressure on governments that abuse human rights: less / more — international — Aid and human rights abroad, Allies and diplomacy
+**Now:** Pressure on other governments over human rights: less / more — international — Aid and human rights abroad, Allies and diplomacy
 
-**Kind:** action. **Agreement:** contested. **Confidence:** medium. **Status:** proposed.
+**Kind:** action. **Agreement:** contested. **Confidence:** medium. **Status:** provisional.
 
-- Less: People who think how other countries treat their own people is not America's business and that lecturing costs trade and security ties.
-- More: People who think the US should stand up for people who are jailed, silenced or killed by their own governments.
+- Less: People who think how other countries treat their people is not America's business, or that lecturing them costs deals and allies.
+- More: People who want the United States to stand up for people abused by their own governments and to make that count in its dealings.
 
 **Checks failed:** condition
-- condition: Pressure is something the government applies, an action.
+- condition: Pressure on another government is something the United States does, not a state of the world.
 
-**Verdict:** keep (kept-action). Speaking up or staying out is itself what each side wants. Nothing people get is limited, the Less end protects no countable outcome, and the two sides do not share one outcome beneath it.
+**Verdict:** keep (kept-action). Pressure is something government does, but no access sentence fits it and what each side protects cannot be counted, so it is kept as an action. Each end reads as its supporters would say it.
 
-**Question for the owner:** The name calls the governments abusers, which may make the Less end hard to choose. Would 'Pressure on other governments over human rights' be fairer?
+**Question for the owner:** The other route is two outcomes, such as people abroad jailed or killed by their governments beside a measure of US standing or trade. I could not find a second outcome that can be counted. Is keeping the action right?
+
+**Was:** `rights-pressure` — Pressure on governments that abuse human rights: less / more (international). The first reader proposed: keep.
+
+**Changed without the owner’s decision:** Changed on the assistant's judgment on 28 Nov 2026 and read by a second assessor. The owner has not decided.
 
 ### preventable-deaths
 
@@ -2167,46 +2549,56 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 
 ### pandemic-readiness
 
-**Now:** Readiness for the next pandemic: lower / higher — federal, international — National security, Health care, Science and research
+**Now:** Readiness for the next pandemic: lower / higher — state, federal, international — National security, Health care, Science and research
 
-**Kind:** outcome. **Agreement:** shared. **Confidence:** medium. **Status:** proposed.
+**Kind:** outcome. **Agreement:** shared. **Confidence:** medium. **Status:** provisional.
 
 - Lower: Almost no one.
 - Higher: People who lived through the last pandemic and want hospitals, supplies and plans ready before the next one.
 
-**Checks failed:** level
-- level: Governors, state legislators and state health departments hold much of the power over stockpiles, hospitals and emergency orders, and state is missing.
+**Checks failed:** none
 
-**Verdict:** retag. The wording passes and only the levels are wrong, because states did much of the deciding in the last pandemic. Adding state is the smallest change.
-
-**Proposed `pandemic-readiness`:** Readiness for the next pandemic: lower / higher — shared — state, federal, international — National security, Health care, Science and research
+**Verdict:** keep. The wording passes and only the levels are wrong, because states did much of the deciding in the last pandemic. Adding state is the smallest change.
 
 **Question for the owner:** County health departments can move it too. Should local be added, as it is for disaster-readiness?
 
+**Was:** The same wording, tagged federal, international.
+
+**Changed without the owner’s decision:** Level tags changed to state, federal, international on 28 Nov 2026, as the first reader proposed. The owner has not decided.
+
 ### cyber-defense
 
-**Now:** Defenses against cyberattacks and foreign election interference: weaker / stronger — federal, international — National security, Technology and privacy, Voting and elections
+**Now:** Defenses against cyberattacks: weaker / stronger — federal, international — National security, Technology and privacy
 
-**Kind:** outcome. **Agreement:** shared. **Confidence:** medium. **Status:** proposed.
+**Kind:** outcome. **Agreement:** shared. **Confidence:** medium. **Status:** provisional.
 
 - Weaker: Almost no one.
-- Stronger: People who want power grids, hospitals, bank accounts and voting systems safe from hackers and foreign governments.
+- Stronger: Nearly everyone: people who want hospitals, power, banks, pipelines and government systems to hold up when someone tries to break into them.
 
-**Checks failed:** single, level
-- single: Cyberattacks and foreign election interference can move apart, and a person can want strong cyber defenses while distrusting government work against election interference.
-- level: States run elections, so state offices can move election defenses, and state is missing.
+**Checks failed:** none
 
-**Verdict:** split. The name joins two things that different offices handle and that one person can feel differently about. Each half is a shared condition once separated, and the election half is named as the outcome so that no method of defense is implied.
+**Verdict:** keep. It names how well protected the country is, in the same form as the readiness dimensions, and no law is needed to pick an end. Nobody would choose weaker. Attacks come from abroad and the protection is built at home, so both levels fit.
 
-**Proposed `cyber-defense`:** Defenses against cyberattacks: weaker / stronger — shared — federal, international — National security, Technology and privacy
+**Was:** `cyber-defense` — Defenses against cyberattacks and foreign election interference: weaker / stronger (federal, international). The first reader proposed: split to “Defenses against cyberattacks: weaker / stronger”; “Foreign interference in US elections: less / more”.
 
-**Proposed `election-interference`:** Foreign interference in US elections: less / more — shared — state, federal, international — National security, Voting and elections, Technology and privacy
+**Changed without the owner’s decision:** Changed on the assistant's judgment on 28 Nov 2026 and read by a second assessor. The owner has not decided.
 
-**Where people land:** Weaker: cyber-defense, weaker, and election-interference, more. Stronger: cyber-defense, stronger, and election-interference, less.
+### election-interference
 
-**Loses:** The single item that treated hacking and election meddling as one threat. The election half no longer says 'defenses'.
+**Now:** Foreign interference in US elections: less / more — state, federal, international — National security, Voting and elections
 
-**Question for the owner:** Is the election half better worded in parallel, as 'Defenses against foreign interference in elections: weaker / stronger'? I am also unsure how common distrust of that work is.
+**Kind:** outcome. **Agreement:** shared. **Confidence:** high. **Status:** provisional.
+
+- Less: Nearly everyone: people who want Americans alone to decide American elections, whatever they think of how much interference has happened.
+- More: Almost no one.
+
+**Checks failed:** none
+
+**Verdict:** keep. It names something that happens to elections, not a response to it. People differ on how much there has been and who gained, which is a dispute about size and not about direction. State election officials guard the rolls and machines, so the state tag holds, though thinly.
+
+**Was:** `cyber-defense` — Defenses against cyberattacks and foreign election interference: weaker / stronger (federal, international). The first reader proposed: split to “Defenses against cyberattacks: weaker / stronger”; “Foreign interference in US elections: less / more”.
+
+**Changed without the owner’s decision:** Changed on the assistant's judgment on 28 Nov 2026 and read by a second assessor. The owner has not decided.
 
 ### drug-trafficking
 
@@ -2233,3 +2625,235 @@ Kinds: outcome 69 · experience 24 · action 21 · input 11 · structure 6. Agre
 **Checks failed:** none
 
 **Verdict:** keep. It is a condition with one supported end, and no cause or route is written into it.
+
+### israel-support
+
+**Now:** US support for Israel: less / more — international — War and peace, Allies and diplomacy
+
+**Kind:** action. **Agreement:** contested. **Confidence:** medium. **Status:** provisional.
+
+- Less: People who object to how Israel fights in Gaza and do not want American weapons used there, and people who want the US out of other countries' wars.
+- More: People who see Israel as a close ally under threat and want the US to stand behind it.
+
+**Checks failed:** condition
+- condition: Support is something the US government gives: weapons, money and diplomatic backing.
+
+**Verdict:** keep (kept-action). People want or oppose this by name, and views on it do not follow views on invasion-aid, arms-sales or alliance-commitment. What each side protects, an ally's survival or Palestinian lives and American distance, cannot be counted as something the US moves.
+
+**Question for the owner:** The other route is two-outcomes; I found no pair of countable outcomes, so I kept the action. Also: someone whose concern is Palestinians has only 'less support for Israel' to choose, which some would not call their own words. Is a separate candidate wanted?
+
+**Changed without the owner’s decision:** Added on 28 Nov 2026 from a gap the first run reported. Drafted by one assessor and read by a second. The owner has not decided.
+
+### great-power-war
+
+**Now:** Risk of war with China or Russia: lower / higher — international — War and peace, National security
+
+**Kind:** outcome. **Agreement:** shared. **Confidence:** medium. **Status:** provisional.
+
+- Lower: Nearly everyone, whether they think strength or restraint is what keeps the peace.
+- Higher: Almost no one.
+
+**Checks failed:** none
+
+**Verdict:** keep. It names the danger and no route to reducing it; deterrence and restraint both stay open and have their own dimensions. Naming two countries does not break `single`, since no real share would answer differently for each.
+
+**Changed without the owner’s decision:** Added on 28 Nov 2026 from a gap the first run reported. Drafted by one assessor and read by a second. The owner has not decided.
+
+### military-readiness
+
+**Now:** Readiness of the US military: lower / higher — federal, international — Military and defense, National security
+
+**Kind:** outcome. **Agreement:** shared. **Confidence:** medium. **Status:** provisional.
+
+- Lower: Almost no one.
+- Higher: Nearly everyone, including people who want a smaller budget, who want the forces the country has to be trained, staffed and equipped.
+
+**Checks failed:** none
+
+**Verdict:** keep. It names the state of the forces, not money or a programme, and matches the other readiness dimensions. It is not military-spending again: a person can want lower spending and a ready force. Both sides use the word.
+
+**Question for the owner:** 'Readiness' is close to an abstraction: an ordinary voter cannot easily tell in four years whether it moved, and someone who wants higher military spending may rank the same concern twice. Is it specific enough to sit beside military-spending?
+
+**Changed without the owner’s decision:** Added on 28 Nov 2026 from a gap the first run reported. Drafted by one assessor and read by a second. The owner has not decided.
+
+### hard-drug-penalties
+
+**Now:** not in the catalogue
+
+**Kind:** action. **Agreement:** contested. **Confidence:** low. **Status:** proposed.
+
+- First end: People who think drug use is a health problem and that arrest and jail make recovery harder.
+- Second end: People who think possession should carry real consequences, to deter use, move people into treatment and keep drug use out of public places.
+
+**Checks failed:** condition
+- condition: Penalties are set by law. A count of people arrested or jailed for drugs fails 'single', because it falls both when fewer people use drugs and when the law is eased.
+
+**Verdict:** keep (kept-action). Beyond marijuana, legalization is argued as how far possession should be punished, and each side wants or opposes that by name. No count states both ends fairly, so a plainly worded action is kept.
+
+**Proposed `hard-drug-penalties`:** Criminal penalties for possessing hard drugs: lower / higher — contested — local, state — Police and courts, Addiction and mental health, Crime and safety
+
+**Question for the owner:** I am unsure how many voters still want lower penalties since Oregon reversed its change. Does this belong here, or under the separate gap 'whether lesser offences lead to prison'?
+
+**Note:** Drafted from a reported gap and not added: low confidence, and the drafter doubts the lower end still has a sizeable group.
+
+### school-gender-identity
+
+**Now:** not in the catalogue
+
+**Kind:** action. **Agreement:** contested. **Confidence:** low. **Status:** proposed.
+
+- First end: People who think schools should go by a student's sex for restrooms and locker rooms, and should not change a name or pronoun without the parents.
+- Second end: People who think a transgender student should be called by the name they use and should use the restroom that matches it.
+
+**Checks failed:** condition
+- condition: This is what a public school does. No count of students states both sides' wish, so a plainly worded action is kept.
+
+**Verdict:** keep (kept-action). School boards and legislatures argue over this by name, apart from sports and medicine. 'Going by gender identity' describes the practice without 'affirming', 'recognizing' or 'biological'.
+
+**Proposed `school-gender-identity`:** Schools going by gender identity for names and restrooms: fewer / more — contested — local, state — Schools, Rights and equal treatment, Families and children
+
+**Question for the owner:** Names and restrooms may split, since some people accept a chosen name and oppose shared locker rooms. Whether schools tell parents is left to parent-say; does that need its own dimension?
+
+**Note:** Drafted from a reported gap and not added: low confidence; names and restrooms may split people.
+
+### insurance-premiums
+
+**Now:** not in the catalogue
+
+**Kind:** experience. **Agreement:** shared. **Confidence:** medium. **Status:** proposed.
+
+- First end: People who buy their own plan or pay a share at work and see the monthly bill rise faster than their pay.
+- Second end: Almost no one.
+
+**Checks failed:** none
+
+**Verdict:** keep. health-costs says 'out-of-pocket', which leaves out the monthly bill, and the two often move in opposite directions because cheaper plans carry higher deductibles. 'Monthly cost' is plainer than 'premiums'.
+
+**Proposed `insurance-premiums`:** Monthly cost of health insurance: lower / higher — shared — state, federal — Health care, Cost of living
+
+**Question for the owner:** The other answer is to widen health-costs to 'What households pay for health care and insurance' and add nothing. Would a person rank these two as one concern?
+
+**Note:** Drafted from a reported gap and not added: the drafter doubts it should be separate from health-costs.
+
+### gas-prices
+
+**Now:** not in the catalogue
+
+**Kind:** outcome. **Agreement:** shared. **Confidence:** medium. **Status:** proposed.
+
+- First end: Drivers, above all people with long commutes, rural households and those who drive for work.
+- Second end: Almost no one. Some people want fuel taxed more for the climate or for roads, but few would ask for a higher price as such.
+
+**Checks failed:** none
+
+**Verdict:** keep. Gasoline is argued by name in most elections and is outside energy-bills, which covers the home. States move it through fuel taxes and blend rules, and federal offices through drilling, reserves and taxes.
+
+**Proposed `gas-prices`:** Gasoline prices: lower / higher — shared — state, federal — Cost of living, Energy, Getting around
+
+**Question for the owner:** It overlaps inflation, since gasoline is one everyday price. Should it stand alone, as drug-prices and energy-bills do, or should energy-bills be widened to include fuel?
+
+**Note:** Drafted from a reported gap and not added: the drafter doubts it should be separate from inflation and energy-bills.
+
+### court-changes
+
+**Now:** not in the catalogue
+
+**Kind:** structure. **Agreement:** contested. **Confidence:** low. **Status:** proposed.
+
+- First end: People who think the Court works as designed and that changing its size or its terms would make it a tool of whichever party holds power.
+- Second end: People who think the Court is out of step or too political and want term limits for justices, more seats, or both.
+
+**Checks failed:** condition
+- condition: The number of seats and the length of a justice's term are rules about who decides. Neither side's reason can be counted.
+
+**Verdict:** keep (kept-structure). Each side answers 'why' with the Court itself: one wants it left as it is, the other wants it rebuilt. 'Changes' avoids both 'reform' and 'packing', which each belong to one side.
+
+**Proposed `court-changes`:** Changes to the Supreme Court’s size and justices’ terms: fewer / more — contested — federal — Who holds power, Police and courts
+
+**Question for the owner:** Term limits draw wider support than added seats, so some people would answer the two parts differently; the alternative is one dimension for each. Who sits on the Court has no wording fair to both sides and is left out.
+
+**Note:** Drafted from a reported gap and not added: low confidence; term limits and added seats are bundled.
+
+### unauthorized-residents
+
+**Now:** not in the catalogue
+
+**Kind:** outcome. **Agreement:** shared. **Confidence:** medium. **Status:** proposed.
+
+- First end: People who want fewer because those here without authorization should leave or be removed, and people who want fewer because long-settled residents should be given legal status.
+- Second end: Almost no one.
+
+**Checks failed:** single, distinct
+- single: The count falls when people are removed and also when they are given legal status, two worlds the same person would feel oppositely about.
+- distinct: Each way the count can fall already has a dimension: deportations, legal-status and border-crossings.
+
+**Verdict:** drop. A bare count puts people who want opposite things under one end, the fault the method found in 'Abortions: fewer / more'. Those who want removal have deportations and border-crossings; those who want legal status have legal-status.
+
+**Proposed `unauthorized-residents`:** People living in the United States without authorization: fewer / more — shared — federal — Immigration
+
+**Where people land:** First end: New. Second end: New.
+
+**Loses:** A person who wants the total to fall and does not mind how has no single place, and the total itself is named nowhere in the catalogue.
+
+**Question for the owner:** Hiring of unauthorized workers, a separate gap, would give a place to people who want the total to fall without more deportations. Should that be the candidate instead?
+
+### online-falsehoods
+
+**Now:** not in the catalogue
+
+**Kind:** outcome. **Agreement:** shared. **Confidence:** medium. **Status:** proposed.
+
+- First end: People in both parties who think lies spread online are damaging health, elections and trust, though each has different lies in mind.
+- Second end: Almost no one.
+
+**Checks failed:** single, grain
+- single: 'Less' could mean one side's claims taken down or the other's, two worlds the same person would feel oppositely about.
+- grain: No count of false information exists that both sides would accept, so nobody could tell in four years whether it had moved.
+
+**Verdict:** drop. What counts as false is the dispute itself, so the same end means opposite things to the two sides. People who want platforms to act have speech-limits, more; people who fear that have speech-limits, fewer.
+
+**Proposed `online-falsehoods`:** False information spread online: less / more — shared — federal — Free expression, Technology and privacy
+
+**Where people land:** First end: New. Second end: New.
+
+**Loses:** People worried about falsehoods online must choose 'more limits on what people can say online', which is not how they would put it.
+
+**Question for the owner:** The alternative is a mirror pair: keep speech-limits in one side's words and add this in the other's, accepting that it cannot be measured. That choice is the owner's.
+
+### global-hunger
+
+**Now:** not in the catalogue
+
+**Kind:** outcome. **Agreement:** shared. **Confidence:** medium. **Status:** proposed.
+
+- First end: People moved by famine and destitution abroad, on grounds of faith or conscience, or because they think desperate places breed war and migration.
+- Second end: Almost no one.
+
+**Checks failed:** none
+
+**Verdict:** keep. It names the outcome where foreign-aid names the means, as preventable-deaths does for disease. People who would keep the money at home do not want more hunger; they rank this low and choose foreign-aid, less.
+
+**Proposed `global-hunger`:** Hunger and extreme poverty worldwide: less / more — shared — international — Aid and human rights abroad
+
+**Question for the owner:** With foreign-aid and preventable-deaths this makes three places for one broad concern. Would widening preventable-deaths to 'Deaths from hunger and preventable disease worldwide' serve better?
+
+**Note:** Drafted from a reported gap and not added: it sits on top of foreign-aid and preventable-deaths.
+
+### foreign-ownership
+
+**Now:** not in the catalogue
+
+**Kind:** outcome. **Agreement:** shared. **Confidence:** low. **Status:** proposed.
+
+- First end: People who worry that farmland, homes and important companies are passing to buyers abroad, above all to governments that are rivals, and want them kept in American hands.
+- Second end: Almost no one. People who welcome money from abroad for the jobs it brings would say 'investment', not 'ownership'.
+
+**Checks failed:** none
+
+**Verdict:** keep. It names the share held from abroad, which can be counted without reading a law. It differs from rival-dependence, which is about goods bought from rivals and not about who owns what is here.
+
+**Proposed `foreign-ownership`:** Foreign ownership of US land and companies: less / more — shared — state, federal — National security, Farming and rural life, Business and regulation
+
+**Question for the owner:** 'Ownership' is the worried side's word and 'investment' the welcoming side's, and no single name serves both. Narrowing to 'US land and companies owned by rival powers' would be shared without that doubt; which is wanted?
+
+**Note:** Drafted from a reported gap and not added: low confidence; “ownership” is one side’s word.

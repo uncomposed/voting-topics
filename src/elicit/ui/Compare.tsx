@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { LEVELS } from '../catalog';
 import { estimateScreens, isFinished, progress } from '../maxdiff';
 import { phrase, type Level } from '../model';
@@ -20,7 +20,12 @@ export function Compare({ level }: { level: Level }) {
   const count = stack.ids.length;
   const hasStack = stack.placed.length > 0;
 
-  useEffect(() => { setMost(null); setLeast(null); }, [setKey, compare?.judgments.length]);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const answered = compare?.judgments.length ?? 0;
+
+  useEffect(() => { setMost(null); setLeast(null); }, [setKey, answered]);
+  // After each answer the old buttons are gone, so put keyboard and screen-reader focus on the new question.
+  useEffect(() => { if (setKey && answered > 0) headingRef.current?.focus(); }, [setKey, answered]);
 
   useEffect(() => {
     if (compare && isFinished(compare)) {
@@ -42,7 +47,7 @@ export function Compare({ level }: { level: Level }) {
   if (count < 2) {
     return (
       <div className="narrow">
-        <h2 className="page-title">Nothing to compare yet</h2>
+        <h1 className="page-title">Nothing to compare yet</h1>
         <p className="lede">Choose at least two directions at the {meta.label.toLowerCase()} level, then come back to sort out which matter most.</p>
         <a className="button button-primary" href={`#/${level}/choose`}>Choose directions</a>
       </div>
@@ -53,10 +58,11 @@ export function Compare({ level }: { level: Level }) {
     const screens = estimateScreens(count);
     return (
       <div className="narrow">
-        <h2 className="page-title">Which of these matter most?</h2>
+        <h1 className="page-title">Which of these matter most?</h1>
         <p className="lede">
           You chose {count} directions. You’ll see them a few at a time and mark the one that matters most to you and the one that matters least.
-          It takes {screens === 1 ? 'one screen' : `${screens} screens at most`}, and you can rearrange the result by hand afterwards.
+          It takes {screens === 1 ? 'one screen' : `about ${screens} quick screens`}. Where two neighbours near the top were never set against each other, you’re asked about just those two.
+          You can stop early or rearrange the result by hand afterwards.
         </p>
         {hasStack && <p className="notice">Comparing again replaces the order of your current stack.</p>}
         <button className="button button-primary" type="button" onClick={() => beginCompare(level)}>Start comparing</button>
@@ -72,10 +78,10 @@ export function Compare({ level }: { level: Level }) {
 
   return (
     <div className="narrow compare">
-      <h2 className="page-title">{isPair ? 'Which matters more to you?' : 'Which matters most, and which least?'}</h2>
+      <h1 className="page-title" tabIndex={-1} ref={headingRef}>{isPair ? 'Of just these two, which matters more?' : 'Which matters most, and which least?'}</h1>
       <p className="progress" aria-live="polite">
         <span className="progress-bar" aria-hidden="true"><span style={{ width: `${(done / total) * 100}%` }} /></span>
-        Set {done + 1} of {total === done + 1 ? total : `about ${total}`}
+        {total === done + 1 ? 'Last one' : `Screen ${done + 1} of about ${total}`}
       </p>
 
       <table className="ballot">
@@ -98,7 +104,7 @@ export function Compare({ level }: { level: Level }) {
                     <span className="oval" aria-hidden="true" />
                   </button>
                 </td>
-                <td className="col-text"><Direction dimension={dimension} pole={picks[id]} /></td>
+                <td className="col-text" aria-hidden="true"><Direction dimension={dimension} pole={picks[id]} arrow={false} /></td>
                 {!isPair && (
                   <td className="col-mark">
                     <button type="button" className="mark" aria-pressed={least === id} aria-label={`Matters least: ${text}`} onClick={() => choose('least', id)}>

@@ -43,7 +43,7 @@ export function Everything() {
 
   return (
     <div className="everything">
-      <h2 className="page-title">Everything you’ve chosen</h2>
+      <h1 className="page-title">Everything you’ve chosen</h1>
       {total === 0 && <p className="lede">Nothing yet. Start with whichever level you know best.</p>}
 
       <div className="levels-grid">

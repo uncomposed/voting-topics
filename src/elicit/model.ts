@@ -24,6 +24,15 @@ export const DimensionSchema = z.object({
    * "Getting a firearm" with "to get a firearm" gives "Harder to get a firearm".
    */
   after: z.string().trim().min(1).max(140).optional(),
+  /**
+   * The end nearly everyone chooses, for a dimension people agree on the direction of and differ
+   * only on how much it matters. It is offered as one mark; the other end stays one step away.
+   */
+  common: PoleSchema.optional(),
+  /** Other words people look for this by, matched by search: "voter ID", "tariffs". */
+  also: z.array(z.string().trim().min(1).max(40)).max(12).optional(),
+  /** Something a person added in their own words: the name is the whole wish, with no end word in front. */
+  asWritten: z.boolean().optional(),
   topics: z.array(IdSchema).max(8),
   levels: z.array(LevelSchema).min(1),
 });
@@ -101,9 +110,15 @@ export function afterPole(dimension: Dimension): string {
   return [keepCase ? first : first.charAt(0).toLowerCase() + first.slice(1), ...rest].join(' ');
 }
 
+/** A direction in two parts: the end word, shown in ink, and what it applies to. */
+export function parts(dimension: Dimension, pole: Pole): [lead: string, rest: string] {
+  if (dimension.asWritten) return pole === 1 ? ['', dimension.name] : ['Not:', dimension.name];
+  return [dimension.poles[pole], afterPole(dimension)];
+}
+
 /** A direction written out: "Lower rent and home prices compared with incomes". */
 export function phrase(dimension: Dimension, pole: Pole): string {
-  return `${dimension.poles[pole]} ${afterPole(dimension)}`;
+  return parts(dimension, pole).filter(Boolean).join(' ');
 }
 
 /** The chosen directions that apply at a level, in the order they were chosen. */

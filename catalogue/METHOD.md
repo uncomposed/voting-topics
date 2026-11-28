@@ -173,7 +173,10 @@ The exact shape is `RecordSchema` in `src/elicit/databook.ts`. In short:
 | `proposal` | Step 7. Up to three dimensions. Empty for keep, merge and drop. For retag, the same wording with the corrected levels or topics. |
 | `lands`, `loses`, `reason`, `confidence`, `question` | Step 8. `question` is empty when there is nothing only the owner can settle. |
 | `evidence` | Links, only for things you looked up. |
-| `status` | An assessor always writes `proposed`. Only the owner's decision changes it to `accepted`, `rejected` or `applied`, with their words in `note`. |
+| `status` | An assessor always writes `proposed`. The owner's decision changes it to `accepted`, `rejected` or `applied`, with their words in `note`. `provisional` means the catalogue was changed without the owner's decision; `note` says who changed it and why, and the owner can reverse it. |
+| `was` | When a wording replaced another: the earlier id and wording, so the change can be undone. |
+
+**Shared dimensions and the app.** When `agreement` is `shared`, the end nobody chooses is written starting `Almost no one.` The catalogue marks the other end with `common`, and the app then offers that dimension as a single mark, with "I want the opposite" one step away. The check fails when a record and the catalogue disagree about this, so an agreement call is never silently turned into what people see.
 
 A **candidate** is a dimension someone wants added. Its `current` is `null`, its one `proposal` is the wording being assessed, and the verdict is `keep` (add it as proposed) or `drop`.
 
@@ -191,7 +194,7 @@ After records are merged into `catalogue/databook.json`:
 npm run databook
 ```
 
-That checks every catalogue dimension has a record, that each record still matches the catalogue's wording, and that the fields agree with each other, then rewrites `catalogue/DATABOOK.md`. When the catalogue's wording changes, the check fails for that dimension until it is assessed again.
+That checks every catalogue dimension has a record, that each record still matches the catalogue's wording and its `common` mark, and that the fields agree with each other, then rewrites `catalogue/DATABOOK.md`. When the catalogue's wording changes, the check fails for that dimension until it is assessed again.
 
 ## After every record is written: look at the set
 
@@ -222,3 +225,5 @@ These were read as abstracts and summaries, not in full. The steps, checks and p
 ## History
 
 The first run over the whole catalogue used an earlier version of this page. Five assessors, each working alone on one section, reported where it was unclear, and this version answers those reports: the notes under the kind table, the wording test in step 3, the thresholds in `single`, `distinct` and `level`, the `retag` verdict, and the order and conditions in step 6. The records in the databook were written under the earlier version and have not been re-run. `catalogue/SET-REVIEW.md` lists what that leaves open.
+
+The second run, on 28 November 2026, was made under this version. The catalogue was changed on the assistant's judgment while the owner was away: the first run's level changes were applied, 28 wordings were changed or kept against the first reader's proposal, and 26 dimensions were added from the reported gaps. Each new or changed wording was then read by a second assessor who had not seen the first run. Those records carry the status `provisional`. The first run's records are kept unchanged in `catalogue/runs/`.
